@@ -1,0 +1,27 @@
+[project]
+name = "connections-generator"
+version = "1.0.0.dev"
+description = "Module to generate Connections game puzzles."
+dependencies = [
+    "google-genai>=1.24.0",
+    "pydantic-settings>=2.10.1",
+    "connections-schemas",
+]
+
+[tool.uv]
+dev-dependencies = ["ruff>=0.12.1"]
+package = true
+
+[tool.uv.sources]
+connections-schemas = { path = "../schemas", editable = true }
+
+# Added by habushu-maven-plugin at 2025-07-02T02:51:02.303891034 to use https://pypi.org/simple/ as source repository for installing dependencies
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
+publish-url = "https://pypi.org/simple/"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.1",
+]
