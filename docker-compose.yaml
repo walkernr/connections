@@ -1,0 +1,37 @@
+# The 'version' tag is obsolete and can be removed.
+# version: "3.8"
+
+services:
+  backend:
+    # We'll also change the backend to use the image built by Maven for consistency.
+    # Make sure your backend's pom.xml also defines an image name via docker-maven-plugin.
+    # Assuming the name is 'connections-backend'.
+    image: connections-backend:latest # CHANGED: Use the image from Maven
+    container_name: connections-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    networks:
+      - connections-net
+
+  frontend:
+    # CHANGED: Use the image built by Maven instead of building a new one.
+    # The image name 'connections-frontend' comes from the <docker.build.image.name>
+    # property in your frontend-docker/pom.xml.
+    image: connections-frontend:latest
+    # build:
+    #   context: frontend
+    #   dockerfile: ../docker/frontend-docker/Dockerfile
+    container_name: connections-frontend
+    ports:
+      # CHANGED: Map host port 5173 to the container's port 5173, where Nginx is listening.
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - connections-net
+
+networks:
+  connections-net:
+    driver: bridge
