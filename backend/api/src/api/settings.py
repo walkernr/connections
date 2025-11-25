@@ -1,10 +1,9 @@
 import os
-from typing import Optional
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-def get_gemini_api_key_from_gcp(project_id: Optional[str]) -> Optional[str]:
+def get_gemini_api_key_from_gcp(project_id: str | None) -> str | None:
     try:
         from google.cloud import secretmanager
 
@@ -21,13 +20,14 @@ def get_gemini_api_key_from_gcp(project_id: Optional[str]) -> Optional[str]:
 class Settings(BaseSettings):
     DEPLOYMENT_ENV: str = Field(default="local")
     ALLOWED_HOSTS: list[str] = []
-    GCLOUD_PROJECT: Optional[str] = Field(default=None)
-    GEMINI_API_KEY: Optional[str] = Field(default=None)
-    GEMINI_MODEL_VERSION: str = "gemini-2.5-flash"
+    GCLOUD_PROJECT: str | None = Field(default=None)
+    GEMINI_API_KEY: str | None = Field(default=None)
+    GEMINI_MODEL_VERSION: str = "gemini-3.0-pro-preview"
     GEMINI_GENERATION_TEMPERATURE: float = 2
     N_CONNECTIONS: int = 4
     N_ENTRIES: int = 4
     MAX_MISTAKES: int = 4
+    THINKING_LEVEL: str = "LOW"
 
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"

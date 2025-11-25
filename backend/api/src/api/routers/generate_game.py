@@ -1,37 +1,42 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends
+from fastapi.responses import StreamingResponse
 from generator.generator import GameGenerator
-from schemas.schemas import Game, GameSpec
+from schemas.schemas import Game, GameSpec, GameGenerationEvent
 from ..state import GAMES
-from ..settings import settings
+from ..dependencies import get_game_generator
 
 
 router = APIRouter()
 
 
-@router.post("/game/generate", response_model=Game)
-async def generate_game():
-    try:
-        n_connections = settings.N_CONNECTIONS
-        n_entries = settings.N_ENTRIES
-        max_mistakes = settings.MAX_MISTAKES
-        game_generator = GameGenerator(
-            api_key=settings.GEMINI_API_KEY,
-            model_version=settings.GEMINI_MODEL_VERSION,
-            generation_temperature=settings.GEMINI_GENERATION_TEMPERATURE,
-        )
-        game_spec: GameSpec = await game_generator.create_game(
-            n_connections=n_connections, n_entries=n_entries
-        )
-        game = Game(
-            n_connections=n_connections,
-            n_entries=n_entries,
-            max_mistakes=max_mistakes,
-            connections=game_spec.connections,
-        )
-        GAMES[game.game_id] = game
-        return game
+@router.post("/game/generate")
+async def generate_game(game_generator: GameGenerator = Depends(get_game_generator)):
+    async def event_generator():
+        try:
+            # The generator is already configured with the correct settings via DI
+            async for event in game_generator.create_game():
+                if event.type == "result" and event.data:
+                    # Transform GameSpec to Game
+                    game_spec = event.data
+                    if isinstance(game_spec, GameSpec):
+                        # We need to access the settings used by the generator to create the Game object
+                        # Since the generator holds the settings, we can access them
+                        settings = game_generator.settings
 
-    except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Failed to generate a new game: {e}"
-        )
+                        game = Game(
+                            n_connections=settings.N_CONNECTIONS,
+                            n_entries=settings.N_ENTRIES,
+                            max_mistakes=settings.MAX_MISTAKES,
+                            connections=game_spec.connections,
+                        )
+                        GAMES[game.game_id] = game
+                        # Update event data to be the full Game object
+                        event.data = game
+
+                yield f"{event.model_dump_json()}\n\n"
+
+        except Exception as e:
+            error_event = GameGenerationEvent(type="error", message=str(e))
+            yield f"{error_event.model_dump_json()}\n\n"
+
+    return StreamingResponse(event_generator(), media_type="text/event-stream")

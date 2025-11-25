@@ -17,7 +17,7 @@
     <dependencies>
         <dependency>
             <groupId>com.connections.game</groupId>
-            <artifactId>models</artifactId>
+            <artifactId>schemas</artifactId>
             <version>${project.version}</version>
             <type>habushu</type>
         </dependency>
