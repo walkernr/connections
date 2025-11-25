@@ -1,13 +1,17 @@
-from functools import lru_cache
-from fastapi import Depends
-from .settings import Settings
+from fastapi import Depends, Request
+from settings import Settings, get_settings
 from schemas.schemas import GenerateGameRequest
 from generator.generator import GameGenerator
+from google.genai.client import AsyncClient
+from aiolimiter import AsyncLimiter
 
 
-@lru_cache
-def get_settings():
-    return Settings()
+def get_async_client(request: Request) -> AsyncClient:
+    return request.app.state.async_client
+
+
+def get_limiter(request: Request) -> AsyncLimiter:
+    return request.app.state.limiter
 
 
 def get_game_settings(
@@ -30,5 +34,7 @@ def get_game_settings(
 
 def get_game_generator(
     settings: Settings = Depends(get_game_settings),
+    client: AsyncClient = Depends(get_async_client),
+    limiter: AsyncLimiter = Depends(get_limiter),
 ) -> GameGenerator:
-    return GameGenerator(settings=settings)
+    return GameGenerator(settings=settings, client=client, limiter=limiter)

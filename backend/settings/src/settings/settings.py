@@ -1,4 +1,5 @@
 import os
+from functools import lru_cache
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -22,7 +23,7 @@ class Settings(BaseSettings):
     ALLOWED_HOSTS: list[str] = []
     GCLOUD_PROJECT: str | None = Field(default=None)
     GEMINI_API_KEY: str | None = Field(default=None)
-    GEMINI_MODEL_VERSION: str = "gemini-3.0-pro-preview"
+    GEMINI_MODEL_VERSION: str = "gemini-3-pro-preview"
     GEMINI_GENERATION_TEMPERATURE: float = 2
     N_CONNECTIONS: int = 4
     N_ENTRIES: int = 4
@@ -50,4 +51,7 @@ class Settings(BaseSettings):
         return self
 
 
-settings = Settings()
+@lru_cache
+def get_settings() -> Settings:
+    env_file = os.getenv("ENV_FILE", ".env")
+    return Settings(_env_file=env_file) if env_file else Settings()
