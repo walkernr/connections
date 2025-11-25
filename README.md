@@ -37,7 +37,7 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     GCLOUD_PROJECT=your-gcp-project-id
     ALLOWED_HOSTS='["http://localhost:5173", "http://127.0.0.1:5173"]'
     GEMINI_API_KEY=your-gemini-api-key
-    GEMINI_MODEL_VERSION=gemini-2.5-pro
+    GEMINI_MODEL_VERSION=gemini-3-pro-preview
     GEMINI_GENERATION_TEMPERATURE=2
     N_CONNECTIONS=4
     N_ENTRIES=4
