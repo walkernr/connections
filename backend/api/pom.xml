@@ -17,6 +17,12 @@
     <dependencies>
         <dependency>
             <groupId>com.connections.game</groupId>
+            <artifactId>settings</artifactId>
+            <version>${project.version}</version>
+            <type>habushu</type>
+        </dependency>
+        <dependency>
+            <groupId>com.connections.game</groupId>
             <artifactId>schemas</artifactId>
             <version>${project.version}</version>
             <type>habushu</type>

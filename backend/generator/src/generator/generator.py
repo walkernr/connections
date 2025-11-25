@@ -1,6 +1,7 @@
 from copy import deepcopy
 import asyncio
-from google.genai.client import BaseApiClient, AsyncClient
+from google.genai.client import AsyncClient
+from aiolimiter import AsyncLimiter
 from google.genai.types import (
     GenerateContentConfig,
     AutomaticFunctionCallingConfig,
@@ -11,6 +12,7 @@ from google.genai.types import (
 )
 from collections.abc import AsyncIterator
 import logging
+from settings import Settings
 from schemas.schemas import GameSpec, Connection, GameGenerationEvent
 from .response_schema import game
 from .system_instruction import generate_system_instruction
@@ -19,13 +21,32 @@ logger = logging.getLogger(__name__)
 
 
 class GameGenerator:
-    def __init__(self, settings):
+    def __init__(self, settings: Settings, client: AsyncClient, limiter: AsyncLimiter):
         self.settings = settings
-        self.client = AsyncClient(
-            api_client=BaseApiClient(
-                api_key=settings.GEMINI_API_KEY,
+        self.client = client
+        self.limiter = limiter
+
+    async def generate_game(
+        self,
+        generation_config: GenerateContentConfig,
+        n_connections: int,
+        n_entries: int,
+    ):
+        async with self.limiter:
+            game = await self.client.models.generate_content(
+                model=self.settings.GEMINI_MODEL_VERSION,
+                contents=[
+                    Content(
+                        parts=[
+                            Part.from_text(
+                                text=f"Please construct a game of connections based on the provided instructions and schema.\nn_entries: {n_entries}\nn_connections: {n_connections}"
+                            )
+                        ]
+                    )
+                ],
+                config=generation_config,
             )
-        )
+        return game
 
     async def create_game(self) -> AsyncIterator[GameGenerationEvent]:
         n_connections = self.settings.N_CONNECTIONS
@@ -66,19 +87,7 @@ class GameGenerator:
         try:
             # Run generation in a separate task to allow yielding keep-alive events
             task = asyncio.create_task(
-                self.client.models.generate_content(
-                    model=self.settings.GEMINI_MODEL_VERSION,
-                    contents=[
-                        Content(
-                            parts=[
-                                Part.from_text(
-                                    text=f"Please construct a game of connections based on the provided instructions and schema.\nn_entries: {n_entries}\nn_connections: {n_connections}"
-                                )
-                            ]
-                        )
-                    ],
-                    config=generation_config,
-                )
+                self.generate_game(generation_config, n_connections, n_entries)
             )
 
             while not task.done():

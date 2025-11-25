@@ -307,7 +307,7 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
 function App() {
     const [gameState, setGameState] = useState<GameState | null>(null);
     const [fullGameSolution, setFullGameSolution] = useState<Game | null>(null);
-    const [loading, setLoading] = useState<boolean>(true);
+    const [loading, setLoading] = useState<boolean>(false);
     const [loadingMessage, setLoadingMessage] = useState<string>('Starting...');
     const [loadingSubMessage, setLoadingSubMessage] = useState<string>('');
     const [error, setError] = useState<string>('');
@@ -335,6 +335,7 @@ function App() {
             const response = await fetch(`${API_BASE_URL}/game/generate`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
                 body: JSON.stringify({
                     n_connections: nConnections,
                     n_entries: nEntries,
@@ -374,7 +375,11 @@ function App() {
                             }
                         } else if (event.type === 'result' && event.data) {
                             const game = event.data;
-                            const startResponse = await axios.post<GameState>(`${API_BASE_URL}/game/state/start`, { game_id: game.game_id });
+                            const startResponse = await axios.post<GameState>(
+                                `${API_BASE_URL}/game/state/start`,
+                                { game_id: game.game_id },
+                                { withCredentials: true }
+                            );
                             setGameState(startResponse.data);
                             setShuffledWords([...startResponse.data.remaining_entries].sort(() => Math.random() - 0.5));
                         } else if (event.type === 'error') {
@@ -395,14 +400,14 @@ function App() {
     }, [nConnections, nEntries, thinkingLevel, maxMistakes]);
 
     useEffect(() => {
-        handleNewGame();
-    }, []); // Run once on mount
-
-    useEffect(() => {
         if ((gameState?.lost || gameState?.won) && !fullGameSolution) {
             const fetchSolution = async () => {
                 try {
-                    const response = await axios.post<Game>(`${API_BASE_URL}/game/fetch`, { game_id: gameState.game_id });
+                    const response = await axios.post<Game>(
+                        `${API_BASE_URL}/game/fetch`,
+                        { game_id: gameState.game_id },
+                        { withCredentials: true }
+                    );
                     setFullGameSolution(response.data);
                 } catch (err) {
                     console.error("Failed to fetch game solution:", err);
@@ -432,10 +437,14 @@ function App() {
         if (selectedWords.length !== nEntries || !gameState) return;
         setLoading(true);
         try {
-            const response = await axios.post<SubmissionResponse>(`${API_BASE_URL}/game/state/submit`, {
-                game_state_id: gameState.game_state_id,
-                connection: selectedWords,
-            });
+            const response = await axios.post<SubmissionResponse>(
+                `${API_BASE_URL}/game/state/submit`,
+                {
+                    game_state_id: gameState.game_state_id,
+                    connection: selectedWords,
+                },
+                { withCredentials: true }
+            );
 
             const { match, one_away, repeat, game_state: newGameState } = response.data;
 
@@ -504,7 +513,22 @@ function App() {
             return <Alert severity="error" action={<Button onClick={handleNewGame}>Try Again</Button>}>{error}</Alert>;
         }
         if (!gameState) {
-            return <Typography>No game active.</Typography>;
+            return (
+                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8 }}>
+                    <Typography variant="h5" gutterBottom>Welcome to Connections!</Typography>
+                    <Typography variant="body1" color="text.secondary" paragraph>
+                        Group words that share a common thread.
+                    </Typography>
+                    <Button
+                        variant="contained"
+                        size="large"
+                        onClick={handleNewGame}
+                        sx={{ mt: 2, px: 4, py: 1.5, fontSize: '1.2rem' }}
+                    >
+                        Start Game
+                    </Button>
+                </Box>
+            );
         }
 
         if (gameState.won || gameState.lost) {
