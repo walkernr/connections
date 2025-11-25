@@ -16,6 +16,7 @@
     <description>Backend for the Connections Game</description>
 
     <modules>
+        <module>settings</module>
         <module>schemas</module>
         <module>generator</module>
         <module>player</module>
