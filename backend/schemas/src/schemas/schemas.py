@@ -1,16 +1,15 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List
 import uuid
 
 
 class Connection(BaseModel):
     difficulty: str
     description: str
-    entries: List[str]
+    entries: list[str]
 
 
 class GameSpec(BaseModel):
-    connections: List[Connection]
+    connections: list[Connection]
 
 
 class GameRequest(BaseModel):
@@ -22,7 +21,7 @@ class Game(BaseModel):
     n_connections: int
     n_entries: int
     max_mistakes: int
-    connections: List[Connection]
+    connections: list[Connection]
 
 
 class StartRequest(BaseModel):
@@ -35,7 +34,7 @@ class CheckRequest(BaseModel):
 
 class SubmissionRequest(BaseModel):
     game_state_id: str
-    connection: List[str]
+    connection: list[str]
 
 
 class GameStateResponse(BaseModel):
@@ -47,8 +46,8 @@ class GameStateResponse(BaseModel):
     mistakes: int
     won: bool
     lost: bool
-    remaining_entries: List[str]
-    found_connections: List[Connection]
+    remaining_entries: list[str]
+    found_connections: list[Connection]
     bad_submissions: list[list[str]]
 
 
@@ -60,5 +59,17 @@ class SubmissionResponse(BaseModel):
     one_away: bool = False
     match: bool = False
     game_state: GameStateResponse
-    submission: List[str]
-    connection: Optional[Connection] = None
+    submission: list[str]
+
+
+class GenerateGameRequest(BaseModel):
+    n_connections: int = 4
+    n_entries: int = 4
+    thinking_level: str = "LOW"
+    max_mistakes: int = 4
+
+
+class GameGenerationEvent(BaseModel):
+    type: str
+    message: str | None = None
+    data: Game | GameSpec | None = None
