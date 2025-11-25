@@ -17,7 +17,7 @@
 
     <properties>
         <group.fabric8.plugin>org.technologybrewery.fabric8</group.fabric8.plugin>
-        <docker.build.platforms>linux/amd64,linux/arm64</docker.build.platforms>
+        <docker.build.platforms>linux/amd64</docker.build.platforms>
         <docker.build.image.tag>latest</docker.build.image.tag>
     </properties>
 

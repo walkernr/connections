@@ -7,6 +7,7 @@ dependencies = [
     "fastapi>=0.115.14",
     "uvicorn[standard]>=0.35.0",
     "google-cloud-secret-manager>=2.24.0",
+    "connections-settings",
     "connections-schemas",
     "connections-generator",
     "connections-player",
@@ -19,12 +20,14 @@ dev-dependencies = [
 package = true
 
 [tool.uv.sources]
+connections-settings = { path = "../settings", editable = true }
 connections-schemas = { path = "../schemas", editable = true }
 connections-generator = { path = "../generator", editable = true }
 connections-player = { path = "../player", editable = true }
 
 [dependency-groups]
 connections_dependency_group = [
+    "connections-settings",
     "connections-schemas",
     "connections-generator",
     "connections-player",

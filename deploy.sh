@@ -23,6 +23,9 @@ else
   exit 1
 fi
 
+# Ensure gcloud commands use the project from gcp.env, regardless of the active config
+export CLOUDSDK_CORE_PROJECT=${GCLOUD_PROJECT}
+
 if [ -z "${IAP_OAUTH_CLIENT_ID:-}" ] || [ -z "${IAP_OAUTH_CLIENT_SECRET:-}" ]; then
   echo -e "${YELLOW}ERROR: IAP_OAUTH_CLIENT_ID and IAP_OAUTH_CLIENT_SECRET must be set in gcp.env${NC}"
   exit 1
@@ -43,6 +46,18 @@ if ! gcloud compute networks vpc-access connectors describe connections-connecto
 fi
 if ! gcloud compute firewall-rules describe allow-iap-and-health-checks > /dev/null 2>&1; then
     gcloud compute firewall-rules create allow-iap-and-health-checks --network=default --action=allow --direction=ingress --source-ranges=130.211.0.0/22,35.191.0.0/16 --rules=tcp
+fi
+
+# --- Step 2.5: Configure Docker Authentication and Artifact Registry ---
+echo -e "\n${BLUE}STEP 2.5/10: Configuring Docker and Artifact Registry...${NC}"
+gcloud auth configure-docker ${GCP_REGION}-docker.pkg.dev --quiet
+
+if ! gcloud artifacts repositories describe ${ARTIFACT_REPO} --location=${GCP_REGION} > /dev/null 2>&1; then
+    echo "Creating Artifact Registry repository ${ARTIFACT_REPO}..."
+    gcloud artifacts repositories create ${ARTIFACT_REPO} \
+        --repository-format=docker \
+        --location=${GCP_REGION} \
+        --description="Docker repository for Connections Game"
 fi
 
 # --- Step 3: Build and Deploy Cloud Run Services ---
@@ -95,7 +110,8 @@ fi
 # <<< CHANGE #1: ENABLE IAP ON THE API SERVICE AS WELL >>>
 echo "Applying IAP configuration to API service..."
 gcloud compute backend-services update connections-api-service --global \
-  --iap=enabled,oauth2-client-id=${IAP_OAUTH_CLIENT_ID},oauth2-client-secret=${IAP_OAUTH_CLIENT_SECRET}
+  --iap=enabled,oauth2-client-id=${IAP_OAUTH_CLIENT_ID},oauth2-client-secret=${IAP_OAUTH_CLIENT_SECRET} \
+  --session-affinity=GENERATED_COOKIE
 
 # --- Step 7: Create URL Map for Content-Based Routing ---
 echo -e "\n${BLUE}STEP 7/10: Creating URL Map...${NC}"
