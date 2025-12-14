@@ -319,7 +319,7 @@ function App() {
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [nConnections, setNConnections] = useState(4);
     const [nEntries, setNEntries] = useState(4);
-    const [thinkingLevel, setThinkingLevel] = useState('LOW');
+    const [thinkingLevel, setThinkingLevel] = useState('HIGH');
     const [maxMistakes, setMaxMistakes] = useState(4);
 
     const handleNewGame = useCallback(async () => {

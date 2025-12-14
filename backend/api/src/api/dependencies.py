@@ -1,6 +1,6 @@
 from fastapi import Depends, Request
 from settings import Settings, get_settings
-from schemas.schemas import GenerateGameRequest
+from schemas.schemas import GenerateGameRequest, Game, GameStateResponse
 from generator.generator import GameGenerator
 from google.genai.client import AsyncClient
 from aiolimiter import AsyncLimiter
@@ -12,6 +12,14 @@ def get_async_client(request: Request) -> AsyncClient:
 
 def get_limiter(request: Request) -> AsyncLimiter:
     return request.app.state.limiter
+
+
+def get_games(request: Request) -> dict[str, Game]:
+    return request.app.state.games
+
+
+def get_game_states(request: Request) -> dict[str, GameStateResponse]:
+    return request.app.state.game_states
 
 
 def get_game_settings(

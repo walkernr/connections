@@ -41,7 +41,8 @@ async def lifespan(app: FastAPI):
         )
     )
     app.state.limiter = AsyncLimiter(10, 60)
-
+    app.state.games = {}
+    app.state.game_states = {}
     yield
 
 
