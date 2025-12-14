@@ -2,15 +2,17 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 from generator.generator import GameGenerator
 from schemas.schemas import Game, GameSpec, GameGenerationEvent
-from ..state import GAMES
-from ..dependencies import get_game_generator
+from ..dependencies import get_games, get_game_generator
 
 
 router = APIRouter()
 
 
 @router.post("/game/generate")
-async def generate_game(game_generator: GameGenerator = Depends(get_game_generator)):
+async def generate_game(
+    game_generator: GameGenerator = Depends(get_game_generator),
+    games: dict[str, Game] = Depends(get_games),
+):
     async def event_generator():
         try:
             # The generator is already configured with the correct settings via DI
@@ -29,7 +31,7 @@ async def generate_game(game_generator: GameGenerator = Depends(get_game_generat
                             max_mistakes=settings.MAX_MISTAKES,
                             connections=game_spec.connections,
                         )
-                        GAMES[game.game_id] = game
+                        games[game.game_id] = game
                         # Update event data to be the full Game object
                         event.data = game
 

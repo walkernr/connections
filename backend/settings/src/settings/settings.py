@@ -2,6 +2,9 @@ import os
 from functools import lru_cache
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_gemini_api_key_from_gcp(project_id: str | None) -> str | None:
@@ -14,7 +17,7 @@ def get_gemini_api_key_from_gcp(project_id: str | None) -> str | None:
         response = client.access_secret_version(request={"name": name})
         return response.payload.data.decode("UTF-8")
     except Exception as e:
-        print(f"Could not fetch secret from GCP: {e}")
+        logger.warning(f"Could not fetch secret from GCP: {e}")
         return None
 
 
@@ -24,11 +27,11 @@ class Settings(BaseSettings):
     GCLOUD_PROJECT: str | None = Field(default=None)
     GEMINI_API_KEY: str | None = Field(default=None)
     GEMINI_MODEL_VERSION: str = "gemini-3-pro-preview"
-    GEMINI_GENERATION_TEMPERATURE: float = 2
+    GEMINI_GENERATION_TEMPERATURE: float = 1
     N_CONNECTIONS: int = 4
     N_ENTRIES: int = 4
     MAX_MISTAKES: int = 4
-    THINKING_LEVEL: str = "LOW"
+    THINKING_LEVEL: str = "HIGH"
 
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"

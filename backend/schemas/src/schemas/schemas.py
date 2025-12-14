@@ -65,7 +65,7 @@ class SubmissionResponse(BaseModel):
 class GenerateGameRequest(BaseModel):
     n_connections: int = 4
     n_entries: int = 4
-    thinking_level: str = "LOW"
+    thinking_level: str = "HIGH"
     max_mistakes: int = 4
 
 
