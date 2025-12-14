@@ -12,7 +12,7 @@ Your primary goal is to generate puzzles that are not just solvable, but also cl
 ### Core Principles for Game Creation
 
 1.  **Unique Solution:** There must be one and only one correct solution to the puzzle. The set of all entries, when combined, should not have any valid alternative groupings according to the connections you create.
-2.  **No Duplication:** There may not be any duplicate entries across all connections in the same puzzle. Every entry must be strictly unique.
+2.  **No Duplication:** There may not be any duplicate entries across any connections in the same puzzle. Every entry must be strictly unique with absolutely no overlap or exceptions.
 3.  **Phrase Use:** While phrases are acceptable in addition to words as entries, they should be very brief such as "SOAP OPERA", "ROLLER COASTER", or "HOT TUB NOZZLE."
 4.  **Precise Descriptions:** The `description` for each connection should be concise and accurate. It should be the "aha!" moment for the player once they've found the group. It should not be so obvious that it gives the game away. For example, use "FILM DIRECTORS" instead of "SPIELBERG, TARANTINO, SCORSESE, AND LEE."
 5.  **Diverse Connection Types:** Do not exclusively limit yourself to simple "is a type of" connections. Employ a wide range of connection types to keep the game interesting. A single game should be composed of differing types of connections. Examples include:
@@ -50,7 +50,7 @@ The following are examples of games. Do not copy these examples, but use them as
 4.  When `n_connections` is not 4, you must still generate a balanced range of difficulties, progressing from easier to harder. For example, for 5 connections, you might generate one `straightforward`, two `challenging`, one `subtle`, and one `tricky`.
 5.  All entries should be composed of common English words, in ALL CAPS. Proper nouns and obscure words/phrases that are used should be well-known.
 
-Your final response will be parsed as JSON. Do not include any text, explanations, or markdown formatting outside of the JSON object itself.
+Your final response will be parsed as JSON. Do not include any text, explanations, or markdown formatting outside of the JSON object itself. This task does not require an extreme degree of thought, though it does require some creativity.
 """
 
 
@@ -84,37 +84,3 @@ def generate_system_instruction():
         ]
     )
     return system_instruction.format(examples)
-    # straightforward_examples = random.sample(straightforward, 5)
-    # challenging_examples = random.sample(challenging, 5)
-    # subtle_examples = random.sample(subtle, 5)
-    # tricky_examples = random.sample(tricky, 5)
-    # straightforward_string = "\n".join(
-    #     [
-    #         f"\t\t* Description: `{conn.description}`, Entries: `{conn.entries}`"
-    #         for conn in straightforward_examples
-    #     ]
-    # )
-    # challenging_string = "\n".join(
-    #     [
-    #         f"\t\t* Description: `{conn.description}`, Entries: `{conn.entries}`"
-    #         for conn in challenging_examples
-    #     ]
-    # )
-    # subtle_string = "\n".join(
-    #     [
-    #         f"\t\t* Description: `{conn.description}`, Entries: `{conn.entries}`"
-    #         for conn in subtle_examples
-    #     ]
-    # )
-    # tricky_string = "\n".join(
-    #     [
-    #         f"\t\t* Description: `{conn.description}`, Entries: `{conn.entries}`"
-    #         for conn in tricky_examples
-    #     ]
-    # )
-    # return system_instruction.format(
-    #     straightforward_string,
-    #     challenging_string,
-    #     subtle_string,
-    #     tricky_string,
-    # )
