@@ -37,8 +37,9 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     GCLOUD_PROJECT=connections-game
     ALLOWED_HOSTS='["http://localhost:5173", "http://127.0.0.1:5173"]'
     GEMINI_API_KEY=your-gemini-api-key
-    GEMINI_MODEL_VERSION=gemini-3-pro-preview
-    GEMINI_GENERATION_TEMPERATURE=2
+    MODEL_NAME=gemini-3-flash-preview
+    THINKING_LEVEL=MINIMAL
+    TEMPERATURE=1
     N_CONNECTIONS=4
     N_ENTRIES=4
     MAX_MISTAKES=4

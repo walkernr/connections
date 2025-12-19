@@ -32,10 +32,12 @@ def get_game_settings(
     game_settings = settings.model_copy()
 
     # Override with request values
+    game_settings.MODEL_NAME = request.model_name
+    game_settings.THINKING_LEVEL = request.thinking_level
+    game_settings.TEMPERATURE = request.temperature
     game_settings.N_CONNECTIONS = request.n_connections
     game_settings.N_ENTRIES = request.n_entries
     game_settings.MAX_MISTAKES = request.max_mistakes
-    game_settings.THINKING_LEVEL = request.thinking_level
 
     return game_settings
 
