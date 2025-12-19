@@ -3,7 +3,7 @@ name = "connections-generator"
 version = "1.0.0.dev"
 description = "Module to generate Connections game puzzles."
 dependencies = [
-    "google-genai>=1.52.0",
+    "google-genai>=1.56.0",
     "pydantic-settings>=2.10.1",
     "aiolimiter>=1.2.1",
     "connections-settings",
