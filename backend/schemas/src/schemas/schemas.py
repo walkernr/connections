@@ -63,9 +63,11 @@ class SubmissionResponse(BaseModel):
 
 
 class GenerateGameRequest(BaseModel):
+    model_name: str = "gemini-3-flash-preview"
+    thinking_level: str = "MINIMAL"
+    temperature: float = 1
     n_connections: int = 4
     n_entries: int = 4
-    thinking_level: str = "HIGH"
     max_mistakes: int = 4
 
 

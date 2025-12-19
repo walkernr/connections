@@ -34,7 +34,7 @@ class GameGenerator:
     ):
         async with self.limiter:
             game = await self.client.models.generate_content(
-                model=self.settings.GEMINI_MODEL_VERSION,
+                model=self.settings.MODEL_NAME,
                 contents=[
                     Content(
                         parts=[
@@ -66,11 +66,23 @@ class GameGenerator:
         game_spec.items.properties["entries"].min_items = n_entries
         game_spec.items.properties["entries"].max_items = n_entries
 
-        t_level = ThinkingLevel.HIGH if thinking_level == "HIGH" else ThinkingLevel.LOW
-
+        if self.settings.MODEL_NAME == "gemini-3-pro-preview":
+            t_level = (
+                ThinkingLevel.LOW if thinking_level == "LOW" else ThinkingLevel.HIGH
+            )
+        else:
+            if thinking_level == "MINIMAL":
+                t_level = ThinkingLevel.MINIMAL
+            elif thinking_level == "LOW":
+                t_level = ThinkingLevel.LOW
+            elif thinking_level == "MEDIUM":
+                t_level = ThinkingLevel.MEDIUM
+            else:
+                t_level = ThinkingLevel.HIGH
+        temperature = min(2, max(0, self.settings.TEMPERATURE))
         generation_config = GenerateContentConfig(
             system_instruction=generate_system_instruction(),
-            temperature=self.settings.GEMINI_GENERATION_TEMPERATURE,
+            temperature=temperature,
             response_mime_type="application/json",
             response_schema=game_spec,
             thinking_config=ThinkingConfig(

@@ -26,12 +26,12 @@ class Settings(BaseSettings):
     ALLOWED_HOSTS: list[str] = []
     GCLOUD_PROJECT: str | None = Field(default=None)
     GEMINI_API_KEY: str | None = Field(default=None)
-    GEMINI_MODEL_VERSION: str = "gemini-3-pro-preview"
-    GEMINI_GENERATION_TEMPERATURE: float = 1
+    MODEL_NAME: str = "gemini-3-flash-preview"
+    THINKING_LEVEL: str = "MINIMAL"
+    TEMPERATURE: float = 1
     N_CONNECTIONS: int = 4
     N_ENTRIES: int = 4
     MAX_MISTAKES: int = 4
-    THINKING_LEVEL: str = "HIGH"
 
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"

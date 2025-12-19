@@ -20,6 +20,10 @@ import {
     DialogContent,
     DialogActions,
     Slider,
+    Select,
+    MenuItem,
+    FormControl,
+    InputLabel,
 } from '@mui/material';
 import SettingsIcon from '@mui/icons-material/Settings';
 
@@ -92,8 +96,13 @@ const difficultyColors: Record<string, { background: string; text: string }> = {
 };
 
 // --- Typed Component Props ---
-interface WordCardProps {
+interface WordItem {
+    id: string;
     word: string;
+}
+
+interface WordCardProps {
+    item: WordItem;
     onWordClick: () => void;
     isSelected: boolean;
 }
@@ -102,7 +111,7 @@ interface SolvedConnectionProps {
 }
 
 // --- React Components ---
-const WordCard: React.FC<WordCardProps> = ({ word, onWordClick, isSelected }) => {
+const WordCard: React.FC<WordCardProps> = ({ item, onWordClick, isSelected }) => {
     const textRef = useRef<HTMLSpanElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -125,7 +134,7 @@ const WordCard: React.FC<WordCardProps> = ({ word, onWordClick, isSelected }) =>
         } else {
             text.style.fontSize = `${baselineFontSize}px`;
         }
-    }, [word]);
+    }, [item.word]);
 
     return (
         <Paper
@@ -161,7 +170,7 @@ const WordCard: React.FC<WordCardProps> = ({ word, onWordClick, isSelected }) =>
                     whiteSpace: 'nowrap',
                 }}
             >
-                {word}
+                {item.word}
             </Typography>
         </Paper>
     );
@@ -234,26 +243,57 @@ interface SettingsDialogProps {
     setThinkingLevel: (val: string) => void;
     maxMistakes: number;
     setMaxMistakes: (val: number) => void;
+    modelName: string;
+    setModelName: (val: string) => void;
+    temperature: number;
+    setTemperature: (val: number) => void;
 }
 
 const SettingsDialog: React.FC<SettingsDialogProps> = ({
     open, onClose, nConnections, setNConnections, nEntries, setNEntries,
-    thinkingLevel, setThinkingLevel, maxMistakes, setMaxMistakes
+    thinkingLevel, setThinkingLevel, maxMistakes, setMaxMistakes,
+    modelName, setModelName, temperature, setTemperature
 }) => {
+    const isPro = modelName === 'gemini-3-pro-preview';
+
+    // Reset thinking level if switching models and current level is invalid
+    useEffect(() => {
+        if (isPro) {
+            if (thinkingLevel === 'MINIMAL' || thinkingLevel === 'MEDIUM') {
+                setThinkingLevel('LOW');
+            }
+        }
+    }, [modelName, thinkingLevel, setThinkingLevel, isPro]);
+
     return (
         <Dialog open={open} onClose={onClose}>
             <DialogTitle>Game Settings</DialogTitle>
             <DialogContent sx={{ width: 300 }}>
-                <Typography gutterBottom>Number of Connections: {nConnections}</Typography>
-                <Slider
-                    value={nConnections}
-                    onChange={(_, val) => setNConnections(val as number)}
-                    min={2}
-                    max={6}
-                    step={1}
-                    marks
-                    valueLabelDisplay="auto"
-                />
+                <Box sx={{ mt: 1 }}>
+                    <FormControl fullWidth>
+                        <InputLabel>Model</InputLabel>
+                        <Select
+                            value={modelName}
+                            label="Model"
+                            onChange={(e) => setModelName(e.target.value)}
+                        >
+                            <MenuItem value="gemini-3-flash-preview">Flash</MenuItem>
+                            <MenuItem value="gemini-3-pro-preview">Pro</MenuItem>
+                        </Select>
+                    </FormControl>
+                </Box>
+                <Box sx={{ mt: 2 }}>
+                    <Typography gutterBottom>Number of Connections: {nConnections}</Typography>
+                    <Slider
+                        value={nConnections}
+                        onChange={(_, val) => setNConnections(val as number)}
+                        min={2}
+                        max={6}
+                        step={1}
+                        marks
+                        valueLabelDisplay="auto"
+                    />
+                </Box>
                 <Box sx={{ mt: 2 }}>
                     <Typography gutterBottom>Entries per Connection: {nEntries}</Typography>
                     <Slider
@@ -280,20 +320,52 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                 </Box>
                 <Box sx={{ mt: 2 }}>
                     <Typography gutterBottom>Thinking Level</Typography>
-                    <Box sx={{ display: 'flex', gap: 2 }}>
+                    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                        {!isPro && (
+                            <Button
+                                variant={thinkingLevel === 'MINIMAL' ? 'contained' : 'outlined'}
+                                onClick={() => setThinkingLevel('MINIMAL')}
+                                size="small"
+                            >
+                                Minimal
+                            </Button>
+                        )}
                         <Button
                             variant={thinkingLevel === 'LOW' ? 'contained' : 'outlined'}
                             onClick={() => setThinkingLevel('LOW')}
+                            size="small"
                         >
                             Low
                         </Button>
+                        {!isPro && (
+                            <Button
+                                variant={thinkingLevel === 'MEDIUM' ? 'contained' : 'outlined'}
+                                onClick={() => setThinkingLevel('MEDIUM')}
+                                size="small"
+                            >
+                                Medium
+                            </Button>
+                        )}
                         <Button
                             variant={thinkingLevel === 'HIGH' ? 'contained' : 'outlined'}
                             onClick={() => setThinkingLevel('HIGH')}
+                            size="small"
                         >
                             High
                         </Button>
                     </Box>
+                </Box>
+                <Box sx={{ mt: 2 }}>
+                    <Typography gutterBottom>Temperature: {temperature}</Typography>
+                    <Slider
+                        value={temperature}
+                        onChange={(_, val) => setTemperature(val as number)}
+                        min={0}
+                        max={2}
+                        step={0.1}
+                        marks
+                        valueLabelDisplay="auto"
+                    />
                 </Box>
             </DialogContent>
             <DialogActions>
@@ -312,15 +384,24 @@ function App() {
     const [loadingSubMessage, setLoadingSubMessage] = useState<string>('');
     const [error, setError] = useState<string>('');
     const [selectedWords, setSelectedWords] = useState<string[]>([]);
-    const [shuffledWords, setShuffledWords] = useState<string[]>([]);
+    const [shuffledWords, setShuffledWords] = useState<WordItem[]>([]);
     const [feedback, setFeedback] = useState<{ open: boolean; message: string }>({ open: false, message: '' });
 
     // Settings
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [nConnections, setNConnections] = useState(4);
     const [nEntries, setNEntries] = useState(4);
-    const [thinkingLevel, setThinkingLevel] = useState('HIGH');
+    const [thinkingLevel, setThinkingLevel] = useState('MINIMAL');
     const [maxMistakes, setMaxMistakes] = useState(4);
+    const [modelName, setModelName] = useState('gemini-3-flash-preview');
+    const [temperature, setTemperature] = useState(1);
+
+    const createWordItems = (words: string[]): WordItem[] => {
+        return words.map((word, index) => ({
+            id: `${word}-${index}-${Math.random().toString(36).substr(2, 9)}`,
+            word
+        }));
+    };
 
     const handleNewGame = useCallback(async () => {
         setLoading(true);
@@ -337,9 +418,11 @@ function App() {
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
                 body: JSON.stringify({
+                    model_name: modelName,
+                    thinking_level: thinkingLevel,
+                    temperature: temperature,
                     n_connections: nConnections,
                     n_entries: nEntries,
-                    thinking_level: thinkingLevel,
                     max_mistakes: maxMistakes
                 })
             });
@@ -381,7 +464,7 @@ function App() {
                                 { withCredentials: true }
                             );
                             setGameState(startResponse.data);
-                            setShuffledWords([...startResponse.data.remaining_entries].sort(() => Math.random() - 0.5));
+                            setShuffledWords(createWordItems(startResponse.data.remaining_entries).sort(() => Math.random() - 0.5));
                         } else if (event.type === 'error') {
                             throw new Error(event.message || 'Unknown error during generation');
                         }
@@ -397,7 +480,7 @@ function App() {
         } finally {
             setLoading(false);
         }
-    }, [nConnections, nEntries, thinkingLevel, maxMistakes]);
+    }, [nConnections, nEntries, thinkingLevel, maxMistakes, modelName, temperature]);
 
     useEffect(() => {
         if ((gameState?.lost || gameState?.won) && !fullGameSolution) {
@@ -417,20 +500,18 @@ function App() {
         }
     }, [gameState, fullGameSolution]);
 
-    const handleWordClick = (word: string) => {
+    const handleWordClick = (id: string) => {
         if (gameState?.won || gameState?.lost) return;
-        const newSelectedWords = selectedWords.includes(word)
-            ? selectedWords.filter((w) => w !== word)
-            : [...selectedWords, word];
+        const newSelectedWords = selectedWords.includes(id)
+            ? selectedWords.filter((w) => w !== id)
+            : [...selectedWords, id];
         if (newSelectedWords.length <= nEntries) {
             setSelectedWords(newSelectedWords);
         }
     };
 
     const handleShuffle = () => {
-        if (gameState?.remaining_entries) {
-            setShuffledWords([...gameState.remaining_entries].sort(() => Math.random() - 0.5));
-        }
+        setShuffledWords(prev => [...prev].sort(() => Math.random() - 0.5));
     };
 
     const handleSubmit = async () => {
@@ -441,7 +522,7 @@ function App() {
                 `${API_BASE_URL}/game/state/submit`,
                 {
                     game_state_id: gameState.game_state_id,
-                    connection: selectedWords,
+                    connection: selectedWords.map(id => shuffledWords.find(w => w.id === id)?.word || ''),
                 },
                 { withCredentials: true }
             );
@@ -451,7 +532,7 @@ function App() {
             setGameState(newGameState);
             if (match) {
                 setFeedback({ open: true, message: 'Correct!' });
-                setShuffledWords([...newGameState.remaining_entries].sort(() => Math.random() - 0.5));
+                setShuffledWords(createWordItems(newGameState.remaining_entries).sort(() => Math.random() - 0.5));
                 setSelectedWords([]);
             } else if (repeat) {
                 setFeedback({ open: true, message: 'Already tried that group!' });
@@ -550,12 +631,12 @@ function App() {
                 </Box>
 
                 <Grid container spacing={1}>
-                    {shuffledWords.map((word) => (
-                        <Grid item xs={12 / nEntries} key={word}>
+                    {shuffledWords.map((item) => (
+                        <Grid item xs={12 / nEntries} key={item.id}>
                             <WordCard
-                                word={word}
-                                onWordClick={() => handleWordClick(word)}
-                                isSelected={selectedWords.includes(word)}
+                                item={item}
+                                onWordClick={() => handleWordClick(item.id)}
+                                isSelected={selectedWords.includes(item.id)}
                             />
                         </Grid>
                     ))}
@@ -601,6 +682,10 @@ function App() {
                     setThinkingLevel={setThinkingLevel}
                     maxMistakes={maxMistakes}
                     setMaxMistakes={setMaxMistakes}
+                    modelName={modelName}
+                    setModelName={setModelName}
+                    temperature={temperature}
+                    setTemperature={setTemperature}
                 />
                 <Snackbar
                     open={feedback.open}
