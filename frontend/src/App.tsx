@@ -535,7 +535,8 @@ function App() {
                 setShuffledWords(createWordItems(newGameState.remaining_entries).sort(() => Math.random() - 0.5));
                 setSelectedWords([]);
             } else if (repeat) {
-                setFeedback({ open: true, message: 'Already tried that group!' });
+                const msg = one_away ? 'Already tried that group! (One away...)' : 'Already tried that group!';
+                setFeedback({ open: true, message: msg });
             } else if (one_away) {
                 setFeedback({ open: true, message: 'One away...' });
             } else {
