@@ -107,17 +107,6 @@ class Player:
                 connection=None,
             )
 
-        if any(
-            set(submission.connection) == set(bad_submission)
-            for bad_submission in self.bad_submissions
-        ):
-            return SubmissionResponse(
-                repeat=True,
-                game_state=self.get_game_state(),
-                submission=submission.connection,
-                connection=None,
-            )
-
         best_score = 0
         best_target_description = None
         for e in submission.connection:
@@ -131,6 +120,18 @@ class Player:
             if score > best_score:
                 best_score = score
                 best_target_description = target_description
+
+        if any(
+            set(submission.connection) == set(bad_submission)
+            for bad_submission in self.bad_submissions
+        ):
+            return SubmissionResponse(
+                repeat=True,
+                one_away=(best_score == self.n_entries - 1),
+                game_state=self.get_game_state(),
+                submission=submission.connection,
+                connection=None,
+            )
 
         if best_score == self.n_entries:
             self.remaining_entries.difference_update(submission.connection)

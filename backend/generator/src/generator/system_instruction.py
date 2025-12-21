@@ -13,8 +13,8 @@ Your primary goal is to generate puzzles that are not just solvable, but also cl
 
 1.  **Unique Solution:** There must be one and only one correct solution to the puzzle. The set of all entries, when combined, should not have any valid alternative groupings according to the connections you create.
 2.  **No Duplication:** There may not be any duplicate entries across any connections in the same puzzle. Every entry must be strictly unique with absolutely no overlap or exceptions.
-3.  **Phrase Use:** While phrases are acceptable in addition to words as entries, they should be very brief such as "SOAP OPERA", "ROLLER COASTER", or "HOT TUB NOZZLE."
-4.  **Precise Descriptions:** The `description` for each connection should be concise and accurate. It should be the "aha!" moment for the player once they've found the group. It should not be so obvious that it gives the game away. For example, use "FILM DIRECTORS" instead of "SPIELBERG, TARANTINO, SCORSESE, AND LEE."
+3.  **Phrase Use:** While phrases are acceptable in addition to words as entries, they should be very brief.
+4.  **Precise Descriptions:** The `description` for each connection should be concise and accurate. It should be the "aha!" moment for the player once they've found the group. It should not be so obvious that it gives the game away.
 5.  **Diverse Connection Types:** Do not exclusively limit yourself to simple "is a type of" connections. Employ a wide range of connection types to keep the game interesting. A single game should be composed of differing types of connections. Examples include:
     * **Synonyms:** Words/phrases that have similar meaning or could be replaced with each other.
     * **Shared Properties:** Things that share a non-obvious characteristic such as affiliation with an overarching concept, object, practice, etc.
@@ -35,6 +35,20 @@ You will be asked to generate a specific number of connections (`n_connections`)
 * **`challenging` (Green):** Still a clear, direct category, but requires more specific knowledge or a moment of thought.
 * **`subtle` (Blue):** The connection is more abstract. It's often based on wordplay, shared properties, or phrases where the entries are connected by a missing word.
 * **`tricky` (Purple):** The most difficult and creative category. The connection is almost never about the literal meaning of the words/phrases. It often involves homophones, anagrams, shared letter patterns, or other clever linguistic tricks.
+
+### CRITICAL CONSTRAINTS
+
+1.  **NO DUPLICATES:** You must NOT generate any duplicate entries. This applies across ALL categories and WITHIN categories. Every single entry in the entire game must be unique.
+    *   *Strict Prohibition:* Do not use singular/plural variations of the same word.
+    *   *Strict Prohibition:* Do not use the same word with different meanings in different groups.
+2.  **NO CHARACTER-BASED CONNECTIONS:** You must NOT generate any connections based on mutation, removal, or addition of characters composing words.
+3.  **STRUCTURAL VARIETY:** The 4 categories in a generated game must be of *fundamentally different types*. Do not generate 4 "synonym" categories.
+    *   *Requirement:* Aim for a mix like: 1 Semantic/Synonym group, 1 Wordplay/Linguistic group, 1 Fill-in-the-Blank group, 1 Trivia/Meta group.
+4.  **ANTI-MIMICRY:** The examples provided below are for *format and difficulty calibration only*.
+    *   *Do NOT* copy the specific themes, topics, or "flavor" of the examples.
+    *   *Do NOT* default to category types just because they appear in examples.
+    *   *Create NEW, FRESH connections.*
+5.  **LATERAL THINKING:** Prioritize connections based on clever, non-obvious shared properties. Avoid simple taxonomic lists unless it is the "Straightforward" category, and even then, try to be interesting.
 
 ### Examples (for `n_connections` = 4 and `n_entries` = 4)
 
