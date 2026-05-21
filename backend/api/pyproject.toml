@@ -4,9 +4,8 @@ version = "1.0.0.dev"
 description = "FastAPI backend for the Connections game."
 requires-python = ">=3.12.0, <3.13.0"
 dependencies = [
-    "fastapi>=0.115.14",
-    "uvicorn[standard]>=0.35.0",
-    "google-cloud-secret-manager>=2.24.0",
+    "fastapi>=0.136.1",
+    "uvicorn[standard]>=0.47.0",
     "connections-settings",
     "connections-schemas",
     "connections-generator",
@@ -14,9 +13,6 @@ dependencies = [
 ]
 
 [tool.uv]
-dev-dependencies = [
-    "ruff>=0.12.1",
-]
 package = true
 
 [tool.uv.sources]
@@ -32,9 +28,11 @@ connections_dependency_group = [
     "connections-generator",
     "connections-player",
 ]
+dev = [
+    "ruff>=0.15.3",
+]
 
-
-# Added by habushu-maven-plugin at 2025-07-02T16:25:09.969878743 to use https://pypi.org/simple/ as source repository for installing dependencies
+# Added by habushu-maven-plugin at 2026-05-20T23:37:02.990393022 to use https://pypi.org/simple/ as source repository for installing dependencies
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple/"
