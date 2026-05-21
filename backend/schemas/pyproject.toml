@@ -2,20 +2,19 @@
 name = "connections-schemas"
 version = "1.0.0.dev"
 description = "Shared Pydantic models for the Connections Game application."
-dependencies = ["pydantic>=2.11.7"]
+dependencies = ["pydantic>=2.13.4"]
 
 [tool.uv]
-dev-dependencies = ["ruff>=0.12.1"]
 package = true
 
+[dependency-groups]
+dev = [
+    "ruff>=0.15.3",
+]
 
-# Added by habushu-maven-plugin at 2025-07-02T02:50:56.435848238 to use https://pypi.org/simple/ as source repository for installing dependencies
+
+# Added by habushu-maven-plugin at 2026-05-20T23:36:44.401654233 to use https://pypi.org/simple/ as source repository for installing dependencies
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple/"
 publish-url = "https://pypi.org/simple/"
-
-[dependency-groups]
-dev = [
-    "ruff>=0.12.1",
-]

@@ -22,9 +22,9 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
 
 ### Prerequisites
 
-* Java (JDK 17+)
-* Apache Maven (or `mvnd`)
-* Docker and Docker Compose
+- Java (JDK 17+)
+- Apache Maven (or `mvnd`)
+- Docker and Docker Compose
 
 ### Running for Development
 
@@ -37,7 +37,7 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     GCLOUD_PROJECT=your-gcp-project-id
     ALLOWED_HOSTS='["http://localhost:5173", "http://127.0.0.1:5173"]'
     GEMINI_API_KEY=your-gemini-api-key
-    MODEL_NAME=gemini-3-flash-preview
+    MODEL_NAME=gemini-3.5-flash
     THINKING_LEVEL=MINIMAL
     TEMPERATURE=1
     N_CONNECTIONS=4
@@ -53,16 +53,16 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     mvnd clean install
     ```
 
-2. **Run with Docker Compose:**
+1. **Run with Docker Compose:**
     This starts the `backend` and `frontend` services.
 
     ```bash
     docker-compose up
     ```
 
-3. **Access the Application:**
-   * **Frontend:** [http://localhost:5173](http://localhost:5173)
-   * **Backend API Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
+1. **Access the Application:**
+   - **Frontend:** [http://localhost:5173](http://localhost:5173)
+   - **Backend API Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ---
 ---
@@ -75,13 +75,14 @@ This guide details how to deploy the application to Google Cloud Platform using 
 
 The final deployment consists of:
 
-* Two private **Cloud Run** services (frontend and backend).
-* A **VPC Connector** to allow the services to communicate.
-* A Global External HTTPS **Load Balancer** to provide a single, secure point of entry.
-* **Identity-Aware Proxy (IAP)** enabled on the load balancer to protect the application with Google-account-based login.
-* A **Google-managed SSL certificate** for secure `https://` traffic on a custom domain.
+- Two private **Cloud Run** services (frontend and backend).
+- A **VPC Connector** to allow the services to communicate.
+- A Global External HTTPS **Load Balancer** to provide a single, secure point of entry.
+- **Identity-Aware Proxy (IAP)** enabled on the load balancer to protect the application with Google-account-based login.
+- A **Google-managed SSL certificate** for secure `https://` traffic on a custom domain.
 
 ---
+
 ### Step 1: GCP Prerequisites
 
 1. **Install `gcloud` CLI:** Make sure you have the [Google Cloud SDK](https://cloud.google.com/sdk/docs/install) installed and authenticated (`gcloud auth login`).
@@ -104,9 +105,9 @@ This defines your application's identity for the Google login screen.
 1. Navigate to the [**OAuth consent screen** page](https://console.cloud.google.com/apis/credentials/consent) in the Cloud Console.
 2. Choose User Type **"External"** and click **Create**.
 3. Fill in the required app information:
-    * **App name:** `Connections Game`
-    * **User support email:** (Your email address)
-    * **Developer contact information:** (Your email address again)
+    - **App name:** `Connections Game`
+    - **User support email:** (Your email address)
+    - **Developer contact information:** (Your email address again)
 4. Click **SAVE AND CONTINUE** through the "Scopes" and "Test users" pages. No changes are needed there.
 5. Click **BACK TO DASHBOARD** on the summary page.
 
@@ -178,18 +179,18 @@ The script is idempotent and will create all the necessary GCP resources: Cloud 
 
 1. Get a domain: Register a domain using [Cloud Domains](https://console.cloud.google.com/net-services/domains) or any other registrar.
 2. Get your Load Balancer's IP: At the end of the deploy.sh script, the static IP address for your load balancer is printed.
-3. Create a DNS 'A' Record: In your domain's DNS settings (either in [Cloud DNS](https://console.cloud.google.com/net-services/dns/zones) or your third-party provider), create an A record that points your desired subdomain (e.g., www.your-domain.com) to the load balancer's IP address.
+3. Create a DNS 'A' Record: In your domain's DNS settings (either in [Cloud DNS](https://console.cloud.google.com/net-services/dns/zones) or your third-party provider), create an A record that points your desired subdomain (e.g., <www.your-domain.com>) to the load balancer's IP address.
 
 #### B. Authorize Your Domain for IAP
 
 1. Go back to the [Credentials](https://console.cloud.google.com/apis/credentials) page and click on your OAuth client.
-2. Under "Authorized JavaScript origins", add your full domain URI (e.g., https://www.your-domain.com).
-3. Under "Authorized redirect URIs", add the IAP handler URI (e.g., https://www.your-domain.com/_gcp_iap/handler).
+2. Under "Authorized JavaScript origins", add your full domain URI (e.g., <https://www.your-domain.com>).
+3. Under "Authorized redirect URIs", add the IAP handler URI (e.g., <https://www.your-domain.com/_gcp_iap/handler>).
 4. Click Save.
 
 #### C. Create a Google-Managed SSL Certificate
 
-1. Run the following commands to create a free, auto-renewing SSL certificate and attach it to your load balancer. Replace www.your-domain.com with your actual domain.
+1. Run the following commands to create a free, auto-renewing SSL certificate and attach it to your load balancer. Replace <www.your-domain.com> with your actual domain.
 
     ```bash
     # Create the certificate
@@ -201,4 +202,4 @@ The script is idempotent and will create all the necessary GCP resources: Cloud 
 
 2. Wait: It can take 15-60 minutes for the new SSL certificate to become ACTIVE. You can check its status on the Certificates page.
 
-Once the certificate is active, your deployment is complete and can be accessed at https://www.your-domain.com.
+Once the certificate is active, your deployment is complete and can be accessed at <https://www.your-domain.com>.

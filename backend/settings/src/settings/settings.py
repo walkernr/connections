@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     ALLOWED_HOSTS: list[str] = []
     GCLOUD_PROJECT: str | None = Field(default=None)
     GEMINI_API_KEY: str | None = Field(default=None)
-    MODEL_NAME: str = "gemini-3-flash-preview"
+    MODEL_NAME: str = "gemini-3.5-flash"
     THINKING_LEVEL: str = "MINIMAL"
     TEMPERATURE: float = 1
     N_CONNECTIONS: int = 4

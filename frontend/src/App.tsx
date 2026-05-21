@@ -254,12 +254,12 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
     thinkingLevel, setThinkingLevel, maxMistakes, setMaxMistakes,
     modelName, setModelName, temperature, setTemperature
 }) => {
-    const isPro = modelName === 'gemini-3-pro-preview';
+    const isPro = modelName === 'gemini-3.1-pro-preview';
 
     // Reset thinking level if switching models and current level is invalid
     useEffect(() => {
         if (isPro) {
-            if (thinkingLevel === 'MINIMAL' || thinkingLevel === 'MEDIUM') {
+            if (thinkingLevel === 'MINIMAL') {
                 setThinkingLevel('LOW');
             }
         }
@@ -277,8 +277,9 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                             label="Model"
                             onChange={(e) => setModelName(e.target.value)}
                         >
-                            <MenuItem value="gemini-3-flash-preview">Flash</MenuItem>
-                            <MenuItem value="gemini-3-pro-preview">Pro</MenuItem>
+                            <MenuItem value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</MenuItem>
+                            <MenuItem value="gemini-3.5-flash">Gemini 3.5 Flash</MenuItem>
+                            <MenuItem value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview</MenuItem>
                         </Select>
                     </FormControl>
                 </Box>
@@ -337,15 +338,13 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                         >
                             Low
                         </Button>
-                        {!isPro && (
-                            <Button
-                                variant={thinkingLevel === 'MEDIUM' ? 'contained' : 'outlined'}
-                                onClick={() => setThinkingLevel('MEDIUM')}
-                                size="small"
-                            >
-                                Medium
-                            </Button>
-                        )}
+                        <Button
+                            variant={thinkingLevel === 'MEDIUM' ? 'contained' : 'outlined'}
+                            onClick={() => setThinkingLevel('MEDIUM')}
+                            size="small"
+                        >
+                            Medium
+                        </Button>
                         <Button
                             variant={thinkingLevel === 'HIGH' ? 'contained' : 'outlined'}
                             onClick={() => setThinkingLevel('HIGH')}
@@ -393,7 +392,7 @@ function App() {
     const [nEntries, setNEntries] = useState(4);
     const [thinkingLevel, setThinkingLevel] = useState('MINIMAL');
     const [maxMistakes, setMaxMistakes] = useState(4);
-    const [modelName, setModelName] = useState('gemini-3-flash-preview');
+    const [modelName, setModelName] = useState('gemini-3.5-flash');
     const [temperature, setTemperature] = useState(1);
 
     const createWordItems = (words: string[]): WordItem[] => {
@@ -598,7 +597,7 @@ function App() {
             return (
                 <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8 }}>
                     <Typography variant="h5" gutterBottom>Welcome to Connections!</Typography>
-                    <Typography variant="body1" color="text.secondary" paragraph>
+                    <Typography variant="body1" color="text.secondary" gutterBottom>
                         Group words that share a common thread.
                     </Typography>
                     <Button
@@ -633,7 +632,7 @@ function App() {
 
                 <Grid container spacing={1}>
                     {shuffledWords.map((item) => (
-                        <Grid item xs={12 / nEntries} key={item.id}>
+                        <Grid size={{ xs: 12 / nEntries }} key={item.id}>
                             <WordCard
                                 item={item}
                                 onWordClick={() => handleWordClick(item.id)}

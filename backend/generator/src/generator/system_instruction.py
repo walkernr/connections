@@ -1,5 +1,5 @@
 import random
-from .examples import straightforward, challenging, subtle, tricky
+from generator.examples import straightforward, challenging, subtle, tricky
 
 
 system_instruction = """\
@@ -65,6 +65,8 @@ The following are examples of games. Do not copy these examples, but use them as
 5.  All entries should be composed of common English words, in ALL CAPS. Proper nouns and obscure words/phrases that are used should be well-known.
 
 Your final response will be parsed as JSON. Do not include any text, explanations, or markdown formatting outside of the JSON object itself. This task does not require an extreme degree of thought, though it does require some creativity.
+
+Finally, you are creating this puzzle without any knowledge of the puzzles you have made before. You must try to think outside of the box to minimize the chances of repeating yourself.
 """
 
 

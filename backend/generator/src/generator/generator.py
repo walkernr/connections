@@ -1,7 +1,7 @@
 from copy import deepcopy
 import asyncio
-from google.genai.client import AsyncClient
 from aiolimiter import AsyncLimiter
+from google.genai.client import AsyncClient
 from google.genai.types import (
     GenerateContentConfig,
     AutomaticFunctionCallingConfig,
@@ -14,8 +14,8 @@ from collections.abc import AsyncIterator
 import logging
 from settings import Settings
 from schemas.schemas import GameSpec, Connection, GameGenerationEvent
-from .response_schema import game
-from .system_instruction import generate_system_instruction
+from generator.response_schema import game
+from generator.system_instruction import generate_system_instruction
 
 logger = logging.getLogger(__name__)
 
@@ -66,19 +66,20 @@ class GameGenerator:
         game_spec.items.properties["entries"].min_items = n_entries
         game_spec.items.properties["entries"].max_items = n_entries
 
-        if self.settings.MODEL_NAME == "gemini-3-pro-preview":
-            t_level = (
-                ThinkingLevel.LOW if thinking_level == "LOW" else ThinkingLevel.HIGH
-            )
+        if thinking_level == "MINIMAL":
+            t_level = ThinkingLevel.MINIMAL
+        elif thinking_level == "LOW":
+            t_level = ThinkingLevel.LOW
+        elif thinking_level == "MEDIUM":
+            t_level = ThinkingLevel.MEDIUM
         else:
-            if thinking_level == "MINIMAL":
-                t_level = ThinkingLevel.MINIMAL
-            elif thinking_level == "LOW":
-                t_level = ThinkingLevel.LOW
-            elif thinking_level == "MEDIUM":
-                t_level = ThinkingLevel.MEDIUM
-            else:
-                t_level = ThinkingLevel.HIGH
+            t_level = ThinkingLevel.HIGH
+        if (
+            self.settings.MODEL_NAME == "gemini-3.1-pro-preview"
+            and t_level == ThinkingLevel.MINIMAL
+        ):
+            t_level = ThinkingLevel.LOW
+
         temperature = min(2, max(0, self.settings.TEMPERATURE))
         generation_config = GenerateContentConfig(
             system_instruction=generate_system_instruction(),
