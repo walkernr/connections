@@ -2,23 +2,25 @@
 name = "connections-player"
 version = "1.0.0.dev"
 description = "Module for managing Connections game state."
-dependencies = ["pydantic>=2.0", "connections-schemas"]
+dependencies = ["pydantic>=2.13.4", "connections-schemas"]
 
 [tool.uv]
-dev-dependencies = ["ruff>=0.12.1"]
 package = true
 
 [tool.uv.sources]
 connections-schemas = { path = "../schemas", editable = true }
 
+[dependency-groups]
+connections_dependency_group = [
+    "connections-schemas",
+]
+dev = [
+    "ruff>=0.15.3",
+]
 
-# Added by habushu-maven-plugin at 2025-07-02T02:51:46.774401491 to use https://pypi.org/simple/ as source repository for installing dependencies
+
+# Added by habushu-maven-plugin at 2026-05-20T23:36:50.818808777 to use https://pypi.org/simple/ as source repository for installing dependencies
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple/"
 publish-url = "https://pypi.org/simple/"
-
-[dependency-groups]
-dev = [
-    "ruff>=0.12.1",
-]

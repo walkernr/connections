@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 from generator.generator import GameGenerator
 from schemas.schemas import Game, GameSpec, GameGenerationEvent
-from ..dependencies import get_games, get_game_generator
+from api.dependencies import get_games, get_game_generator
 
 
 router = APIRouter()
