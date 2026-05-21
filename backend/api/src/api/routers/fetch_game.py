@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends
 from schemas.schemas import GameRequest, Game
-from ..dependencies import get_games
+from api.dependencies import get_games
 
 
 router = APIRouter()

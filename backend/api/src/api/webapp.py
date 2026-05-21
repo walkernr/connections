@@ -3,9 +3,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from aiolimiter import AsyncLimiter
 import logging
-from google.genai.client import BaseApiClient, AsyncClient
+from google.genai._api_client import BaseApiClient
+from google.genai.client import AsyncClient
 from google.genai.types import HttpOptions, HttpRetryOptions
-from .routers import (
+from api.routers import (
     generate_game,
     fetch_game,
     start_game,
@@ -52,8 +53,8 @@ def create_app() -> FastAPI:
     """
     settings = get_settings()
     app = FastAPI(
-        title="AutoDocX",
-        description="API for using the AutoDocX research document generation tool.",
+        title="Connections",
+        description="API for Playing the Connections Game.",
         version="1.0.0",
         lifespan=lifespan,
     )
@@ -72,7 +73,7 @@ def create_app() -> FastAPI:
 
     @app.get("/", tags=["Root"])
     async def read_root():
-        return {"message": "Welcome to the AutoDocX API"}
+        return {"message": "Welcome to the Connections API"}
 
     return app
 
