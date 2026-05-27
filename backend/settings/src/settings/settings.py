@@ -1,8 +1,9 @@
+import logging
 import os
 from functools import lru_cache
+
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-import logging
 
 logger = logging.getLogger(__name__)
 
@@ -12,7 +13,7 @@ def get_gemini_api_key_from_gcp(project_id: str | None) -> str | None:
         from google.cloud import secretmanager
 
         client = secretmanager.SecretManagerServiceClient()
-        project_id = os.getenv("GCLOUD_PROJECT", "your-gcp-project-id")  # Fallback
+        project_id = os.getenv("GCLOUD_PROJECT", project_id)
         name = f"projects/{project_id}/secrets/gemini-api-key/versions/latest"
         response = client.access_secret_version(request={"name": name})
         return response.payload.data.decode("UTF-8")
@@ -22,19 +23,42 @@ def get_gemini_api_key_from_gcp(project_id: str | None) -> str | None:
 
 
 class Settings(BaseSettings):
-    DEPLOYMENT_ENV: str = Field(default="local")
-    ALLOWED_HOSTS: list[str] = []
-    GCLOUD_PROJECT: str | None = Field(default=None)
-    GEMINI_API_KEY: str | None = Field(default=None)
-    MODEL_NAME: str = "gemini-3.5-flash"
-    THINKING_LEVEL: str = "MINIMAL"
-    TEMPERATURE: float = 1
-    N_CONNECTIONS: int = 4
-    N_ENTRIES: int = 4
-    MAX_MISTAKES: int = 4
-
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"
+    )
+    DEPLOYMENT_ENV: str = Field("local", description="The deployment environment")
+    ALLOWED_HOSTS: list[str] = Field(
+        ["http://localhost:5173", "http://127.0.0.1:5173", "http://10.0.0.119:5173"],
+        description="The allowed hosts",
+    )
+    GCLOUD_PROJECT: str = Field(..., description="The GCP project name")
+    DEV_FIREBASE_DB: str = Field("connections-dev", description="Firebase DB name")
+    SAT_FIREBASE_DB: str = Field("connections-sat", description="Firebase DB name")
+    GEMINI_API_KEY: str = Field(..., description="The Gemini API key")
+    MODEL_NAME: str = Field("gemini-3.5-flash", description="The model name")
+    MODEL_THINKING_LEVEL: str = Field("MINIMAL", description="The model thinking level")
+    MODEL_GENERATION_TEMPERATURE: float = Field(
+        1, description="The model generation temperatures"
+    )
+    MODEL_ASYNC_RATE: int = Field(100, description="Max async model request rate")
+    MODEL_ASYNC_PERIOD: int = Field(60, description="Async model request period")
+    MODEL_RETRY_ATTEMPTS: int = Field(5, description="Max model retries")
+    MODEL_RETRY_INITIAL_DELAY: float = Field(
+        1.0, description="Model retry initial delay"
+    )
+    MODEL_RETRY_MAX_DELAY: float = Field(10.0, description="Model retry max delay")
+    MODEL_RETRY_EXP_BASE: float = Field(2.0, description="Model retry exponential base")
+    MODEL_RETRY_JITTER: float = Field(0.5, description="Model retry jitter")
+    MODEL_RETRY_STATUS_CODES: list[int] = Field(
+        [429, 500, 502, 503, 504], description="Model retry status codes"
+    )
+    MAX_CREATION_RETRIES: int = Field(
+        5, description="The maximum number of game creation retries"
+    )
+    N_CONNECTIONS: int = Field(4, description="The number of connections in a game")
+    N_ENTRIES: int = Field(4, description="The number of entries in a connection")
+    MAX_MISTAKES: int = Field(
+        4, description="The maximum number of mistakes allowed in a game"
     )
 
     @model_validator(mode="after")

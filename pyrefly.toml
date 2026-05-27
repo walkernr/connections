@@ -1,0 +1,8 @@
+python_interpreter = "./backend/api/.venv/bin/python"
+search_path = [
+    "backend/api/src",
+    "backend/generator/src",
+    "backend/session/src",
+    "backend/schemas/src",
+    "backend/settings/src"
+]
