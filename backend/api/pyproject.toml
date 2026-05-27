@@ -6,31 +6,28 @@ requires-python = ">=3.12.0, <3.13.0"
 dependencies = [
     "fastapi>=0.136.1",
     "uvicorn[standard]>=0.47.0",
-    "connections-settings",
-    "connections-schemas",
     "connections-generator",
-    "connections-player",
+    "connections-session",
 ]
 
 [tool.uv]
 package = true
 
 [tool.uv.sources]
-connections-settings = { path = "../settings", editable = true }
-connections-schemas = { path = "../schemas", editable = true }
 connections-generator = { path = "../generator", editable = true }
-connections-player = { path = "../player", editable = true }
+connections-session = { path = "../session", editable = true }
 
 [dependency-groups]
 connections_dependency_group = [
-    "connections-settings",
-    "connections-schemas",
     "connections-generator",
-    "connections-player",
+    "connections-session",
 ]
 dev = [
     "ruff>=0.15.3",
 ]
+
+[tool.setuptools.package-data]
+api = ["resources/*"]
 
 # Added by habushu-maven-plugin at 2026-05-20T23:37:02.990393022 to use https://pypi.org/simple/ as source repository for installing dependencies
 [[tool.uv.index]]

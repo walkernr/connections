@@ -1,0 +1,4602 @@
+[
+  {
+    "id": 1,
+    "date": "2025-01-01",
+    "answers": [
+      {
+        "level": 0,
+        "group": "MOVE EFFORTLESSLY",
+        "members": [
+          "COAST",
+          "DRIFT",
+          "FLOAT",
+          "GLIDE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF A TABLE LAMP",
+        "members": [
+          "FINIAL",
+          "HARP",
+          "SHADE",
+          "SOCKET"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ NOTE",
+        "members": [
+          "BANK",
+          "FOOT",
+          "GRACE",
+          "KEY"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF MAMMALS",
+        "members": [
+          "BARE",
+          "DEAR",
+          "HAIR",
+          "MOUSSE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "date": "2025-01-02",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SHADES OF RED",
+        "members": [
+          "BURGUNDY",
+          "CRIMSON",
+          "SCARLET",
+          "VERMILION"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PROGRAMMING LANGUAGES",
+        "members": [
+          "PYTHON",
+          "RUBY",
+          "RUST",
+          "SWIFT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ ENGINE",
+        "members": [
+          "FIRE",
+          "GAME",
+          "JET",
+          "SEARCH"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "CONTRONYMS",
+        "members": [
+          "DUST",
+          "SANCTION",
+          "SCREEN",
+          "TRIM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "date": "2025-01-03",
+    "answers": [
+      {
+        "level": 0,
+        "group": "UNITS OF WEIGHT",
+        "members": [
+          "CARAT",
+          "OUNCE",
+          "POUND",
+          "STONE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CLERGY TITLES",
+        "members": [
+          "BISHOP",
+          "CARDINAL",
+          "DEACON",
+          "ELDER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "SOLAR ___",
+        "members": [
+          "ECLIPSE",
+          "FLARE",
+          "PANEL",
+          "SYSTEM"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HETERONYMS",
+        "members": [
+          "BASS",
+          "BOW",
+          "LEAD",
+          "TEAR"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "date": "2025-01-04",
+    "answers": [
+      {
+        "level": 0,
+        "group": "CUTTING IMPLEMENTS",
+        "members": [
+          "CLEAVER",
+          "MACHETE",
+          "SCALPEL",
+          "SICKLE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "UNITS OF MEASUREMENT",
+        "members": [
+          "BAR",
+          "FOOT",
+          "KNOT",
+          "STONE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "WIND ___",
+        "members": [
+          "CHIME",
+          "MILL",
+          "PIPE",
+          "SHIELD"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF GREEK LETTERS",
+        "members": [
+          "NEW",
+          "PIE",
+          "ROW",
+          "SIGH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "date": "2025-01-05",
+    "answers": [
+      {
+        "level": 0,
+        "group": "ANIMAL DWELLINGS",
+        "members": [
+          "BURROW",
+          "HIVE",
+          "LAIR",
+          "NEST"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FENCING TERMS",
+        "members": [
+          "FOIL",
+          "LUNGE",
+          "PARRY",
+          "RIPOSTE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BAND",
+        "members": [
+          "BRASS",
+          "GARAGE",
+          "RUBBER",
+          "WEDDING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "CONTRONYMS (WORDS THAT ARE THEIR OWN OPPOSITES)",
+        "members": [
+          "CLEAVE",
+          "DUST",
+          "OVERSIGHT",
+          "SANCTION"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "date": "2025-01-06",
+    "answers": [
+      {
+        "level": 0,
+        "group": "OFFICE SUPPLIES",
+        "members": [
+          "BINDER",
+          "ERASER",
+          "FOLDER",
+          "STAPLER"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PUT UP WITH",
+        "members": [
+          "ABIDE",
+          "BEAR",
+          "BROOK",
+          "STOMACH"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ JACKET",
+        "members": [
+          "DUST",
+          "LIFE",
+          "STRAIT",
+          "YELLOW"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "ENDING WITH A SPELLED-OUT NUMBER",
+        "members": [
+          "ATONE",
+          "CANINE",
+          "HEIGHT",
+          "LISTEN"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "date": "2025-01-07",
+    "answers": [
+      {
+        "level": 0,
+        "group": "BREAK OR RUPTURE",
+        "members": [
+          "BREACH",
+          "CRACK",
+          "FRACTURE",
+          "SPLIT"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FAMOUS GUITAR BRANDS",
+        "members": [
+          "FENDER",
+          "GIBSON",
+          "MARTIN",
+          "TAYLOR"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ PERIOD",
+        "members": [
+          "GRACE",
+          "PAY",
+          "TRIAL",
+          "WAITING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "CAPITONYMS",
+        "members": [
+          "AUGUST",
+          "MARCH",
+          "POLISH",
+          "TURKEY"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "date": "2025-01-08",
+    "answers": [
+      {
+        "level": 0,
+        "group": "COASTAL BODIES OF WATER",
+        "members": [
+          "COVE",
+          "FJORD",
+          "GULF",
+          "LAGOON"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "TYPES OF WINDOWS",
+        "members": [
+          "BAY",
+          "BOW",
+          "CASEMENT",
+          "DORMER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BELT",
+        "members": [
+          "ASTEROID",
+          "BLACK",
+          "CONVEYOR",
+          "GARTER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF PAST-TENSE VERBS",
+        "members": [
+          "BLUE",
+          "FLU",
+          "ROAD",
+          "THROUGH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "date": "2025-01-09",
+    "answers": [
+      {
+        "level": 0,
+        "group": "THINGS WORN AROUND THE NECK",
+        "members": [
+          "ASCOT",
+          "CHOKER",
+          "COLLAR",
+          "GARLAND"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "TAKE INTO CUSTODY",
+        "members": [
+          "BOOK",
+          "CUFF",
+          "NAB",
+          "PINCH"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "COLD ___",
+        "members": [
+          "CASE",
+          "FEET",
+          "SHOULDER",
+          "TURKEY"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "SOUNDING LIKE TWO LETTERS",
+        "members": [
+          "DECAY",
+          "EMPTY",
+          "ENVY",
+          "EXCEL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "date": "2025-01-10",
+    "answers": [
+      {
+        "level": 0,
+        "group": "NATURAL OUTER COVERINGS",
+        "members": [
+          "COCOON",
+          "HUSK",
+          "POD",
+          "SHELL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "AREAS OF A COURTROOM",
+        "members": [
+          "BAR",
+          "BENCH",
+          "DOCK",
+          "GALLERY"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "TIME ___",
+        "members": [
+          "BOMB",
+          "CAPSULE",
+          "SHARE",
+          "ZONE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF BODY PARTS",
+        "members": [
+          "MUSSEL",
+          "SOUL",
+          "VAIN",
+          "WASTE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "date": "2025-01-11",
+    "answers": [
+      {
+        "level": 0,
+        "group": "CYLINDRICAL CONTAINERS",
+        "members": [
+          "BARREL",
+          "CASK",
+          "DRUM",
+          "KEG"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "GOLF TERMS",
+        "members": [
+          "BUNKER",
+          "EAGLE",
+          "FAIRWAY",
+          "SLICE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ ROOM",
+        "members": [
+          "ELBOW",
+          "GREEN",
+          "LOCKER",
+          "WAITING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "STARTING WITH A BIRD",
+        "members": [
+          "CROWN",
+          "GULLIBLE",
+          "SWANKY",
+          "WRENCH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "date": "2025-01-12",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SMALL OR VACATION HOUSES",
+        "members": [
+          "CABIN",
+          "CHALET",
+          "COTTAGE",
+          "VILLA"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "HANGING PARTY DECORATIONS",
+        "members": [
+          "BUNTING",
+          "FESTOON",
+          "GARLAND",
+          "STREAMER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CHEESE",
+        "members": [
+          "CREAM",
+          "GOAT",
+          "STRING",
+          "SWISS"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "PORTMANTEAUS",
+        "members": [
+          "BRUNCH",
+          "MOTEL",
+          "SMOG",
+          "SPORK"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "date": "2025-01-13",
+    "answers": [
+      {
+        "level": 0,
+        "group": "DINER FIXTURES",
+        "members": [
+          "BOOTH",
+          "COUNTER",
+          "JUKEBOX",
+          "STOOL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "ABANDON",
+        "members": [
+          "DESERT",
+          "FORSAKE",
+          "MAROON",
+          "STRAND"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "SECOND ___",
+        "members": [
+          "CHANCE",
+          "FIDDLE",
+          "NATURE",
+          "WIND"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "ONE-NAME MUSICIANS",
+        "members": [
+          "PRINCE",
+          "SEAL",
+          "STING",
+          "USHER"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "date": "2025-01-14",
+    "answers": [
+      {
+        "level": 0,
+        "group": "CHURCH FEATURES",
+        "members": [
+          "ALTAR",
+          "FONT",
+          "NAVE",
+          "PEW"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CHEAT OR SWINDLE",
+        "members": [
+          "BILK",
+          "CON",
+          "FLEECE",
+          "ROOK"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ POINT",
+        "members": [
+          "BULLET",
+          "FOCAL",
+          "MELTING",
+          "TURNING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF WEATHER WORDS",
+        "members": [
+          "HALE",
+          "MISSED",
+          "REIGN",
+          "SON"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "date": "2025-01-15",
+    "answers": [
+      {
+        "level": 0,
+        "group": "WADING BIRDS",
+        "members": [
+          "EGRET",
+          "FLAMINGO",
+          "HERON",
+          "STORK"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "SKIING TERMS",
+        "members": [
+          "GONDOLA",
+          "MOGUL",
+          "PISTE",
+          "SLALOM"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "PAPER ___",
+        "members": [
+          "CLIP",
+          "CRANE",
+          "TIGER",
+          "TRAIL"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "WORDS DERIVED FROM ROMAN DEITIES",
+        "members": [
+          "CEREAL",
+          "JOVIAL",
+          "MARTIAL",
+          "VOLCANO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "date": "2025-01-16",
+    "answers": [
+      {
+        "level": 0,
+        "group": "TYPES OF WALL ART",
+        "members": [
+          "FRESCO",
+          "MOSAIC",
+          "MURAL",
+          "TAPESTRY"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "STAGGER OR SWAY",
+        "members": [
+          "FALTER",
+          "LURCH",
+          "REEL",
+          "TOTTER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BLOCK",
+        "members": [
+          "AUCTION",
+          "CINDER",
+          "MENTAL",
+          "STUMBLING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS WITH A BRIDGE",
+        "members": [
+          "GLASSES",
+          "GUITAR",
+          "NOSE",
+          "SHIP"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "date": "2025-01-17",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SMALL MECHANICAL DEVICES",
+        "members": [
+          "CONTRAPTION",
+          "GADGET",
+          "GIZMO",
+          "WIDGET"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "ITALIAN MUSICAL TERMS",
+        "members": [
+          "ADAGIO",
+          "FORTE",
+          "LARGO",
+          "PRESTO"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "GRAND ___",
+        "members": [
+          "CANYON",
+          "FINALE",
+          "PIANO",
+          "SLAM"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "CLASSIC COCKTAILS",
+        "members": [
+          "COSMOPOLITAN",
+          "MANHATTAN",
+          "SCREWDRIVER",
+          "SIDECAR"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "date": "2025-01-18",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SHOUT LOUDLY",
+        "members": [
+          "BELLOW",
+          "HOLLER",
+          "ROAR",
+          "YELL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "NAVAL WARSHIPS",
+        "members": [
+          "CORVETTE",
+          "CRUISER",
+          "DESTROYER",
+          "FRIGATE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ DRESSING",
+        "members": [
+          "CAESAR",
+          "FRENCH",
+          "RANCH",
+          "WINDOW"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN DRAW",
+        "members": [
+          "BATH",
+          "BLINDS",
+          "CONCLUSION",
+          "SWORD"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "date": "2025-01-19",
+    "answers": [
+      {
+        "level": 0,
+        "group": "GRASSY OPENINGS",
+        "members": [
+          "GLADE",
+          "MEADOW",
+          "PASTURE",
+          "PRAIRIE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "BOXING MATCH ELEMENTS",
+        "members": [
+          "BELL",
+          "CANVAS",
+          "CORNER",
+          "ROUND"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ STONE",
+        "members": [
+          "BIRTH",
+          "KIDNEY",
+          "LIME",
+          "MILE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "ACRONYMS USED AS WORDS",
+        "members": [
+          "AWOL",
+          "LASER",
+          "SCUBA",
+          "TASER"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "date": "2025-01-20",
+    "answers": [
+      {
+        "level": 0,
+        "group": "EXTERIOR CAR PARTS",
+        "members": [
+          "BUMPER",
+          "FENDER",
+          "HOOD",
+          "TRUNK"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PULL SUDDENLY",
+        "members": [
+          "JERK",
+          "TUG",
+          "WRENCH",
+          "YANK"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ DRIVER",
+        "members": [
+          "PILE",
+          "SCREW",
+          "SUNDAY",
+          "TAXI"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF FABRICS",
+        "members": [
+          "GENE",
+          "SURGE",
+          "SWAYED",
+          "TOOL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "date": "2025-01-21",
+    "answers": [
+      {
+        "level": 0,
+        "group": "REFERENCE BOOKS",
+        "members": [
+          "ALMANAC",
+          "ATLAS",
+          "DICTIONARY",
+          "THESAURUS"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PRINTMAKING TECHNIQUES",
+        "members": [
+          "ENGRAVING",
+          "ETCHING",
+          "LITHOGRAPH",
+          "WOODCUT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ TRAP",
+        "members": [
+          "BOOBY",
+          "SAND",
+          "SPEED",
+          "TOURIST"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF FRUITS",
+        "members": [
+          "BURY",
+          "CURRENT",
+          "PAIR",
+          "PLUMB"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "date": "2025-01-22",
+    "answers": [
+      {
+        "level": 0,
+        "group": "OLD-FASHIONED SLANG FOR \"GREAT\"",
+        "members": [
+          "DANDY",
+          "NEAT",
+          "PEACHY",
+          "SWELL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "THINGS WITH A CROWN",
+        "members": [
+          "HAT",
+          "TOOTH",
+          "TREE",
+          "WATCH"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CALL",
+        "members": [
+          "CLOSE",
+          "CURTAIN",
+          "JUDGMENT",
+          "ROLL"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF COOKING VERBS",
+        "members": [
+          "BASED",
+          "GREAT",
+          "NEED",
+          "PAIR"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "date": "2025-01-23",
+    "answers": [
+      {
+        "level": 0,
+        "group": "WAYS TO WORRY",
+        "members": [
+          "AGONIZE",
+          "BROOD",
+          "FRET",
+          "STEW"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "HORSE RACING TERMS",
+        "members": [
+          "DERBY",
+          "FURLONG",
+          "PADDOCK",
+          "PURSE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CLOUD",
+        "members": [
+          "FUNNEL",
+          "MUSHROOM",
+          "RAIN",
+          "STORM"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "GENERICIZED TRADEMARKS",
+        "members": [
+          "ASPIRIN",
+          "ESCALATOR",
+          "THERMOS",
+          "ZIPPER"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "date": "2025-01-24",
+    "answers": [
+      {
+        "level": 0,
+        "group": "STARE WIDE-EYED",
+        "members": [
+          "GAWK",
+          "GOGGLE",
+          "OGLE",
+          "STARE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "WOODWORKING JOINTS",
+        "members": [
+          "DADO",
+          "DOVETAIL",
+          "MITER",
+          "MORTISE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BALL",
+        "members": [
+          "CRYSTAL",
+          "DISCO",
+          "FOUL",
+          "WRECKING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "SPORTS SLANG FOR \"ZERO\"",
+        "members": [
+          "BAGEL",
+          "DUCK",
+          "GOOSE EGG",
+          "LOVE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "date": "2025-01-25",
+    "answers": [
+      {
+        "level": 0,
+        "group": "UNDERGROUND SPACES",
+        "members": [
+          "BASEMENT",
+          "BUNKER",
+          "CELLAR",
+          "CRYPT"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "MUSICAL NOTATION TERMS",
+        "members": [
+          "CLEF",
+          "FLAT",
+          "REST",
+          "SHARP"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "FLASH ___",
+        "members": [
+          "BACK",
+          "DRIVE",
+          "FLOOD",
+          "MOB"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "WAYS TO SAY \"ZERO\"",
+        "members": [
+          "LOVE",
+          "NIL",
+          "SCRATCH",
+          "ZIP"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "date": "2025-01-26",
+    "answers": [
+      {
+        "level": 0,
+        "group": "OUTDOOR SHADE STRUCTURES",
+        "members": [
+          "AWNING",
+          "CANOPY",
+          "GAZEBO",
+          "PERGOLA"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "NEWSPAPER FEATURES",
+        "members": [
+          "BYLINE",
+          "COLUMN",
+          "EDITORIAL",
+          "MASTHEAD"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ FLARE",
+        "members": [
+          "FENDER",
+          "LENS",
+          "NOSTRIL",
+          "SOLAR"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS WITH RINGS",
+        "members": [
+          "CIRCUS",
+          "ONION",
+          "SATURN",
+          "TREE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "date": "2025-01-27",
+    "answers": [
+      {
+        "level": 0,
+        "group": "MINOR SKIN AILMENTS",
+        "members": [
+          "BLISTER",
+          "BRUISE",
+          "RASH",
+          "WELT"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "HISTORIC SAILING VESSELS",
+        "members": [
+          "CLIPPER",
+          "GALLEON",
+          "JUNK",
+          "SCHOONER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BOMB",
+        "members": [
+          "BATH",
+          "CARPET",
+          "CHERRY",
+          "TIME"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN BLOW",
+        "members": [
+          "BUBBLE",
+          "FUSE",
+          "KISS",
+          "WHISTLE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "date": "2025-01-28",
+    "answers": [
+      {
+        "level": 0,
+        "group": "TYPES OF SOUP",
+        "members": [
+          "BISQUE",
+          "BROTH",
+          "CHOWDER",
+          "GAZPACHO"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF A THEATER STAGE",
+        "members": [
+          "APRON",
+          "FLY",
+          "PIT",
+          "WING"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "IRON ___",
+        "members": [
+          "CURTAIN",
+          "LUNG",
+          "MAIDEN",
+          "WILL"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"FILE\"",
+        "members": [
+          "DOSSIER",
+          "LINE",
+          "RASP",
+          "SUBMIT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "date": "2025-01-29",
+    "answers": [
+      {
+        "level": 0,
+        "group": "CONCEAL OR HIDE",
+        "members": [
+          "CLOAK",
+          "MASK",
+          "SHROUD",
+          "VEIL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "ELEMENTS OF POETRY",
+        "members": [
+          "COUPLET",
+          "METER",
+          "RHYME",
+          "STANZA"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ SCREEN",
+        "members": [
+          "SILK",
+          "SMOKE",
+          "SUN",
+          "TOUCH"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS MEASURED IN DEGREES",
+        "members": [
+          "ANGLE",
+          "BURN",
+          "MURDER",
+          "TEMPERATURE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "date": "2025-01-30",
+    "answers": [
+      {
+        "level": 0,
+        "group": "ROMANTICALLY PURSUE",
+        "members": [
+          "CHARM",
+          "COURT",
+          "PURSUE",
+          "WOO"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "TRICK-TAKING CARD GAMES",
+        "members": [
+          "BRIDGE",
+          "HEARTS",
+          "PINOCHLE",
+          "SPADES"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ ZONE",
+        "members": [
+          "BUFFER",
+          "COMFORT",
+          "END",
+          "TIME"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "SLANG FOR \"PUNCH\"",
+        "members": [
+          "BELT",
+          "CLOCK",
+          "DECK",
+          "SOCK"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "date": "2025-01-31",
+    "answers": [
+      {
+        "level": 0,
+        "group": "COLLECTIVE NOUNS FOR ANIMALS",
+        "members": [
+          "FLOCK",
+          "HERD",
+          "POD",
+          "PRIDE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "POTTERY TERMS",
+        "members": [
+          "BISQUE",
+          "GLAZE",
+          "KILN",
+          "SLIP"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ HOLE",
+        "members": [
+          "FOX",
+          "GOPHER",
+          "LOOP",
+          "PIGEON"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF MUSICAL INSTRUMENTS",
+        "members": [
+          "BASE",
+          "LIAR",
+          "LOOT",
+          "SYMBOL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "date": "2025-02-01",
+    "answers": [
+      {
+        "level": 0,
+        "group": "FIRST AID SUPPLIES",
+        "members": [
+          "GAUZE",
+          "OINTMENT",
+          "SPLINT",
+          "SWAB"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF A FIREARM",
+        "members": [
+          "BARREL",
+          "CHAMBER",
+          "STOCK",
+          "TRIGGER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "FINAL ___",
+        "members": [
+          "DRAFT",
+          "EXAM",
+          "FOUR",
+          "STRAW"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "SAME SINGULAR AND PLURAL FORM",
+        "members": [
+          "BISON",
+          "SERIES",
+          "SHEEP",
+          "SPECIES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "date": "2025-02-02",
+    "answers": [
+      {
+        "level": 0,
+        "group": "EMIT LIGHT",
+        "members": [
+          "BEAM",
+          "GLEAM",
+          "GLOW",
+          "SHINE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FICTIONAL BUTLERS",
+        "members": [
+          "ALFRED",
+          "BENSON",
+          "JARVIS",
+          "LURCH"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ PARTY",
+        "members": [
+          "BACHELOR",
+          "BLOCK",
+          "GARDEN",
+          "SURPRISE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF SOLFEGE SYLLABLES",
+        "members": [
+          "DOE",
+          "RAY",
+          "SEW",
+          "TEA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "date": "2025-02-03",
+    "answers": [
+      {
+        "level": 0,
+        "group": "CHAI SPICES",
+        "members": [
+          "CARDAMOM",
+          "CINNAMON",
+          "CLOVE",
+          "GINGER"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "THINGS WITH A NEEDLE",
+        "members": [
+          "COMPASS",
+          "PINE",
+          "SYRINGE",
+          "TURNTABLE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ STREET",
+        "members": [
+          "EASY",
+          "ELM",
+          "SESAME",
+          "WALL"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "WORDS NAMED AFTER PEOPLE",
+        "members": [
+          "BOYCOTT",
+          "MESMERIZE",
+          "SANDWICH",
+          "SILHOUETTE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "date": "2025-02-04",
+    "answers": [
+      {
+        "level": 0,
+        "group": "MELTED CHEESE DISHES",
+        "members": [
+          "FONDUE",
+          "NACHOS",
+          "QUESO",
+          "RACLETTE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CRITICIZE HARSHLY",
+        "members": [
+          "BASH",
+          "PAN",
+          "ROAST",
+          "SLAM"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "CABLE ___",
+        "members": [
+          "CAR",
+          "KNIT",
+          "NEWS",
+          "TIE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "WORDS NAMED AFTER PLACES",
+        "members": [
+          "BIKINI",
+          "DENIM",
+          "MARATHON",
+          "TUXEDO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "date": "2025-02-05",
+    "answers": [
+      {
+        "level": 0,
+        "group": "POKER ACTIONS",
+        "members": [
+          "BLUFF",
+          "CHECK",
+          "FOLD",
+          "RAISE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "LOUISIANA CUISINE",
+        "members": [
+          "BEIGNET",
+          "ETOUFFEE",
+          "GUMBO",
+          "JAMBALAYA"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ OUT",
+        "members": [
+          "BLACK",
+          "BURN",
+          "KNOCK",
+          "WORK"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "GARMENTS NAMED AFTER PLACES",
+        "members": [
+          "BALACLAVA",
+          "BIKINI",
+          "JERSEY",
+          "TUXEDO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "date": "2025-02-06",
+    "answers": [
+      {
+        "level": 0,
+        "group": "DOG COMMANDS",
+        "members": [
+          "FETCH",
+          "HEEL",
+          "SIT",
+          "STAY"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FLATFISH",
+        "members": [
+          "FLOUNDER",
+          "HALIBUT",
+          "SOLE",
+          "TURBOT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ JACK",
+        "members": [
+          "BLACK",
+          "CRACKER",
+          "FLAP",
+          "LUMBER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"BOLT\"",
+        "members": [
+          "DASH",
+          "FASTENER",
+          "FLASH",
+          "ROLL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "date": "2025-02-07",
+    "answers": [
+      {
+        "level": 0,
+        "group": "STEAK CUTS",
+        "members": [
+          "FILET",
+          "FLANK",
+          "RIBEYE",
+          "SIRLOIN"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF A FIREPLACE",
+        "members": [
+          "CHIMNEY",
+          "DAMPER",
+          "FLUE",
+          "HEARTH"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CAP",
+        "members": [
+          "BOTTLE",
+          "ICE",
+          "KNEE",
+          "NIGHT"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "CLASSIC COMPUTER FONTS",
+        "members": [
+          "CENTURY",
+          "COURIER",
+          "IMPACT",
+          "TREBUCHET"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "date": "2025-02-08",
+    "answers": [
+      {
+        "level": 0,
+        "group": "GATHER IN A GROUP",
+        "members": [
+          "FLOCK",
+          "HUDDLE",
+          "SWARM",
+          "THRONG"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "SPACECRAFT",
+        "members": [
+          "CAPSULE",
+          "LANDER",
+          "ORBITER",
+          "ROVER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "SPRING ___",
+        "members": [
+          "CHICKEN",
+          "FEVER",
+          "ROLL",
+          "TRAINING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "CURRENCIES THAT ARE ALSO ENGLISH WORDS",
+        "members": [
+          "POUND",
+          "REAL",
+          "WON",
+          "YEN"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "date": "2025-02-09",
+    "answers": [
+      {
+        "level": 0,
+        "group": "BOOST OR ENCOURAGE",
+        "members": [
+          "BOLSTER",
+          "BUOY",
+          "CHEER",
+          "HEARTEN"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "SEWING AND TAILORING TERMS",
+        "members": [
+          "BASTE",
+          "DART",
+          "HEM",
+          "PLEAT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BREAKER",
+        "members": [
+          "CIRCUIT",
+          "ICE",
+          "JAW",
+          "WIND"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS WITH KEYS",
+        "members": [
+          "ANSWER",
+          "FLORIDA",
+          "MAP",
+          "PIANO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "date": "2025-02-10",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SURPASS",
+        "members": [
+          "ECLIPSE",
+          "OUTDO",
+          "OVERSHADOW",
+          "TRANSCEND"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF A TOOTH",
+        "members": [
+          "CROWN",
+          "ENAMEL",
+          "PULP",
+          "ROOT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CHECK",
+        "members": [
+          "BACKGROUND",
+          "BLANK",
+          "RAIN",
+          "REALITY"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"MINT\"",
+        "members": [
+          "CANDY",
+          "FORTUNE",
+          "HERB",
+          "PRISTINE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "date": "2025-02-11",
+    "answers": [
+      {
+        "level": 0,
+        "group": "FORTIFIED STRUCTURES",
+        "members": [
+          "BASTION",
+          "CITADEL",
+          "FORTRESS",
+          "STRONGHOLD"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF A SHOE",
+        "members": [
+          "EYELET",
+          "HEEL",
+          "SOLE",
+          "TONGUE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BOARD",
+        "members": [
+          "CHALK",
+          "DART",
+          "KEY",
+          "SURF"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS WITH A MOUTH",
+        "members": [
+          "BOTTLE",
+          "CAVE",
+          "RIVER",
+          "VOLCANO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "date": "2025-02-12",
+    "answers": [
+      {
+        "level": 0,
+        "group": "TRAVELING GROUP",
+        "members": [
+          "CARAVAN",
+          "CONVOY",
+          "ENTOURAGE",
+          "PROCESSION"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "TYPOGRAPHICAL SYMBOLS",
+        "members": [
+          "AMPERSAND",
+          "ASTERISK",
+          "CARET",
+          "DAGGER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "DEAD ___",
+        "members": [
+          "END",
+          "HEAT",
+          "PAN",
+          "WEIGHT"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN CRACK",
+        "members": [
+          "CODE",
+          "EGG",
+          "JOKE",
+          "WHIP"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "date": "2025-02-13",
+    "answers": [
+      {
+        "level": 0,
+        "group": "THINGS THAT AREN'T REAL",
+        "members": [
+          "FANTASY",
+          "FIGMENT",
+          "ILLUSION",
+          "MIRAGE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CLASSIC BOARD GAMES",
+        "members": [
+          "CLUE",
+          "LIFE",
+          "RISK",
+          "SORRY"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ DISH",
+        "members": [
+          "DEEP",
+          "PETRI",
+          "SATELLITE",
+          "SOAP"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "FOODS THAT ARE SLANG FOR MONEY",
+        "members": [
+          "BREAD",
+          "CHEDDAR",
+          "CLAMS",
+          "DOUGH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "date": "2025-02-14",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SEARCH THOROUGHLY",
+        "members": [
+          "COMB",
+          "RANSACK",
+          "RUMMAGE",
+          "SCOUR"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "COVERED WALKWAYS",
+        "members": [
+          "ARCADE",
+          "BREEZEWAY",
+          "CLOISTER",
+          "COLONNADE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ PITCH",
+        "members": [
+          "FEVER",
+          "PERFECT",
+          "SALES",
+          "WILD"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS WITH A TONGUE",
+        "members": [
+          "BELL",
+          "FLAME",
+          "SHOE",
+          "WAGON"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "date": "2025-02-15",
+    "answers": [
+      {
+        "level": 0,
+        "group": "PARTS OF A BICYCLE",
+        "members": [
+          "CHAIN",
+          "PEDAL",
+          "SADDLE",
+          "SPOKE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "ASTRONOMICAL PHENOMENA",
+        "members": [
+          "ECLIPSE",
+          "EQUINOX",
+          "SOLSTICE",
+          "TRANSIT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ FEVER",
+        "members": [
+          "CABIN",
+          "GOLD",
+          "HAY",
+          "SCARLET"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "VERBS MEANING 'TO REMOVE THAT THING'",
+        "members": [
+          "CORE",
+          "PEEL",
+          "SCALE",
+          "WEED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "date": "2025-02-16",
+    "answers": [
+      {
+        "level": 0,
+        "group": "HEM IN",
+        "members": [
+          "BOX",
+          "CORNER",
+          "PEN",
+          "TRAP"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "HISTORIC TRADESPEOPLE",
+        "members": [
+          "CHANDLER",
+          "COOPER",
+          "FARRIER",
+          "FLETCHER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ MARKET",
+        "members": [
+          "BLACK",
+          "FLEA",
+          "STOCK",
+          "SUPER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF COMPUTING TERMS",
+        "members": [
+          "BITE",
+          "CASH",
+          "CITE",
+          "COLONEL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "date": "2025-02-17",
+    "answers": [
+      {
+        "level": 0,
+        "group": "WINE TASTING TERMS",
+        "members": [
+          "BODY",
+          "BOUQUET",
+          "FINISH",
+          "LEGS"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "TYPES OF BRIDGES",
+        "members": [
+          "ARCH",
+          "CANTILEVER",
+          "SUSPENSION",
+          "TRUSS"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "GLASS ___",
+        "members": [
+          "BLOWER",
+          "CEILING",
+          "JAW",
+          "SLIPPER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "WORDS WITH A NEW MEANING WHEN PLURALIZED",
+        "members": [
+          "ARM",
+          "CUSTOM",
+          "GROUND",
+          "MINUTE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "date": "2025-02-18",
+    "answers": [
+      {
+        "level": 0,
+        "group": "MOVE SWIFTLY",
+        "members": [
+          "DART",
+          "DASH",
+          "SCURRY",
+          "ZIP"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "\"LIVING FOSSIL\" SPECIES",
+        "members": [
+          "COELACANTH",
+          "GINKGO",
+          "HORSESHOE CRAB",
+          "NAUTILUS"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ TANK",
+        "members": [
+          "FISH",
+          "SEPTIC",
+          "SHARK",
+          "THINK"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN STRIKE",
+        "members": [
+          "BARGAIN",
+          "CHORD",
+          "MATCH",
+          "POSE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "date": "2025-02-19",
+    "answers": [
+      {
+        "level": 0,
+        "group": "TYPES OF SQUASH",
+        "members": [
+          "ACORN",
+          "BUTTERNUT",
+          "SPAGHETTI",
+          "ZUCCHINI"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PINBALL MACHINE PARTS",
+        "members": [
+          "BUMPER",
+          "FLIPPER",
+          "PLUNGER",
+          "RAMP"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "HIGH ___",
+        "members": [
+          "CALIBER",
+          "NOON",
+          "TIDE",
+          "WIRE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "SLANG FOR \"STEAL\"",
+        "members": [
+          "CRIB",
+          "NICK",
+          "PINCH",
+          "SWIPE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "date": "2025-02-20",
+    "answers": [
+      {
+        "level": 0,
+        "group": "PARTS OF A SINK",
+        "members": [
+          "BASIN",
+          "DRAIN",
+          "FAUCET",
+          "SPOUT"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "YOUNG ANIMALS",
+        "members": [
+          "CALF",
+          "FAWN",
+          "GOSLING",
+          "KID"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ STREAM",
+        "members": [
+          "AIR",
+          "JET",
+          "MAIN",
+          "SLIP"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "VERBS MEANING \"TO REMOVE THAT NOUN\"",
+        "members": [
+          "BONE",
+          "CORE",
+          "HUSK",
+          "SCALE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "date": "2025-02-21",
+    "answers": [
+      {
+        "level": 0,
+        "group": "DRINKING VESSELS",
+        "members": [
+          "CHALICE",
+          "FLUTE",
+          "GOBLET",
+          "TUMBLER"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "POISONOUS PLANTS",
+        "members": [
+          "FOXGLOVE",
+          "HEMLOCK",
+          "NIGHTSHADE",
+          "OLEANDER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ FLY",
+        "members": [
+          "BAR",
+          "BUTTER",
+          "DRAGON",
+          "HOUSE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN CAST",
+        "members": [
+          "IRON",
+          "SHADOW",
+          "SPELL",
+          "VOTE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "date": "2025-02-22",
+    "answers": [
+      {
+        "level": 0,
+        "group": "COMPLAIN",
+        "members": [
+          "GRIPE",
+          "GROUSE",
+          "GRUMBLE",
+          "MOAN"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PIECES OF MEDIEVAL ARMOR",
+        "members": [
+          "CUIRASS",
+          "GAUNTLET",
+          "GREAVE",
+          "VISOR"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ SHOT",
+        "members": [
+          "BIG",
+          "CHEAP",
+          "LONG",
+          "MUG"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF BEVERAGES",
+        "members": [
+          "AIL",
+          "TEE",
+          "WHINE",
+          "WRY"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "date": "2025-02-23",
+    "answers": [
+      {
+        "level": 0,
+        "group": "PREPARE THROUGH REPETITION",
+        "members": [
+          "DRILL",
+          "PRACTICE",
+          "REHEARSE",
+          "TRAIN"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "GYMNASTICS APPARATUS",
+        "members": [
+          "BEAM",
+          "FLOOR",
+          "RINGS",
+          "VAULT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ PRESS",
+        "members": [
+          "BENCH",
+          "FRENCH",
+          "GARLIC",
+          "PRINTING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF CONTRACTIONS",
+        "members": [
+          "AISLE",
+          "HEEL",
+          "WHOSE",
+          "YULE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "date": "2025-02-24",
+    "answers": [
+      {
+        "level": 0,
+        "group": "CLOTHING FASTENERS",
+        "members": [
+          "BUCKLE",
+          "BUTTON",
+          "CLASP",
+          "SNAP"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "BILLIARDS TERMS",
+        "members": [
+          "BREAK",
+          "CUE",
+          "POCKET",
+          "RACK"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ EAGLE",
+        "members": [
+          "BALD",
+          "GOLDEN",
+          "LEGAL",
+          "SPREAD"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HONDA MODELS",
+        "members": [
+          "ACCORD",
+          "CIVIC",
+          "ODYSSEY",
+          "PILOT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "date": "2025-02-25",
+    "answers": [
+      {
+        "level": 0,
+        "group": "PARTS OF A ROAD",
+        "members": [
+          "CROSSWALK",
+          "CURB",
+          "MEDIAN",
+          "SHOULDER"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "EVALUATE OR ESTIMATE",
+        "members": [
+          "APPRAISE",
+          "ASSESS",
+          "ESTIMATE",
+          "GAUGE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ TABLE",
+        "members": [
+          "COFFEE",
+          "PERIODIC",
+          "ROUND",
+          "WATER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"PLOT\"",
+        "members": [
+          "CONSPIRACY",
+          "GRAPH",
+          "PARCEL",
+          "STORYLINE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "date": "2025-02-26",
+    "answers": [
+      {
+        "level": 0,
+        "group": "HAIRSTYLES",
+        "members": [
+          "BOB",
+          "BRAID",
+          "BUN",
+          "PIXIE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CULINARY KNIFE CUTS",
+        "members": [
+          "CHIFFONADE",
+          "DICE",
+          "JULIENNE",
+          "MINCE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ EFFECT",
+        "members": [
+          "BUTTERFLY",
+          "DOMINO",
+          "DOPPLER",
+          "PLACEBO"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "NATO PHONETIC ALPHABET CODE WORDS",
+        "members": [
+          "BRAVO",
+          "DELTA",
+          "ECHO",
+          "TANGO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "date": "2025-02-27",
+    "answers": [
+      {
+        "level": 0,
+        "group": "INCREASE RAPIDLY",
+        "members": [
+          "BOOM",
+          "MUSHROOM",
+          "SKYROCKET",
+          "SURGE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "HORSE COAT COLORS",
+        "members": [
+          "BAY",
+          "CHESTNUT",
+          "PALOMINO",
+          "ROAN"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CASE",
+        "members": [
+          "BASKET",
+          "HEAD",
+          "NUT",
+          "TEST"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"COACH\"",
+        "members": [
+          "BUS",
+          "CARRIAGE",
+          "ECONOMY",
+          "TRAINER"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "date": "2025-02-28",
+    "answers": [
+      {
+        "level": 0,
+        "group": "HEAVY FLOW OF WATER",
+        "members": [
+          "CASCADE",
+          "DELUGE",
+          "FLOOD",
+          "TORRENT"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "MAP FEATURES",
+        "members": [
+          "COMPASS",
+          "CONTOUR",
+          "LEGEND",
+          "SCALE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ FALL",
+        "members": [
+          "FREE",
+          "NIGHT",
+          "RAIN",
+          "WATER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"CHARGE\"",
+        "members": [
+          "ACCUSE",
+          "ATTACK",
+          "BILL",
+          "ENERGIZE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "date": "2025-03-01",
+    "answers": [
+      {
+        "level": 0,
+        "group": "PRETENSE",
+        "members": [
+          "BLUFF",
+          "FACADE",
+          "FRONT",
+          "SHAM"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "OLYMPIC THROWING EVENTS",
+        "members": [
+          "DISCUS",
+          "HAMMER",
+          "JAVELIN",
+          "SHOT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ DUCK",
+        "members": [
+          "DECOY",
+          "LAME",
+          "RUBBER",
+          "SITTING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF WORLD CITIES",
+        "members": [
+          "BURN",
+          "NIECE",
+          "ROAM",
+          "SOUL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "date": "2025-03-02",
+    "answers": [
+      {
+        "level": 0,
+        "group": "WANDER AIMLESSLY",
+        "members": [
+          "DRIFT",
+          "MEANDER",
+          "ROAM",
+          "STRAY"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CLASSIC ARCADE GAMES",
+        "members": [
+          "CENTIPEDE",
+          "DEFENDER",
+          "JOUST",
+          "TEMPEST"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ TAIL",
+        "members": [
+          "COAT",
+          "DOVE",
+          "PONY",
+          "SWALLOW"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"BAR\"",
+        "members": [
+          "INGOT",
+          "MEASURE",
+          "PROHIBIT",
+          "TAVERN"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "date": "2025-03-03",
+    "answers": [
+      {
+        "level": 0,
+        "group": "HOLD FIRMLY IN PLACE",
+        "members": [
+          "ANCHOR",
+          "FASTEN",
+          "FIX",
+          "SECURE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CAMERA AND PHOTOGRAPHY TERMS",
+        "members": [
+          "APERTURE",
+          "EXPOSURE",
+          "SHUTTER",
+          "TRIPOD"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CHAIN",
+        "members": [
+          "DAISY",
+          "FOOD",
+          "KEY",
+          "SUPPLY"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "WORDS FOR BOTH A BLOW AND A DRINK",
+        "members": [
+          "BELT",
+          "PUNCH",
+          "SHOT",
+          "SLUG"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "date": "2025-03-04",
+    "answers": [
+      {
+        "level": 0,
+        "group": "MALE ANIMALS",
+        "members": [
+          "BOAR",
+          "BUCK",
+          "DRAKE",
+          "RAM"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "MAJOR ARCANA TAROT CARDS",
+        "members": [
+          "CHARIOT",
+          "FOOL",
+          "HERMIT",
+          "TOWER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "BLIND ___",
+        "members": [
+          "ALLEY",
+          "DATE",
+          "SPOT",
+          "TRUST"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"BILL\"",
+        "members": [
+          "BANKNOTE",
+          "BEAK",
+          "INVOICE",
+          "VISOR"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "date": "2025-03-05",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SLIP-ON SHOES",
+        "members": [
+          "CLOG",
+          "LOAFER",
+          "MOCCASIN",
+          "MULE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "VOLCANIC FEATURES",
+        "members": [
+          "CALDERA",
+          "CRATER",
+          "FUMAROLE",
+          "VENT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ HOUSE",
+        "members": [
+          "GREEN",
+          "LIGHT",
+          "POWER",
+          "WARE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "WORDS FAMOUSLY WITHOUT RHYMES",
+        "members": [
+          "MONTH",
+          "ORANGE",
+          "PURPLE",
+          "SILVER"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "date": "2025-03-06",
+    "answers": [
+      {
+        "level": 0,
+        "group": "MINOR OBSTACLE",
+        "members": [
+          "HITCH",
+          "KINK",
+          "SNAG",
+          "WRINKLE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FICTIONAL DETECTIVES",
+        "members": [
+          "HOLMES",
+          "MARPLE",
+          "POIROT",
+          "SPADE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ PROOF",
+        "members": [
+          "FIRE",
+          "SOUND",
+          "WATER",
+          "WEATHER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "BANDS MINUS THEIR NUMBERS",
+        "members": [
+          "BLINK",
+          "MAROON",
+          "MATCHBOX",
+          "SUM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "date": "2025-03-07",
+    "answers": [
+      {
+        "level": 0,
+        "group": "LOUD COMMOTION",
+        "members": [
+          "CLAMOR",
+          "DIN",
+          "RUCKUS",
+          "UPROAR"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF A FLOWER",
+        "members": [
+          "ANTHER",
+          "PISTIL",
+          "SEPAL",
+          "STAMEN"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "BLANK ___",
+        "members": [
+          "CANVAS",
+          "CHECK",
+          "SLATE",
+          "VERSE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF COLORS",
+        "members": [
+          "FAUN",
+          "MAZE",
+          "PLUMB",
+          "ROWS"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "date": "2025-03-08",
+    "answers": [
+      {
+        "level": 0,
+        "group": "PLAYGROUND EQUIPMENT",
+        "members": [
+          "MONKEY BARS",
+          "SANDBOX",
+          "SEESAW",
+          "SLIDE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PROVIDE STRUCTURAL SUPPORT",
+        "members": [
+          "BRACE",
+          "PROP",
+          "SHORE",
+          "STAY"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ DOOR",
+        "members": [
+          "CELLAR",
+          "GARAGE",
+          "STAGE",
+          "TRAP"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "APPLE VARIETIES",
+        "members": [
+          "AMBROSIA",
+          "EMPIRE",
+          "GALA",
+          "JAZZ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "date": "2025-03-09",
+    "answers": [
+      {
+        "level": 0,
+        "group": "DECORATIVE TRIMMING",
+        "members": [
+          "FRINGE",
+          "LACE",
+          "PIPING",
+          "TASSEL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "TYPES OF KNOTS",
+        "members": [
+          "BOWLINE",
+          "GRANNY",
+          "SLIP",
+          "WINDSOR"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BELL",
+        "members": [
+          "ALARM",
+          "BAR",
+          "COW",
+          "DUMB"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "WORDS FROM GREEK MYTHOLOGY",
+        "members": [
+          "ATLAS",
+          "ECHO",
+          "PANIC",
+          "SIREN"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "date": "2025-03-10",
+    "answers": [
+      {
+        "level": 0,
+        "group": "THWART OR PREVENT",
+        "members": [
+          "CHECK",
+          "FOIL",
+          "HINDER",
+          "STYMIE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "BOWLING TERMS",
+        "members": [
+          "FRAME",
+          "GUTTER",
+          "SPARE",
+          "STRIKE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ SHEET",
+        "members": [
+          "BALANCE",
+          "CHEAT",
+          "CONTACT",
+          "CRIB"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "ANIMALS THAT ALSO MEAN \"TO PESTER\"",
+        "members": [
+          "BADGER",
+          "BUG",
+          "DOG",
+          "HOUND"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "date": "2025-03-11",
+    "answers": [
+      {
+        "level": 0,
+        "group": "FARM STRUCTURES",
+        "members": [
+          "BARN",
+          "GRANARY",
+          "SILO",
+          "STABLE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "REGIONS OF THE BRAIN",
+        "members": [
+          "CORTEX",
+          "MEDULLA",
+          "PONS",
+          "THALAMUS"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ TAPE",
+        "members": [
+          "DUCT",
+          "MASKING",
+          "MEASURING",
+          "TICKER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF PRONOUNS",
+        "members": [
+          "EWE",
+          "EYE",
+          "HYMN",
+          "WEE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "date": "2025-03-12",
+    "answers": [
+      {
+        "level": 0,
+        "group": "REVEAL A SECRET",
+        "members": [
+          "BLAB",
+          "DIVULGE",
+          "LEAK",
+          "SPILL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "ROOF DRAINAGE FEATURES",
+        "members": [
+          "DOWNSPOUT",
+          "GARGOYLE",
+          "GUTTER",
+          "SCUPPER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "SHORT ___",
+        "members": [
+          "CIRCUIT",
+          "CUT",
+          "HAND",
+          "WAVE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS FAMOUSLY SPLIT",
+        "members": [
+          "ATOM",
+          "HAIR",
+          "INFINITIVE",
+          "PEA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "date": "2025-03-13",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SMALL AMOUNT",
+        "members": [
+          "DASH",
+          "PINCH",
+          "SMIDGEN",
+          "TRACE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "GREEK MYTHOLOGICAL MONSTERS",
+        "members": [
+          "CHIMERA",
+          "CYCLOPS",
+          "HYDRA",
+          "MINOTAUR"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "ROYAL ___",
+        "members": [
+          "BLUE",
+          "FLUSH",
+          "JELLY",
+          "PALM"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "U.S. PRESIDENT SURNAMES THAT ARE COMMON WORDS",
+        "members": [
+          "BUSH",
+          "FORD",
+          "GRANT",
+          "PIERCE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "date": "2025-03-14",
+    "answers": [
+      {
+        "level": 0,
+        "group": "TYPES OF CHURCHES",
+        "members": [
+          "ABBEY",
+          "BASILICA",
+          "CATHEDRAL",
+          "CHAPEL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF THE EYE",
+        "members": [
+          "CORNEA",
+          "IRIS",
+          "LENS",
+          "PUPIL"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "POCKET ___",
+        "members": [
+          "BOOK",
+          "KNIFE",
+          "SQUARE",
+          "WATCH"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS WITH A BLADE",
+        "members": [
+          "GRASS",
+          "OAR",
+          "PROPELLER",
+          "SHOULDER"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "date": "2025-03-15",
+    "answers": [
+      {
+        "level": 0,
+        "group": "LAWN ORNAMENTS",
+        "members": [
+          "FLAMINGO",
+          "GNOME",
+          "PINWHEEL",
+          "SUNDIAL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "BREAD-MAKING ACTIONS",
+        "members": [
+          "KNEAD",
+          "PROOF",
+          "RISE",
+          "SCORE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CANAL",
+        "members": [
+          "BIRTH",
+          "EAR",
+          "PANAMA",
+          "ROOT"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"DRAFT\"",
+        "members": [
+          "BEER",
+          "BREEZE",
+          "CONSCRIPTION",
+          "SKETCH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "date": "2025-03-16",
+    "answers": [
+      {
+        "level": 0,
+        "group": "FLORAL ARRANGEMENTS",
+        "members": [
+          "BOUQUET",
+          "CORSAGE",
+          "GARLAND",
+          "WREATH"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "TENNIS TERMS",
+        "members": [
+          "ACE",
+          "DEUCE",
+          "FAULT",
+          "LOVE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ FIBER",
+        "members": [
+          "CARBON",
+          "DIETARY",
+          "MUSCLE",
+          "OPTICAL"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "BIRDS THAT ARE ALSO VERBS",
+        "members": [
+          "DUCK",
+          "GROUSE",
+          "HAWK",
+          "SWALLOW"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "date": "2025-03-17",
+    "answers": [
+      {
+        "level": 0,
+        "group": "GOODS BEING TRANSPORTED",
+        "members": [
+          "CARGO",
+          "FREIGHT",
+          "HAUL",
+          "LOAD"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "GALAXIES",
+        "members": [
+          "ANDROMEDA",
+          "MILKY WAY",
+          "SOMBRERO",
+          "WHIRLPOOL"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "TOP ___",
+        "members": [
+          "DOG",
+          "HAT",
+          "SECRET",
+          "SHELF"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "FIRE FROM A JOB",
+        "members": [
+          "AXE",
+          "BOOT",
+          "CAN",
+          "SACK"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "date": "2025-03-18",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SMALL STREAMS",
+        "members": [
+          "BROOK",
+          "CREEK",
+          "RILL",
+          "RIVULET"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CRICKET TERMS",
+        "members": [
+          "BOWLER",
+          "CREASE",
+          "OVER",
+          "WICKET"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ GAUGE",
+        "members": [
+          "BROAD",
+          "NARROW",
+          "RAIN",
+          "WIRE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS THAT CAN BE SPLIT",
+        "members": [
+          "ATOM",
+          "BILL",
+          "DECISION",
+          "INFINITIVE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "date": "2025-03-19",
+    "answers": [
+      {
+        "level": 0,
+        "group": "LOW, CONTINUOUS SOUNDS",
+        "members": [
+          "BUZZ",
+          "DRONE",
+          "HUM",
+          "WHIR"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF THE EAR",
+        "members": [
+          "ANVIL",
+          "DRUM",
+          "HAMMER",
+          "STIRRUP"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BEE",
+        "members": [
+          "BUMBLE",
+          "HONEY",
+          "QUILTING",
+          "SPELLING"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF UNITS OF MEASUREMENT",
+        "members": [
+          "CARROT",
+          "CHORD",
+          "HURTS",
+          "NOT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "date": "2025-03-20",
+    "answers": [
+      {
+        "level": 0,
+        "group": "BOTCH OR BUNGLE",
+        "members": [
+          "BOTCH",
+          "FLUB",
+          "FUMBLE",
+          "MUFF"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PREHISTORIC STONE MONUMENTS",
+        "members": [
+          "CAIRN",
+          "DOLMEN",
+          "HENGE",
+          "MONOLITH"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "SNOW ___",
+        "members": [
+          "ANGEL",
+          "BUNNY",
+          "CONE",
+          "GLOBE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF MATH TERMS",
+        "members": [
+          "ARK",
+          "PIE",
+          "SIGN",
+          "SOME"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "date": "2025-03-21",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SLANG FOR ECCENTRIC OR CRAZY",
+        "members": [
+          "BATTY",
+          "BONKERS",
+          "DAFT",
+          "LOOPY"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FAMOUSLY MIGRATORY ANIMALS",
+        "members": [
+          "CARIBOU",
+          "MONARCH",
+          "SALMON",
+          "SWALLOW"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CLOCK",
+        "members": [
+          "ALARM",
+          "BIOLOGICAL",
+          "CUCKOO",
+          "GRANDFATHER"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "COUNTRIES THAT ARE ALSO FIRST NAMES",
+        "members": [
+          "CHAD",
+          "GEORGIA",
+          "JORDAN",
+          "KENYA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "date": "2025-03-22",
+    "answers": [
+      {
+        "level": 0,
+        "group": "FASTEN OR JOIN FIRMLY",
+        "members": [
+          "BOND",
+          "CEMENT",
+          "FUSE",
+          "WELD"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "PARTS OF A SADDLE",
+        "members": [
+          "CANTLE",
+          "HORN",
+          "POMMEL",
+          "STIRRUP"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ WAGON",
+        "members": [
+          "BAND",
+          "COVERED",
+          "STATION",
+          "WELCOME"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN DROP",
+        "members": [
+          "ANCHOR",
+          "BEAT",
+          "HINT",
+          "NAME"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "date": "2025-03-23",
+    "answers": [
+      {
+        "level": 0,
+        "group": "PIECES OF JEWELRY",
+        "members": [
+          "BANGLE",
+          "BROOCH",
+          "EARRING",
+          "LOCKET"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "NONSENSE",
+        "members": [
+          "BALONEY",
+          "BUNK",
+          "HOGWASH",
+          "TRIPE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "SHOULDER ___",
+        "members": [
+          "BLADE",
+          "PAD",
+          "SEASON",
+          "STRAP"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"CLUB\"",
+        "members": [
+          "ASSOCIATION",
+          "CUDGEL",
+          "NIGHTSPOT",
+          "SANDWICH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "date": "2025-03-24",
+    "answers": [
+      {
+        "level": 0,
+        "group": "MAKE A MISTAKE",
+        "members": [
+          "BLUNDER",
+          "ERR",
+          "FLUB",
+          "SLIP"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "COMIC BOOK PAGE ELEMENTS",
+        "members": [
+          "BALLOON",
+          "CAPTION",
+          "GUTTER",
+          "PANEL"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BUTTON",
+        "members": [
+          "BELLY",
+          "PANIC",
+          "RESET",
+          "SNOOZE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF BOATING WORDS",
+        "members": [
+          "BOUGH",
+          "ORE",
+          "ROE",
+          "SALE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "date": "2025-03-25",
+    "answers": [
+      {
+        "level": 0,
+        "group": "GARDENING ACTIONS",
+        "members": [
+          "PRUNE",
+          "SOW",
+          "WATER",
+          "WEED"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FIGURE SKATING JUMPS",
+        "members": [
+          "AXEL",
+          "FLIP",
+          "LOOP",
+          "LUTZ"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "ROCK ___",
+        "members": [
+          "BOTTOM",
+          "CANDY",
+          "GARDEN",
+          "STAR"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN DO TO A DECK",
+        "members": [
+          "CUT",
+          "SHUFFLE",
+          "STACK",
+          "SWAB"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "date": "2025-03-26",
+    "answers": [
+      {
+        "level": 0,
+        "group": "STEEP ROCK FACES",
+        "members": [
+          "BLUFF",
+          "CLIFF",
+          "CRAG",
+          "PRECIPICE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "BEST PICTURE OSCAR WINNERS",
+        "members": [
+          "CASABLANCA",
+          "GLADIATOR",
+          "PARASITE",
+          "TITANIC"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ CODE",
+        "members": [
+          "AREA",
+          "DRESS",
+          "MORSE",
+          "ZIP"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF CLOTHING ITEMS",
+        "members": [
+          "GENE",
+          "HEAL",
+          "SHOO",
+          "VALE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "date": "2025-03-27",
+    "answers": [
+      {
+        "level": 0,
+        "group": "EXPRESS DISAPPROVAL",
+        "members": [
+          "BOO",
+          "HISS",
+          "JEER",
+          "SCOFF"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "ARCHITECTURAL ROOF STYLES",
+        "members": [
+          "GABLE",
+          "GAMBREL",
+          "HIP",
+          "MANSARD"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ STAGE",
+        "members": [
+          "BACK",
+          "CENTER",
+          "SOUND",
+          "UP"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS THAT \"RUN\"",
+        "members": [
+          "ENGINE",
+          "MASCARA",
+          "NOSE",
+          "RIVER"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "date": "2025-03-28",
+    "answers": [
+      {
+        "level": 0,
+        "group": "HESITATE",
+        "members": [
+          "FALTER",
+          "PAUSE",
+          "STALL",
+          "WAVER"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "ARCHERY TERMS",
+        "members": [
+          "FLETCHING",
+          "NOCK",
+          "QUIVER",
+          "SHAFT"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "CARDINAL ___",
+        "members": [
+          "DIRECTION",
+          "NUMBER",
+          "RULE",
+          "SIN"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"SCALE\"",
+        "members": [
+          "ASCEND",
+          "BALANCE",
+          "PLATE",
+          "RATIO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "date": "2025-03-29",
+    "answers": [
+      {
+        "level": 0,
+        "group": "HAND-TO-HAND CLASH",
+        "members": [
+          "BRAWL",
+          "GRAPPLE",
+          "SCUFFLE",
+          "TUSSLE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "DISTINCTIVE LANDFORMS",
+        "members": [
+          "ATOLL",
+          "BUTTE",
+          "FJORD",
+          "MESA"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "RUN THE ___",
+        "members": [
+          "GAMUT",
+          "GAUNTLET",
+          "SHOW",
+          "TABLE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF DESSERTS",
+        "members": [
+          "MOOSE",
+          "PI",
+          "SUNDAY",
+          "TORT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "date": "2025-03-30",
+    "answers": [
+      {
+        "level": 0,
+        "group": "RESERVE OR ARRANGE TO USE",
+        "members": [
+          "BOOK",
+          "CHARTER",
+          "HIRE",
+          "LEASE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "ELECTRICAL CIRCUIT COMPONENTS",
+        "members": [
+          "CAPACITOR",
+          "FUSE",
+          "RESISTOR",
+          "TRANSISTOR"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ DERBY",
+        "members": [
+          "DEMOLITION",
+          "KENTUCKY",
+          "ROLLER",
+          "SOAP BOX"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "ONE-WORD BROADWAY MUSICALS",
+        "members": [
+          "CATS",
+          "HAIR",
+          "RENT",
+          "WICKED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "date": "2025-03-31",
+    "answers": [
+      {
+        "level": 0,
+        "group": "INTENSE ANGER",
+        "members": [
+          "FURY",
+          "IRE",
+          "RAGE",
+          "WRATH"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "MOUNTAINEERING GEAR",
+        "members": [
+          "CARABINER",
+          "CRAMPON",
+          "HARNESS",
+          "PITON"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ SHIFT",
+        "members": [
+          "DAY",
+          "GEAR",
+          "MAKE",
+          "SHAPE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"POUND\"",
+        "members": [
+          "HAMMER",
+          "KENNEL",
+          "STERLING",
+          "WEIGHT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "date": "2025-04-01",
+    "answers": [
+      {
+        "level": 0,
+        "group": "OUTER EDGE",
+        "members": [
+          "EDGE",
+          "FRINGE",
+          "MARGIN",
+          "VERGE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "MEDIEVAL FEUDALISM TERMS",
+        "members": [
+          "FIEF",
+          "LIEGE",
+          "SERF",
+          "VASSAL"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ SUGAR",
+        "members": [
+          "BROWN",
+          "CASTER",
+          "POWDERED",
+          "RAW"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF RELIGIOUS TERMS",
+        "members": [
+          "FRYER",
+          "HIM",
+          "NONE",
+          "PROFIT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "date": "2025-04-02",
+    "answers": [
+      {
+        "level": 0,
+        "group": "PHYSICAL INJURIES",
+        "members": [
+          "BRUISE",
+          "FRACTURE",
+          "SCRAPE",
+          "SPRAIN"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "CHEMISTRY LAB GLASSWARE",
+        "members": [
+          "BEAKER",
+          "BURETTE",
+          "FLASK",
+          "PIPETTE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ TEST",
+        "members": [
+          "ACID",
+          "LITMUS",
+          "ROAD",
+          "STRESS"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "PAST-TENSE VERBS THAT ARE ALSO NOUNS",
+        "members": [
+          "FELT",
+          "GROUND",
+          "ROSE",
+          "WOUND"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "date": "2025-04-03",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SLY OR CUNNING",
+        "members": [
+          "ARTFUL",
+          "CRAFTY",
+          "SHREWD",
+          "WILY"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "BLACKSMITHING EQUIPMENT",
+        "members": [
+          "ANVIL",
+          "BELLOWS",
+          "CRUCIBLE",
+          "FORGE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "HARD ___",
+        "members": [
+          "CIDER",
+          "COPY",
+          "DRIVE",
+          "SELL"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"STOCK\"",
+        "members": [
+          "BROTH",
+          "INVENTORY",
+          "LINEAGE",
+          "SHARES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "date": "2025-04-04",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SLEEVELESS OUTER GARMENTS",
+        "members": [
+          "CAPE",
+          "CLOAK",
+          "PONCHO",
+          "SHAWL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FICTIONAL ISLANDS",
+        "members": [
+          "ATLANTIS",
+          "AVALON",
+          "LILLIPUT",
+          "NEVERLAND"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BANK",
+        "members": [
+          "BLOOD",
+          "FOOD",
+          "RIVER",
+          "SNOW"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "BODY PARTS THAT ARE ALSO VERBS",
+        "members": [
+          "ELBOW",
+          "FOOT",
+          "SHOULDER",
+          "STOMACH"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "date": "2025-04-05",
+    "answers": [
+      {
+        "level": 0,
+        "group": "STRUGGLE CLUMSILY",
+        "members": [
+          "BUMBLE",
+          "FLAIL",
+          "FLOUNDER",
+          "FUMBLE"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "IGNEOUS ROCKS",
+        "members": [
+          "BASALT",
+          "GRANITE",
+          "OBSIDIAN",
+          "PUMICE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "GINGER ___",
+        "members": [
+          "ALE",
+          "BEER",
+          "BREAD",
+          "SNAP"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN SPILL",
+        "members": [
+          "BEANS",
+          "GUTS",
+          "INK",
+          "TEA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "date": "2025-04-06",
+    "answers": [
+      {
+        "level": 0,
+        "group": "ANCIENT REMNANTS",
+        "members": [
+          "ARTIFACT",
+          "FOSSIL",
+          "RELIC",
+          "RUIN"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "DRAFTING TOOLS",
+        "members": [
+          "COMPASS",
+          "PROTRACTOR",
+          "RULER",
+          "T-SQUARE"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ PIECE",
+        "members": [
+          "CENTER",
+          "MASTER",
+          "MOUTH",
+          "TIME"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "THINGS YOU CAN READ",
+        "members": [
+          "BOOK",
+          "MIND",
+          "PALM",
+          "ROOM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "date": "2025-04-07",
+    "answers": [
+      {
+        "level": 0,
+        "group": "FIT TOGETHER NEATLY",
+        "members": [
+          "COINCIDE",
+          "DOVETAIL",
+          "MESH",
+          "SYNC"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "DRAWING TECHNIQUES",
+        "members": [
+          "CONTOUR",
+          "HATCHING",
+          "SHADING",
+          "STIPPLING"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "CROSS___",
+        "members": [
+          "BOW",
+          "CHECK",
+          "ROAD",
+          "WORD"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "ONE-WORD PIXAR FILMS",
+        "members": [
+          "BRAVE",
+          "ELEMENTAL",
+          "ONWARD",
+          "SOUL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "date": "2025-04-08",
+    "answers": [
+      {
+        "level": 0,
+        "group": "MAKE A LOUD, RINGING SOUND",
+        "members": [
+          "CHIME",
+          "CLANG",
+          "PEAL",
+          "TOLL"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "TOURNAMENT TERMS",
+        "members": [
+          "BRACKET",
+          "BYE",
+          "SEED",
+          "UPSET"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "SILENT ___",
+        "members": [
+          "FILM",
+          "MAJORITY",
+          "PARTNER",
+          "TREATMENT"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "HOMOPHONES OF BUGS",
+        "members": [
+          "AUNT",
+          "FLEE",
+          "MIGHT",
+          "TIC"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "date": "2025-04-09",
+    "answers": [
+      {
+        "level": 0,
+        "group": "SMALL, SHELTERED SPACES",
+        "members": [
+          "ALCOVE",
+          "NICHE",
+          "NOOK",
+          "RECESS"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "FISHING GEAR",
+        "members": [
+          "BOBBER",
+          "LURE",
+          "REEL",
+          "SINKER"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "___ BOX",
+        "members": [
+          "JUKE",
+          "LUNCH",
+          "SOAP",
+          "TACKLE"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "NOVELTY DANCE MOVES",
+        "members": [
+          "DAB",
+          "FLOSS",
+          "ROBOT",
+          "WORM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "date": "2025-04-10",
+    "answers": [
+      {
+        "level": 0,
+        "group": "WAYS TO LAUGH",
+        "members": [
+          "CACKLE",
+          "CHORTLE",
+          "GUFFAW",
+          "SNICKER"
+        ]
+      },
+      {
+        "level": 1,
+        "group": "STOVETOP COOKWARE",
+        "members": [
+          "GRIDDLE",
+          "SAUCEPAN",
+          "SKILLET",
+          "WOK"
+        ]
+      },
+      {
+        "level": 2,
+        "group": "BRAIN ___",
+        "members": [
+          "DRAIN",
+          "FREEZE",
+          "TEASER",
+          "TRUST"
+        ]
+      },
+      {
+        "level": 3,
+        "group": "MEANINGS OF \"ROUND\"",
+        "members": [
+          "BOUT",
+          "BULLET",
+          "CANON",
+          "CIRCULAR"
+        ]
+      }
+    ]
+  }
+]
