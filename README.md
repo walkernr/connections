@@ -7,7 +7,7 @@ This project is an implementation of the NYT Connections game, built with a Pyth
 - `backend/`: FastAPI application serving the game API.
   - `schemas/`: Pydantic models for the API requests and responses.
   - `generator/`: Python module for generating new game puzzles using a Language Model.
-  - `player/`: Python module for managing the state of an active game.
+  - `session/`: Python module for managing the state of an active game.
 - `frontend/`: React + Vite + TypeScript frontend application for the user interface.
 - `docker/`: Contains the `Dockerfile` for each service.
 - `docker-compose.yaml`: Orchestrates the services for local deployment and development.
@@ -36,10 +36,21 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     DEPLOYMENT_ENV=local
     GCLOUD_PROJECT=your-gcp-project-id
     ALLOWED_HOSTS='["http://localhost:5173", "http://127.0.0.1:5173"]'
-    GEMINI_API_KEY=your-gemini-api-key
+    DEV_FIREBASE_DB=connections-dev
+    SAT_FIREBASE_DB=connections-sat
+    GEMINI_API_KEY=<your-api-key>
     MODEL_NAME=gemini-3.5-flash
-    THINKING_LEVEL=MINIMAL
-    TEMPERATURE=1
+    MODEL_THINKING_LEVEL=MINIMAL
+    MODEL_GENERATION_TEMPERATURE=1
+    MODEL_ASYNC_RATE=100
+    MODEL_ASYNC_PERIOD=60
+    MODEL_RETRY_ATTEMPTS=5
+    MODEL_RETRY_INITIAL_DELAY=1.0
+    MODEL_RETRY_MAX_DELAY=10.0
+    MODEL_RETRY_EXP_BASE=2.0
+    MODEL_RETRY_JITTER=0.5
+    MODEL_RETRY_STATUS_CODES='[429, 500, 502, 503, 504]'
+    MAX_CREATION_RETRIES=5
     N_CONNECTIONS=4
     N_ENTRIES=4
     MAX_MISTAKES=4
@@ -54,6 +65,12 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     ```
 
 1. **Run with Docker Compose:**
+    Authenticate with Google Cloud Platform.
+
+    ```bash
+    gcloud auth application-default login
+    ```
+
     This starts the `backend` and `frontend` services.
 
     ```bash

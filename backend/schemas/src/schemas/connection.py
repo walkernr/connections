@@ -1,0 +1,63 @@
+from __future__ import annotations
+
+from enum import Enum
+
+from pydantic import BaseModel, Field
+
+example_difficulty_map = {
+    0: "straightforward",
+    1: "tricky",
+    2: "subtle",
+    3: "challenging",
+}
+
+
+class BaseConnection(BaseModel):
+    entries: list[str] = Field(..., description="The entries in a connection")
+
+
+class Dificulty(str, Enum):
+    STRAIGHTFORWARD = "straightforward"
+    TRICKY = "tricky"
+    SUBTLE = "subtle"
+    CHALLENGING = "challenging"
+
+
+class TrueConnection(BaseConnection):
+    difficulty: Dificulty = Field(
+        ..., description="The difficulty of the true connection"
+    )
+    description: str = Field(..., description="The description of the true connection")
+
+    @staticmethod
+    def from_nyt(example: dict) -> TrueConnection:
+        return TrueConnection(
+            difficulty=example_difficulty_map[example["level"]],
+            description=example["group"],
+            entries=example["members"],
+        )
+
+
+class FalseConnection(BaseConnection):
+    one_away: bool = Field(
+        False,
+        description="Whether the false connection is one away from a true connection",
+    )
+
+
+class TrueConnections(BaseModel):
+    true_connections: list[TrueConnection] = Field(
+        [], description="The true connections in a game"
+    )
+
+    @staticmethod
+    def from_nyt(example: list[dict]) -> TrueConnections:
+        return TrueConnections(
+            true_connections=[TrueConnection.from_nyt(e) for e in example]
+        )
+
+
+class FalseConnections(BaseModel):
+    false_connections: list[FalseConnection] = Field(
+        [], description="The false connections in a game"
+    )

@@ -2,12 +2,20 @@
 name = "connections-schemas"
 version = "1.0.0.dev"
 description = "Shared Pydantic models for the Connections Game application."
-dependencies = ["pydantic>=2.13.4"]
+dependencies = [
+    "connections-settings",
+]
 
 [tool.uv]
 package = true
 
+[tool.uv.sources]
+connections-settings = { path = "../settings", editable = true }
+
 [dependency-groups]
+connections_dependency_group = [
+    "connections-settings",
+]
 dev = [
     "ruff>=0.15.3",
 ]

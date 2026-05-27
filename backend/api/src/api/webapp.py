@@ -1,19 +1,18 @@
+import logging
 from contextlib import asynccontextmanager
+from importlib.resources import as_file, files
+
+from aiolimiter import AsyncLimiter
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from aiolimiter import AsyncLimiter
-import logging
+from google.cloud.firestore import Client
 from google.genai._api_client import BaseApiClient
 from google.genai.client import AsyncClient
 from google.genai.types import HttpOptions, HttpRetryOptions
-from api.routers import (
-    generate_game,
-    fetch_game,
-    start_game,
-    check_game_state,
-    submit_connection,
-)
 from settings import get_settings
+
+from api.routers import game, player, session
+from api.utils import load_examples
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
@@ -22,35 +21,43 @@ logging.basicConfig(
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # --- Code to run on startup ---
-    # Configure CORS
     logging.info("Starting: Initializing async client and limiter")
     settings = get_settings()
-    app.state.async_client = AsyncClient(
+    app.state.async_genai_client = AsyncClient(
         BaseApiClient(
             api_key=settings.GEMINI_API_KEY,
             http_options=HttpOptions(
                 retry_options=HttpRetryOptions(
-                    attempts=5,
-                    initial_delay=1.0,
-                    max_delay=10.0,
-                    exp_base=2.0,
-                    jitter=0.5,
-                    http_status_codes=[429, 500, 502, 503, 504],
+                    attempts=settings.MODEL_RETRY_ATTEMPTS,
+                    initial_delay=settings.MODEL_RETRY_INITIAL_DELAY,
+                    max_delay=settings.MODEL_RETRY_MAX_DELAY,
+                    exp_base=settings.MODEL_RETRY_EXP_BASE,
+                    jitter=settings.MODEL_RETRY_JITTER,
+                    http_status_codes=settings.MODEL_RETRY_STATUS_CODES,
                 ),
             ),
         )
     )
-    app.state.limiter = AsyncLimiter(10, 60)
-    app.state.games = {}
-    app.state.game_states = {}
+    app.state.async_genai_limiter = AsyncLimiter(
+        max_rate=settings.MODEL_ASYNC_RATE, time_period=settings.MODEL_ASYNC_PERIOD
+    )
+    if settings.DEPLOYMENT_ENV == "gcp":
+        db_resource = settings.SAT_FIREBASE_DB
+    else:
+        db_resource = settings.DEV_FIREBASE_DB
+    app.state.firebase_client = Client(
+        project=settings.GCLOUD_PROJECT, database=db_resource
+    )
+    logging.info("Initializing archive of example games")
+    examples_resource = files("api.resources").joinpath("examples.json")
+    with as_file(examples_resource) as examples_path:
+        app.state.examples = load_examples(examples_path)
+    logging.info(f"Successfully loaded {len(app.state.examples)} example games")
+    logging.info("Starting server...")
     yield
 
 
 def create_app() -> FastAPI:
-    """
-    Application Factory: Creates and configures the FastAPI application instance.
-    """
     settings = get_settings()
     app = FastAPI(
         title="Connections",
@@ -65,11 +72,9 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    app.include_router(generate_game.router, prefix="/api", tags=["Game"])
-    app.include_router(fetch_game.router, prefix="/api", tags=["Game"])
-    app.include_router(start_game.router, prefix="/api", tags=["Game"])
-    app.include_router(check_game_state.router, prefix="/api", tags=["Game"])
-    app.include_router(submit_connection.router, prefix="/api", tags=["Game"])
+    app.include_router(game.router, prefix="/api")
+    app.include_router(player.router, prefix="/api")
+    app.include_router(session.router, prefix="/api")
 
     @app.get("/", tags=["Root"])
     async def read_root():

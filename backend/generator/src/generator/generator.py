@@ -1,122 +1,221 @@
-from copy import deepcopy
 import asyncio
+import logging
+import uuid
+from collections.abc import AsyncIterator
+from copy import deepcopy
+
 from aiolimiter import AsyncLimiter
+from google.cloud.firestore import Client
 from google.genai.client import AsyncClient
 from google.genai.types import (
-    GenerateContentConfig,
     AutomaticFunctionCallingConfig,
-    ThinkingLevel,
-    ThinkingConfig,
     Content,
+    GenerateContentConfig,
     Part,
+    ThinkingConfig,
+    ThinkingLevel,
 )
-from collections.abc import AsyncIterator
-import logging
-from settings import Settings
-from schemas.schemas import GameSpec, Connection, GameGenerationEvent
-from generator.response_schema import game
+from schemas.connection import TrueConnection
+from schemas.game import CreateGameEvent, CreateGameRequest, Game
+from schemas.player import Player
+
+from generator.response_schema import game_schema
 from generator.system_instruction import generate_system_instruction
 
 logger = logging.getLogger(__name__)
 
 
 class GameGenerator:
-    def __init__(self, settings: Settings, client: AsyncClient, limiter: AsyncLimiter):
-        self.settings = settings
-        self.client = client
-        self.limiter = limiter
-
-    async def generate_game(
+    def __init__(
         self,
-        generation_config: GenerateContentConfig,
-        n_connections: int,
-        n_entries: int,
+        db_client: Client,
+        genai_client: AsyncClient,
+        genai_limiter: AsyncLimiter,
+        examples: list[Game],
     ):
-        async with self.limiter:
-            game = await self.client.models.generate_content(
-                model=self.settings.MODEL_NAME,
-                contents=[
-                    Content(
-                        parts=[
-                            Part.from_text(
-                                text=f"Please construct a game of connections based on the provided instructions and schema.\nn_entries: {n_entries}\nn_connections: {n_connections}"
-                            )
-                        ]
-                    )
-                ],
-                config=generation_config,
-            )
-        return game
+        self.db_client = db_client
+        self.genai_client = genai_client
+        self.genai_limiter = genai_limiter
+        self.examples = examples
 
-    async def create_game(self) -> AsyncIterator[GameGenerationEvent]:
-        n_connections = self.settings.N_CONNECTIONS
-        n_entries = self.settings.N_ENTRIES
-        thinking_level = self.settings.THINKING_LEVEL
+    def check_duplicates(self, game: Game) -> bool:
+        entries = [entry for conn in game.true_connections for entry in conn.entries]
+        return len(set(entries)) != len(entries)
 
-        logger.info(
-            f"Starting game generation with n_connections={n_connections}, n_entries={n_entries}, thinking_level={thinking_level}"
+    def check_difficulties(self, game: Game) -> bool:
+        difficulties = [conn.difficulty for conn in game.true_connections]
+        return len(set(difficulties)) != 4
+
+    def construct_generation_config(
+        self,
+        create_game_request: CreateGameRequest,
+    ) -> GenerateContentConfig:
+        current_game_schema = deepcopy(game_schema)
+        current_game_schema.min_items, current_game_schema.max_items = (
+            create_game_request.n_connections,
+            create_game_request.n_connections,
         )
-        yield GameGenerationEvent(
-            type="status", message="Initializing game generation..."
-        )
-
-        game_spec = deepcopy(game)
-        game_spec.min_items = n_connections
-        game_spec.max_items = n_connections
-        game_spec.items.properties["entries"].min_items = n_entries
-        game_spec.items.properties["entries"].max_items = n_entries
-
-        if thinking_level == "MINIMAL":
-            t_level = ThinkingLevel.MINIMAL
-        elif thinking_level == "LOW":
-            t_level = ThinkingLevel.LOW
-        elif thinking_level == "MEDIUM":
-            t_level = ThinkingLevel.MEDIUM
+        (
+            current_game_schema.items.properties["entries"].min_items,
+            current_game_schema.items.properties["entries"].max_items,
+        ) = create_game_request.n_entries, create_game_request.n_entries
+        if create_game_request.model_thinking_level == "MINIMAL":
+            thinking_level = ThinkingLevel.MINIMAL
+        elif create_game_request.model_thinking_level == "LOW":
+            thinking_level = ThinkingLevel.LOW
+        elif create_game_request.model_thinking_level == "MEDIUM":
+            thinking_level = ThinkingLevel.MEDIUM
         else:
-            t_level = ThinkingLevel.HIGH
+            thinking_level = ThinkingLevel.HIGH
         if (
-            self.settings.MODEL_NAME == "gemini-3.1-pro-preview"
-            and t_level == ThinkingLevel.MINIMAL
+            create_game_request.model_name == "gemini-3.1-pro-preview"
+            and thinking_level == ThinkingLevel.MINIMAL
         ):
-            t_level = ThinkingLevel.LOW
-
-        temperature = min(2, max(0, self.settings.TEMPERATURE))
+            thinking_level = ThinkingLevel.LOW
+        temperature = min(2, max(0, create_game_request.model_generation_temperature))
         generation_config = GenerateContentConfig(
-            system_instruction=generate_system_instruction(),
+            system_instruction=generate_system_instruction(self.examples),
             temperature=temperature,
             response_mime_type="application/json",
-            response_schema=game_spec,
+            response_schema=current_game_schema,
             thinking_config=ThinkingConfig(
-                include_thoughts=True, thinking_level=t_level
+                include_thoughts=True, thinking_level=thinking_level
             ),
             automatic_function_calling=AutomaticFunctionCallingConfig(disable=True),
         )
+        return generation_config
 
-        yield GameGenerationEvent(
+    def construct_input(
+        self,
+        create_game_request: CreateGameRequest,
+        try_count: int,
+        feedback: list[str] | None,
+    ) -> list[Content]:
+        parts = [
+            Part.from_text(
+                text=f"""\
+Please construct a game of connections based on the provided instructions and schema.
+Number of entries per connection: {create_game_request.n_entries}
+Number of connections per game: {create_game_request.n_connections}\
+"""
+            )
+        ]
+        if feedback:
+            parts.extend(
+                [
+                    Part.from_text(
+                        text="Your prior attempt failed for the following reasons:{}".format(
+                            "".join(f"\n* {reason}" for reason in feedback)
+                        )
+                    ),
+                    Part.from_text(
+                        text=f"Number of retries remaining: {create_game_request.max_creation_retries - try_count}"
+                    ),
+                ]
+            )
+        return [Content(role="user", parts=parts)]
+
+    async def generate_game(
+        self,
+        create_game_request: CreateGameRequest,
+        try_count: int,
+        feedback: list[str] | None,
+    ):
+        async with self.genai_limiter:
+            game = await self.genai_client.models.generate_content(
+                model=create_game_request.model_name,
+                contents=self.construct_input(create_game_request, try_count, feedback),
+                config=self.construct_generation_config(create_game_request),
+            )
+        return game
+
+    async def create_game(
+        self, create_game_request: CreateGameRequest
+    ) -> AsyncIterator[CreateGameEvent]:
+        logger.info(
+            f"""\
+Starting game generation with:
+Player ID: {create_game_request.player_id}
+Number of connections per game: {create_game_request.n_connections}
+Number of entries per connection: {create_game_request.n_entries}
+Number of mistakes allowed per game: {create_game_request.max_mistakes}
+Model name: {create_game_request.model_name}
+Model thinking level: {create_game_request.model_thinking_level}
+Model generation temperature: {create_game_request.model_generation_temperature}\
+"""
+        )
+        player = Player.from_db(self.db_client, create_game_request.player_id)
+        yield CreateGameEvent(
             type="status",
             message="Consulting the Game Master (this may take a moment)...",
         )
+        feedback = None
+        for try_count in range(0, create_game_request.max_creation_retries + 1):
+            try:
+                task = asyncio.create_task(
+                    self.generate_game(create_game_request, try_count, feedback)
+                )
+                while not task.done():
+                    yield CreateGameEvent(type="status", message="Thinking...")
+                    await asyncio.sleep(2)
+                response = await task
 
-        try:
-            # Run generation in a separate task to allow yielding keep-alive events
-            task = asyncio.create_task(
-                self.generate_game(generation_config, n_connections, n_entries)
-            )
+                game = Game(
+                    game_id=str(uuid.uuid4()),
+                    creation_tries=try_count + 1,
+                    true_connections=[
+                        TrueConnection.model_validate(conn) for conn in response.parsed
+                    ],
+                    **create_game_request.model_dump(),
+                )
 
-            while not task.done():
-                yield GameGenerationEvent(type="status", message="Thinking...")
-                await asyncio.sleep(2)
+                has_duplicates = self.check_duplicates(game)
+                has_invalid_difficulties = self.check_difficulties(game)
 
-            response = await task
+                temp_feedback = []
+                if has_duplicates:
+                    temp_feedback.append("Duplicate entries")
+                if has_invalid_difficulties:
+                    temp_feedback.append("Incorrect difficulty distribution")
 
-            yield GameGenerationEvent(type="status", message="Game generated!")
+                if temp_feedback:
+                    feedback = temp_feedback
+                    if try_count < create_game_request.max_creation_retries:
+                        logger.warning(
+                            f"Attempt {try_count} failed validation: {', '.join(feedback)}. Retrying..."
+                        )
+                        yield CreateGameEvent(
+                            type="retry",
+                            message=f"Attempt {try_count} generated a game with: {', '.join(feedback)}. Retrying...",
+                        )
+                        continue
+                    else:
+                        raise ValueError(
+                            f"Failed to generate a valid game after {create_game_request.max_creation_retries} attempts due to validation failures: {', '.join(feedback)}."
+                        )
 
-            connections = [Connection(**conn) for conn in response.parsed]
-            yield GameGenerationEvent(
-                type="result", data=GameSpec(connections=connections)
-            )
-
-        except Exception as e:
-            logger.error(f"Game generation failed: {e}")
-            yield GameGenerationEvent(type="error", message=str(e))
-            raise e
+                yield CreateGameEvent(type="status", message="Game generated!")
+                player.games_created += 1
+                player.to_db(self.db_client)
+                game.to_db(self.db_client)
+                yield CreateGameEvent(
+                    type="result",
+                    data=game,
+                )
+                break
+            except Exception as e:
+                if try_count == create_game_request.max_creation_retries:
+                    logger.error(f"Game generation failed: {e}")
+                    yield CreateGameEvent(type="error", message=str(e))
+                    raise e
+                else:
+                    logger.warning(
+                        f"Attempt {try_count} failed with exception: {repr(e)}. Retrying..."
+                    )
+                    feedback = [
+                        f"A logic error occurred while creating the game: {repr(e)}"
+                    ]
+                    yield CreateGameEvent(
+                        type="retry",
+                        message=f"Attempt {try_count} failed: {str(e)}. Retrying...",
+                    )
