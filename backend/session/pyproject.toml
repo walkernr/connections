@@ -1,8 +1,11 @@
 [project]
-name = "connections-player"
+name = "connections-session"
 version = "1.0.0.dev"
 description = "Module for managing Connections game state."
-dependencies = ["pydantic>=2.13.4", "connections-schemas"]
+dependencies = [
+    "google-cloud-firestore>=2.27.0",
+    "connections-schemas",
+]
 
 [tool.uv]
 package = true

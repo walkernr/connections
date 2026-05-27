@@ -1,6 +1,6 @@
 import random
-from generator.examples import straightforward, challenging, subtle, tricky
 
+from schemas.game import Game
 
 system_instruction = """\
 You are an expert puzzle creator specializing in word/phrase-grouping games like the New York Times Connections. Your task is to generate a complete game based on a specified number of connections and entries per connection. The final output must be a JSON object that strictly conforms to the provided schema.
@@ -70,33 +70,22 @@ Finally, you are creating this puzzle without any knowledge of the puzzles you h
 """
 
 
-def generate_system_instruction():
-    games = [
-        {
-            "Straightforward": straightforward,
-            "Challenging": challenging,
-            "Subtle": subtle,
-            "Tricky": tricky,
-        }
-        for straightforward, challenging, subtle, tricky in zip(
-            straightforward, challenging, subtle, tricky
-        )
-    ]
-    sampled_games = random.sample(games, 5)
-    examples = "\n".join(
+def generate_system_instruction(examples: list[Game]) -> str:
+    sampled_examples = random.sample(examples, 10)
+    example_str = "\n".join(
         [
             "* Example {}\n{}".format(
                 i,
                 "\n".join(
                     [
                         "\t* Difficulty: {}, Description: {}, Entries: {}".format(
-                            difficulty, conn.description, conn.entries
+                            conn.difficulty, conn.description, ", ".join(conn.entries)
                         )
-                        for difficulty, conn in game.items()
+                        for conn in game.true_connections
                     ]
                 ),
             )
-            for i, game in enumerate(sampled_games)
+            for i, game in enumerate(sampled_examples)
         ]
     )
-    return system_instruction.format(examples)
+    return system_instruction.format(example_str)

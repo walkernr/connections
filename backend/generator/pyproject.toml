@@ -5,7 +5,6 @@ description = "Module to generate Connections game puzzles."
 dependencies = [
     "google-genai>=2.5.0",
     "aiolimiter>=1.2.1",
-    "connections-settings",
     "connections-schemas",
 ]
 
@@ -13,12 +12,10 @@ dependencies = [
 package = true
 
 [tool.uv.sources]
-connections-settings = { path = "../settings", editable = true }
 connections-schemas = { path = "../schemas", editable = true }
 
 [dependency-groups]
 connections_dependency_group = [
-    "connections-settings",
     "connections-schemas",
 ]
 dev = [

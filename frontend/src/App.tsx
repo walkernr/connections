@@ -24,28 +24,53 @@ import {
     MenuItem,
     FormControl,
     InputLabel,
+    Tabs,
+    Tab,
+    Card,
+    CardContent,
+    Avatar,
+    Chip,
+    LinearProgress,
 } from '@mui/material';
 import SettingsIcon from '@mui/icons-material/Settings';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import PersonIcon from '@mui/icons-material/Person';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import BarChartIcon from '@mui/icons-material/BarChart';
+import StarIcon from '@mui/icons-material/Star';
+import QueryStatsIcon from '@mui/icons-material/QueryStats';
 
 // --- Configuration ---
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://10.0.0.119:8000';
 
 // --- TypeScript Type Definitions ---
-interface Connection {
+interface TrueConnection {
     difficulty: string;
     description: string;
     entries: string[];
 }
+
 interface Game {
+    player_id: string;
     game_id: string;
+    max_creation_retries: number;
     n_connections: number;
     n_entries: number;
     max_mistakes: number;
-    connections: Connection[];
+    true_connections: TrueConnection[];
+    creation_tries: number;
 }
+
+interface FalseConnection {
+    entries: string[];
+    one_away: boolean;
+}
+
 interface GameState {
-    game_state_id: string;
+    player_id: string;
     game_id: string;
+    max_creation_retries: number;
     n_connections: number;
     n_entries: number;
     max_mistakes: number;
@@ -53,19 +78,31 @@ interface GameState {
     won: boolean;
     lost: boolean;
     remaining_entries: string[];
-    found_connections: Connection[];
-    bad_submissions: string[][];
+    turn_count: number;
+    true_connections: TrueConnection[];
+    false_connections: FalseConnection[];
 }
-interface SubmissionResponse {
-    over: boolean;
-    invalid_length: boolean;
-    invalid_entry: boolean;
-    repeat: boolean;
-    one_away: boolean;
-    match: boolean;
-    game_state: GameState;
-    submission: string[];
-    connection?: Connection;
+
+interface Player {
+    player_id: string;
+    games_created: number;
+    games_played: number;
+    games_won: number;
+    games_lost: number;
+    zero_mistakes: number;
+    one_mistake: number;
+    two_mistakes: number;
+    three_mistakes: number;
+    four_mistakes: number;
+    tricky_first: number;
+    subtle_first: number;
+    challenging_first: number;
+    straightforward_first: number;
+    submissions: number;
+    correct_submissions: number;
+    repeat_submissions: number;
+    one_away_submissions: number;
+    invalid_submissions: number;
 }
 
 interface GameGenerationEvent {
@@ -88,6 +125,7 @@ const theme = createTheme({
         h6: { fontWeight: 500 },
     },
 });
+
 const difficultyColors: Record<string, { background: string; text: string }> = {
     straightforward: { background: '#f8e71c', text: '#000000' },
     challenging: { background: '#a4c639', text: '#000000' },
@@ -106,11 +144,11 @@ interface WordCardProps {
     onWordClick: () => void;
     isSelected: boolean;
 }
+
 interface SolvedConnectionProps {
-    connection: Connection;
+    connection: TrueConnection;
 }
 
-// --- React Components ---
 const WordCard: React.FC<WordCardProps> = ({ item, onWordClick, isSelected }) => {
     const textRef = useRef<HTMLSpanElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -176,17 +214,18 @@ const WordCard: React.FC<WordCardProps> = ({ item, onWordClick, isSelected }) =>
     );
 };
 
-
 const SolvedConnection: React.FC<SolvedConnectionProps> = ({ connection }) => {
     const colorStyle = difficultyColors[connection.difficulty.toLowerCase()] || { background: '#808080', text: '#ffffff' };
     return (
         <Fade in={true} timeout={500}>
             <Paper
                 elevation={6}
-                sx={{ p: 2, mb: 1, backgroundColor: colorStyle.background, color: colorStyle.text }}
+                sx={{ p: 2, mb: 1, backgroundColor: colorStyle.background, color: colorStyle.text, textAlign: 'center' }}
             >
-                <Typography variant="h6">{connection.description}</Typography>
-                <Typography variant="body1">{connection.entries.join(', ')}</Typography>
+                <Typography variant="h6" sx={{ fontWeight: 'bold', textTransform: 'uppercase', fontSize: '1rem', letterSpacing: '0.05em' }}>
+                    {connection.description}
+                </Typography>
+                <Typography variant="body1" sx={{ mt: 0.5 }}>{connection.entries.join(', ')}</Typography>
             </Paper>
         </Fade>
     );
@@ -196,39 +235,269 @@ const GameEndScreen: React.FC<{
     gameState: GameState;
     fullGameSolution: Game | null;
     onPlayAgain: () => void;
-}> = ({ gameState, fullGameSolution, onPlayAgain }) => {
-    const [revealedConnections, setRevealedConnections] = useState<Connection[]>([]);
+}> = ({ gameState, fullGameSolution, onPlayAgain }: {
+    gameState: GameState;
+    fullGameSolution: Game | null;
+    onPlayAgain: () => void;
+}) => {
+        const [revealedConnections, setRevealedConnections] = useState<TrueConnection[]>([]);
 
-    useEffect(() => {
-        if (!fullGameSolution) return;
-        const foundDescriptions = new Set(gameState.found_connections.map(c => c.description));
-        const unfoundConnections = fullGameSolution.connections.filter(c => !foundDescriptions.has(c.description));
-        const difficultyOrder: Record<string, number> = { straightforward: 1, challenging: 2, subtle: 3, tricky: 4 };
-        const sortedUnfound = unfoundConnections.sort((a, b) =>
-            (difficultyOrder[a.difficulty.toLowerCase()] || 5) - (difficultyOrder[b.difficulty.toLowerCase()] || 5)
+        useEffect(() => {
+            if (!fullGameSolution) return;
+
+            const foundConnectionsList: TrueConnection[] = gameState.true_connections || [];
+            const foundDescriptions = new Set<string>(foundConnectionsList.map((c: TrueConnection) => c.description));
+            const unfoundConnections = fullGameSolution.true_connections.filter((c: TrueConnection) => !foundDescriptions.has(c.description));
+
+            const difficultyOrder: Record<string, number> = { straightforward: 1, challenging: 2, subtle: 3, tricky: 4 };
+            const sortedUnfound = unfoundConnections.sort((a: TrueConnection, b: TrueConnection) =>
+                (difficultyOrder[a.difficulty.toLowerCase()] || 5) - (difficultyOrder[b.difficulty.toLowerCase()] || 5)
+            );
+            const finalSolutionOrder = [...foundConnectionsList, ...sortedUnfound];
+            let delay = 0;
+
+            finalSolutionOrder.forEach((conn: TrueConnection) => {
+                const isFound = foundConnectionsList.some((f: TrueConnection) => f.description === conn.description);
+                delay += isFound ? 200 : 1200;
+                setTimeout(() => {
+                    setRevealedConnections(prev => {
+                        if (prev.some((p: TrueConnection) => p.description === conn.description)) return prev;
+                        return [...prev, conn];
+                    });
+                }, delay);
+            });
+        }, [fullGameSolution, gameState]);
+
+        return (
+            <Box sx={{ textAlign: 'center', py: 4 }}>
+                <Typography variant="h4" sx={{ fontWeight: 'bold' }} gutterBottom>
+                    {gameState.won ? "Congratulations!" : "Next time!"}
+                </Typography>
+                <Box sx={{ my: 2 }}>
+                    {!fullGameSolution && <CircularProgress sx={{ mb: 2 }} />}
+                    {revealedConnections.map((conn, index: number) => (
+                        <SolvedConnection key={index} connection={conn} />
+                    ))}
+                </Box>
+                <Button variant="contained" color="primary" size="large" sx={{ mt: 2 }} onClick={onPlayAgain}>Play Again</Button>
+            </Box>
         );
-        const finalSolutionOrder = [...gameState.found_connections, ...sortedUnfound];
-        let delay = 0;
-        finalSolutionOrder.forEach((conn, index) => {
-            const isFound = index < gameState.found_connections.length;
-            delay += isFound ? 200 : 1200;
-            setTimeout(() => {
-                setRevealedConnections(prev => [...prev, conn]);
-            }, delay);
-        });
-    }, [fullGameSolution, gameState.found_connections]);
+    };
+
+// --- Player Stats Screen Component ---
+interface PlayerStatsProps {
+    player: Player | null;
+}
+
+const PlayerStatsScreen: React.FC<PlayerStatsProps> = ({ player }) => {
+    if (!player) {
+        return (
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8 }}>
+                <CircularProgress />
+                <Typography sx={{ mt: 2 }}>Loading player profile...</Typography>
+            </Box>
+        );
+    }
+
+    const winRate = player.games_played > 0 ? Math.round((player.games_won / player.games_played) * 100) : 0;
+    const submissionAccuracy = player.submissions > 0 ? Math.round((player.correct_submissions / player.submissions) * 100) : 0;
 
     return (
-        <Box sx={{ textAlign: 'center', py: 4 }}>
-            <Typography variant="h4" gutterBottom>{gameState.won ? "Congratulations!" : "Next time!"}</Typography>
-            <Box sx={{ my: 2 }}>
-                {!fullGameSolution && <CircularProgress sx={{ mb: 2 }} />}
-                {revealedConnections.map((conn, index) => (
-                    <SolvedConnection key={index} connection={conn} />
-                ))}
+        <Fade in={true} timeout={500}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, pb: 4 }}>
+                {/* Profile Header */}
+                <Card sx={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #2a1b3d 100%)', border: '1px solid #443360', borderRadius: 3 }}>
+                    <CardContent sx={{ display: 'flex', alignItems: 'center', gap: 2, p: 3 }}>
+                        <Avatar sx={{ bgcolor: 'primary.main', width: 56, height: 56, boxShadow: '0px 4px 10px rgba(187, 134, 252, 0.4)' }}>
+                            <PersonIcon fontSize="large" />
+                        </Avatar>
+                        <Box sx={{ flexGrow: 1 }}>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold', color: 'text.primary', overflowWrap: 'anywhere' }}>
+                                {player.player_id}
+                            </Typography>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.5 }}>
+                                <Chip
+                                    label={player.player_id === 'local-player' ? 'Local Developer' : 'Authenticated via IAP'}
+                                    size="small"
+                                    color={player.player_id === 'local-player' ? 'default' : 'primary'}
+                                    variant="outlined"
+                                    sx={{ borderRadius: 1 }}
+                                />
+                            </Box>
+                        </Box>
+                    </CardContent>
+                </Card>
+
+                {/* Overall Stats Grid */}
+                <Grid container spacing={2}>
+                    <Grid size={6}>
+                        <Card sx={{ bgcolor: 'background.paper', borderRadius: 2, border: '1px solid', borderColor: 'grey.800', textAlign: 'center', p: 2 }}>
+                            <EmojiEventsIcon color="primary" sx={{ fontSize: 32, mb: 1 }} />
+                            <Typography variant="body2" color="text.secondary">Perfect Games</Typography>
+                            <Typography variant="h4" sx={{ fontWeight: 'bold', mt: 0.5, color: '#ffb300' }}>
+                                {player.zero_mistakes}
+                            </Typography>
+                        </Card>
+                    </Grid>
+                    <Grid size={6}>
+                        <Card sx={{ bgcolor: 'background.paper', borderRadius: 2, border: '1px solid', borderColor: 'grey.800', textAlign: 'center', p: 2 }}>
+                            <TrendingUpIcon color="secondary" sx={{ fontSize: 32, mb: 1 }} />
+                            <Typography variant="body2" color="text.secondary">Win Rate</Typography>
+                            <Typography variant="h4" sx={{ fontWeight: 'bold', mt: 0.5, color: 'secondary.main' }}>
+                                {winRate}%
+                            </Typography>
+                        </Card>
+                    </Grid>
+                </Grid>
+
+                {/* Detailed Game Play Stats */}
+                <Card sx={{ bgcolor: 'background.paper', borderRadius: 3, border: '1px solid', borderColor: 'grey.800' }}>
+                    <CardContent sx={{ p: 3 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <BarChartIcon /> Game Records
+                        </Typography>
+                        <Grid container spacing={2} sx={{ mb: 2 }}>
+                            <Grid size={4} sx={{ textAlign: 'center' }}>
+                                <Typography variant="h5" sx={{ fontWeight: 'bold' }}>{player.games_played}</Typography>
+                                <Typography variant="caption" color="text.secondary">Played</Typography>
+                            </Grid>
+                            <Grid size={4} sx={{ textAlign: 'center' }}>
+                                <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#4caf50' }}>{player.games_won}</Typography>
+                                <Typography variant="caption" color="text.secondary">Won</Typography>
+                            </Grid>
+                            <Grid size={4} sx={{ textAlign: 'center' }}>
+                                <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#f44336' }}>{player.games_lost}</Typography>
+                                <Typography variant="caption" color="text.secondary">Lost</Typography>
+                            </Grid>
+                        </Grid>
+                        <Box sx={{ mt: 3 }}>
+                            <Typography variant="body2" color="text.secondary" sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
+                                <span>Submission Accuracy</span>
+                                <strong>{submissionAccuracy}% ({player.correct_submissions}/{player.submissions})</strong>
+                            </Typography>
+                            <LinearProgress variant="determinate" value={submissionAccuracy} color="primary" sx={{ height: 8, borderRadius: 4 }} />
+                        </Box>
+                    </CardContent>
+                </Card>
+
+                {/* Mistake Distribution */}
+                <Card sx={{ bgcolor: 'background.paper', borderRadius: 3, border: '1px solid', borderColor: 'grey.800' }}>
+                    <CardContent sx={{ p: 3 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <QueryStatsIcon /> Mistake Distribution
+                        </Typography>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                            {[
+                                { label: '0 Mistakes (Perfect)', value: player.zero_mistakes, color: '#4caf50' },
+                                { label: '1 Mistake', value: player.one_mistake, color: '#8caf50' },
+                                { label: '2 Mistakes', value: player.two_mistakes, color: '#ffeb3b' },
+                                { label: '3 Mistakes', value: player.three_mistakes, color: '#ff9800' },
+                                { label: '4 Mistakes (Lost)', value: player.four_mistakes, color: '#f44336' }
+                            ].map((item, idx) => {
+                                const maxVal = Math.max(
+                                    player.zero_mistakes || 0,
+                                    player.one_mistake || 0,
+                                    player.two_mistakes || 0,
+                                    player.three_mistakes || 0,
+                                    player.four_mistakes || 0,
+                                    1
+                                );
+                                const percentage = maxVal > 0 ? ((item.value || 0) / maxVal) * 100 : 0;
+                                return (
+                                    <Box key={idx}>
+                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
+                                            <Typography variant="body2" sx={{ fontWeight: 'medium' }}>{item.label}</Typography>
+                                            <Typography variant="body2" sx={{ fontWeight: 'bold' }}>{item.value}</Typography>
+                                        </Box>
+                                        <Box sx={{ width: '100%', bgcolor: '#333', height: 8, borderRadius: 4, overflow: 'hidden' }}>
+                                            <Box sx={{ width: `${percentage}%`, bgcolor: item.color, height: '100%', borderRadius: 4, transition: 'width 0.5s ease-in-out' }} />
+                                        </Box>
+                                    </Box>
+                                );
+                            })}
+                        </Box>
+                    </CardContent>
+                </Card>
+
+                {/* Categories Discovered First */}
+                <Card sx={{ bgcolor: 'background.paper', borderRadius: 3, border: '1px solid', borderColor: 'grey.800' }}>
+                    <CardContent sx={{ p: 3 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <StarIcon sx={{ color: '#ffb300' }} /> First Discovered Categories
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                            Tracks which connection difficulty you solved first in each game session:
+                        </Typography>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                            {[
+                                { label: 'Straightforward', value: player.straightforward_first, color: '#f8e71c', textColor: '#000000' },
+                                { label: 'Challenging', value: player.challenging_first, color: '#a4c639', textColor: '#000000' },
+                                { label: 'Subtle', value: player.subtle_first, color: '#4a90e2', textColor: '#ffffff' },
+                                { label: 'Tricky', value: player.tricky_first, color: '#9013fe', textColor: '#ffffff' }
+                            ].map((item, idx) => {
+                                const maxVal = Math.max(
+                                    player.straightforward_first || 0,
+                                    player.challenging_first || 0,
+                                    player.subtle_first || 0,
+                                    player.tricky_first || 0,
+                                    1
+                                );
+                                const percentage = maxVal > 0 ? ((item.value || 0) / maxVal) * 100 : 0;
+                                return (
+                                    <Box key={idx}>
+                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5 }}>
+                                            <Chip label={item.label} sx={{ bgcolor: item.color, color: item.textColor, fontWeight: 'bold', width: 140 }} size="small" />
+                                            <Typography variant="body2" sx={{ fontWeight: 'bold' }}>{item.value}</Typography>
+                                        </Box>
+                                        <Box sx={{ width: '100%', bgcolor: '#333', height: 8, borderRadius: 4, overflow: 'hidden' }}>
+                                            <Box sx={{ width: `${percentage}%`, bgcolor: item.color, height: '100%', borderRadius: 4, transition: 'width 0.5s ease-in-out' }} />
+                                        </Box>
+                                    </Box>
+                                );
+                            })}
+                        </Box>
+                    </CardContent>
+                </Card>
+
+                {/* Play Details */}
+                <Card sx={{ bgcolor: 'background.paper', borderRadius: 3, border: '1px solid', borderColor: 'grey.800' }}>
+                    <CardContent sx={{ p: 3 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 1, display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <QueryStatsIcon /> Submission Details
+                        </Typography>
+                        <Typography variant="subtitle1" color="text.secondary" sx={{ fontWeight: 'medium', mb: 2 }}>
+                            Total Submissions: <strong style={{ color: '#fff' }}>{player.submissions}</strong>
+                        </Typography>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                            {[
+                                { label: 'Correct Guesses', value: player.correct_submissions, color: '#4caf50' },
+                                { label: 'One-Away Guesses', value: player.one_away_submissions, color: '#ffb300' },
+                                { label: 'Repeat Guesses', value: player.repeat_submissions, color: '#2196f3' }
+                            ].map((item, idx) => {
+                                const maxVal = Math.max(
+                                    player.correct_submissions || 0,
+                                    player.one_away_submissions || 0,
+                                    player.repeat_submissions || 0,
+                                    1
+                                );
+                                const percentage = maxVal > 0 ? ((item.value || 0) / maxVal) * 100 : 0;
+                                return (
+                                    <Box key={idx}>
+                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
+                                            <Typography variant="body2" sx={{ fontWeight: 'medium' }}>{item.label}</Typography>
+                                            <Typography variant="body2" sx={{ fontWeight: 'bold' }}>{item.value}</Typography>
+                                        </Box>
+                                        <Box sx={{ width: '100%', bgcolor: '#333', height: 8, borderRadius: 4, overflow: 'hidden' }}>
+                                            <Box sx={{ width: `${percentage}%`, bgcolor: item.color, height: '100%', borderRadius: 4, transition: 'width 0.5s ease-in-out' }} />
+                                        </Box>
+                                    </Box>
+                                );
+                            })}
+                        </Box>
+                    </CardContent>
+                </Card>
             </Box>
-            <Button variant="contained" color="primary" size="large" onClick={onPlayAgain}>Play Again</Button>
-        </Box>
+        </Fade>
     );
 };
 
@@ -256,7 +525,6 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
 }) => {
     const isPro = modelName === 'gemini-3.1-pro-preview';
 
-    // Reset thinking level if switching models and current level is invalid
     useEffect(() => {
         if (isPro) {
             if (thinkingLevel === 'MINIMAL') {
@@ -284,8 +552,9 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                     </FormControl>
                 </Box>
                 <Box sx={{ mt: 2 }}>
-                    <Typography gutterBottom>Number of Connections: {nConnections}</Typography>
+                    <Typography gutterBottom color="text.secondary">Number of Connections: {nConnections} (Locked)</Typography>
                     <Slider
+                        disabled
                         value={nConnections}
                         onChange={(_, val) => setNConnections(val as number)}
                         min={2}
@@ -296,8 +565,9 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                     />
                 </Box>
                 <Box sx={{ mt: 2 }}>
-                    <Typography gutterBottom>Entries per Connection: {nEntries}</Typography>
+                    <Typography gutterBottom color="text.secondary">Entries per Connection: {nEntries} (Locked)</Typography>
                     <Slider
+                        disabled
                         value={nEntries}
                         onChange={(_, val) => setNEntries(val as number)}
                         min={3}
@@ -308,8 +578,9 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                     />
                 </Box>
                 <Box sx={{ mt: 2 }}>
-                    <Typography gutterBottom>Max Mistakes: {maxMistakes}</Typography>
+                    <Typography gutterBottom color="text.secondary">Max Mistakes: {maxMistakes} (Locked)</Typography>
                     <Slider
+                        disabled
                         value={maxMistakes}
                         onChange={(_, val) => setMaxMistakes(val as number)}
                         min={1}
@@ -378,6 +649,8 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
 function App() {
     const [gameState, setGameState] = useState<GameState | null>(null);
     const [fullGameSolution, setFullGameSolution] = useState<Game | null>(null);
+    const [player, setPlayer] = useState<Player | null>(null);
+    const [activeTab, setActiveTab] = useState<'play' | 'stats'>('play');
     const [loading, setLoading] = useState<boolean>(false);
     const [loadingMessage, setLoadingMessage] = useState<string>('Starting...');
     const [loadingSubMessage, setLoadingSubMessage] = useState<string>('');
@@ -402,6 +675,24 @@ function App() {
         }));
     };
 
+    // Fetch player profile from IAP current endpoint
+    const fetchPlayer = useCallback(async () => {
+        try {
+            const res = await axios.get<Player>(`${API_BASE_URL}/player/current`, {
+                withCredentials: true
+            });
+            setPlayer(res.data);
+        } catch (err) {
+            console.error("Failed to fetch player profile:", err);
+        }
+    }, []);
+
+    // Initial page load profile fetch
+    useEffect(() => {
+        fetchPlayer();
+    }, [fetchPlayer]);
+
+    // Handle new game generation
     const handleNewGame = useCallback(async () => {
         setLoading(true);
         setLoadingMessage('Initializing...');
@@ -412,11 +703,12 @@ function App() {
         setSelectedWords([]);
 
         try {
-            const response = await fetch(`${API_BASE_URL}/game/generate`, {
+            const response = await fetch(`${API_BASE_URL}/game/create`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
                 body: JSON.stringify({
+                    player_id: player?.player_id || 'local-player',
                     model_name: modelName,
                     thinking_level: thinkingLevel,
                     temperature: temperature,
@@ -455,15 +747,22 @@ function App() {
                                 setLoadingMessage(event.message || 'Loading...');
                                 setLoadingSubMessage('');
                             }
+                        } else if (event.type === 'retry') {
+                            setLoadingMessage(event.message || 'Retrying...');
+                            setLoadingSubMessage('');
                         } else if (event.type === 'result' && event.data) {
                             const game = event.data;
                             const startResponse = await axios.post<GameState>(
-                                `${API_BASE_URL}/game/state/start`,
-                                { game_id: game.game_id },
+                                `${API_BASE_URL}/session/get`,
+                                {
+                                    game_id: game.game_id,
+                                    player_id: player?.player_id || 'local-player'
+                                },
                                 { withCredentials: true }
                             );
                             setGameState(startResponse.data);
                             setShuffledWords(createWordItems(startResponse.data.remaining_entries).sort(() => Math.random() - 0.5));
+                            fetchPlayer(); // Refresh player stats to reflect new game creation!
                         } else if (event.type === 'error') {
                             throw new Error(event.message || 'Unknown error during generation');
                         }
@@ -479,8 +778,9 @@ function App() {
         } finally {
             setLoading(false);
         }
-    }, [nConnections, nEntries, thinkingLevel, maxMistakes, modelName, temperature]);
+    }, [nConnections, nEntries, thinkingLevel, maxMistakes, modelName, temperature, player?.player_id, fetchPlayer]);
 
+    // Fetch the full solution when the game ends
     useEffect(() => {
         if ((gameState?.lost || gameState?.won) && !fullGameSolution) {
             const fetchSolution = async () => {
@@ -491,13 +791,14 @@ function App() {
                         { withCredentials: true }
                     );
                     setFullGameSolution(response.data);
+                    fetchPlayer(); // Refresh player records
                 } catch (err) {
                     console.error("Failed to fetch game solution:", err);
                 }
             };
             fetchSolution();
         }
-    }, [gameState, fullGameSolution]);
+    }, [gameState?.lost, gameState?.won, fullGameSolution, gameState?.game_id, fetchPlayer]);
 
     const handleWordClick = (id: string) => {
         if (gameState?.won || gameState?.lost) return;
@@ -517,29 +818,48 @@ function App() {
         if (selectedWords.length !== nEntries || !gameState) return;
         setLoading(true);
         try {
-            const response = await axios.post<SubmissionResponse>(
-                `${API_BASE_URL}/game/state/submit`,
+            const guessWords = selectedWords.map(id => shuffledWords.find(w => w.id === id)?.word || '');
+            const response = await axios.post<GameState>(
+                `${API_BASE_URL}/session/submit`,
                 {
-                    game_state_id: gameState.game_state_id,
-                    connection: selectedWords.map(id => shuffledWords.find(w => w.id === id)?.word || ''),
+                    player_id: player?.player_id || 'local-player',
+                    game_id: gameState.game_id,
+                    entries: guessWords,
                 },
                 { withCredentials: true }
             );
 
-            const { match, one_away, repeat, game_state: newGameState } = response.data;
+            const newGameState = response.data;
+            const isMatch = newGameState.remaining_entries.length < gameState.remaining_entries.length;
 
-            setGameState(newGameState);
-            if (match) {
+            if (isMatch) {
                 setFeedback({ open: true, message: 'Correct!' });
+                setGameState(newGameState);
                 setShuffledWords(createWordItems(newGameState.remaining_entries).sort(() => Math.random() - 0.5));
                 setSelectedWords([]);
-            } else if (repeat) {
-                const msg = one_away ? 'Already tried that group! (One away...)' : 'Already tried that group!';
-                setFeedback({ open: true, message: msg });
-            } else if (one_away) {
-                setFeedback({ open: true, message: 'One away...' });
+                fetchPlayer(); // Refresh player stats to reflect correct guess
             } else {
-                setFeedback({ open: true, message: 'Incorrect' });
+                const isRepeat = gameState.false_connections?.some(fc =>
+                    fc.entries.length === guessWords.length &&
+                    fc.entries.every(e => guessWords.includes(e))
+                ) || false;
+
+                const matchingFalseConn = newGameState.false_connections?.find(fc =>
+                    fc.entries.length === guessWords.length &&
+                    fc.entries.every(e => guessWords.includes(e))
+                );
+                const isOneAway = matchingFalseConn?.one_away || false;
+
+                setGameState(newGameState);
+
+                if (isRepeat) {
+                    const msg = isOneAway ? 'Already tried that group! (One away...)' : 'Already tried that group!';
+                    setFeedback({ open: true, message: msg });
+                } else if (isOneAway) {
+                    setFeedback({ open: true, message: 'One away...' });
+                } else {
+                    setFeedback({ open: true, message: 'Incorrect' });
+                }
             }
         } catch (err: any) {
             if (axios.isAxiosError(err)) {
@@ -612,6 +932,8 @@ function App() {
             );
         }
 
+        const foundConnections: TrueConnection[] = gameState.true_connections || [];
+
         if (gameState.won || gameState.lost) {
             return (
                 <GameEndScreen
@@ -625,7 +947,7 @@ function App() {
         return (
             <>
                 <Box sx={{ mb: 2 }}>
-                    {gameState.found_connections.map((conn, index) => (
+                    {foundConnections.map((conn: TrueConnection, index: number) => (
                         <SolvedConnection key={index} connection={conn} />
                     ))}
                 </Box>
@@ -664,13 +986,27 @@ function App() {
         <ThemeProvider theme={theme}>
             <CssBaseline />
             <Container maxWidth="sm" sx={{ py: 2, position: 'relative' }}>
-                <Box sx={{ position: 'absolute', top: 16, right: 16 }}>
+                <Box sx={{ position: 'absolute', top: 16, right: 16, display: 'flex', gap: 1 }}>
                     <IconButton onClick={() => setSettingsOpen(true)}>
                         <SettingsIcon />
                     </IconButton>
                 </Box>
-                <Typography variant="h3" align="center">Connections</Typography>
-                {renderGameContent()}
+                <Typography variant="h3" align="center" sx={{ mb: 2 }}>Connections</Typography>
+
+                {/* Modern Navigation Tabs */}
+                <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
+                    <Tabs value={activeTab} onChange={(_, val) => setActiveTab(val)} centered>
+                        <Tab icon={<PlayArrowIcon />} label="Play Game" value="play" />
+                        <Tab icon={<PersonIcon />} label="Player Profile" value="stats" />
+                    </Tabs>
+                </Box>
+
+                {activeTab === 'play' ? (
+                    renderGameContent()
+                ) : (
+                    <PlayerStatsScreen player={player} />
+                )}
+
                 <SettingsDialog
                     open={settingsOpen}
                     onClose={() => setSettingsOpen(false)}
