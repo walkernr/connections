@@ -1,15 +1,18 @@
+from aiolimiter import AsyncLimiter
 from fastapi import APIRouter, Depends, Request
-from google.cloud.firestore import Client
+from google.cloud.firestore import AsyncClient
 from schemas.player import Player
 
-from api.dependencies import get_firestore_client
+from api.dependencies import get_async_firestore_client, get_async_firestore_limiter
 
 router = APIRouter(prefix="/player", tags=["Player"])
 
 
 @router.get("/current", response_model=Player)
 async def get_current_player(
-    request: Request, db_client: Client = Depends(get_firestore_client)
+    request: Request,
+    async_db_client: AsyncClient = Depends(get_async_firestore_client),
+    async_db_limiter: AsyncLimiter = Depends(get_async_firestore_limiter),
 ):
     iap_email = request.headers.get("x-goog-authenticated-user-email")
     if iap_email:
@@ -18,8 +21,8 @@ async def get_current_player(
         player_id = "local-player"
 
     try:
-        player = Player.from_db(db_client, player_id)
+        player = await Player.from_db(async_db_client, async_db_limiter, player_id)
     except ValueError:
         player = Player(player_id=player_id)
-        player.to_db(db_client)
+        await player.to_db(async_db_client, async_db_limiter)
     return player

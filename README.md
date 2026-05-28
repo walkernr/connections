@@ -38,6 +38,8 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     ALLOWED_HOSTS='["http://localhost:5173", "http://127.0.0.1:5173", "http://10.0.0.119:5173"]'
     DEV_FIREBASE_DB=connections-dev
     SAT_FIREBASE_DB=connections-sat
+    DB_ASYNC_RATE=100
+    DB_ASYNC_PERIOD=60
     GEMINI_API_KEY=<your-api-key>
     MODEL_NAME=gemini-3.5-flash
     MODEL_THINKING_LEVEL=MINIMAL

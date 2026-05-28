@@ -5,8 +5,8 @@ from collections.abc import AsyncIterator
 from copy import deepcopy
 
 from aiolimiter import AsyncLimiter
-from google.cloud.firestore import Client
-from google.genai.client import AsyncClient
+from google.cloud.firestore import AsyncClient as FireStoreAsyncClient
+from google.genai.client import AsyncClient as GenAIAsyncClient
 from google.genai.types import (
     AutomaticFunctionCallingConfig,
     Content,
@@ -28,14 +28,16 @@ logger = logging.getLogger(__name__)
 class GameGenerator:
     def __init__(
         self,
-        db_client: Client,
-        genai_client: AsyncClient,
-        genai_limiter: AsyncLimiter,
+        async_db_client: FireStoreAsyncClient,
+        async_genai_client: GenAIAsyncClient,
+        async_genai_limiter: AsyncLimiter,
+        async_db_limiter: AsyncLimiter,
         examples: list[Game],
     ):
-        self.db_client = db_client
-        self.genai_client = genai_client
-        self.genai_limiter = genai_limiter
+        self.async_db_client = async_db_client
+        self.async_genai_client = async_genai_client
+        self.async_genai_limiter = async_genai_limiter
+        self.async_db_limiter = async_db_limiter
         self.examples = examples
 
     def check_duplicates(self, game: Game) -> bool:
@@ -121,8 +123,8 @@ Number of connections per game: {create_game_request.n_connections}\
         try_count: int,
         feedback: list[str] | None,
     ):
-        async with self.genai_limiter:
-            game = await self.genai_client.models.generate_content(
+        async with self.async_genai_limiter:
+            game = await self.async_genai_client.models.generate_content(
                 model=create_game_request.model_name,
                 contents=self.construct_input(create_game_request, try_count, feedback),
                 config=self.construct_generation_config(create_game_request),
@@ -144,7 +146,9 @@ Model thinking level: {create_game_request.model_thinking_level}
 Model generation temperature: {create_game_request.model_generation_temperature}\
 """
         )
-        player = Player.from_db(self.db_client, create_game_request.player_id)
+        player = await Player.from_db(
+            self.async_db_client, self.async_db_limiter, create_game_request.player_id
+        )
         yield CreateGameEvent(
             type="status",
             message="Consulting the Game Master (this may take a moment)...",
@@ -196,8 +200,8 @@ Model generation temperature: {create_game_request.model_generation_temperature}
 
                 yield CreateGameEvent(type="status", message="Game generated!")
                 player.games_created += 1
-                player.to_db(self.db_client)
-                game.to_db(self.db_client)
+                await player.to_db(self.async_db_client, self.async_db_limiter)
+                await game.to_db(self.async_db_client, self.async_db_limiter)
                 yield CreateGameEvent(
                     type="result",
                     data=game,
