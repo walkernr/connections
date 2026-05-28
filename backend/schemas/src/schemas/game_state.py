@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import logging
 
-from google.cloud.firestore import Client
+from aiolimiter import AsyncLimiter
+from google.cloud.firestore import AsyncClient
 from pydantic import Field
 
 from schemas.connection import BaseConnection, FalseConnections, TrueConnections
@@ -25,7 +26,9 @@ class GameState(
     turn_count: int = Field(0, description="The number of turns")
 
     @staticmethod
-    def from_db(client: Client, player_id: str, game_id: str) -> GameState:
+    async def from_db(
+        client: AsyncClient, limiter: AsyncLimiter, player_id: str, game_id: str
+    ) -> GameState:
         base_message = f"game state for player with ID {player_id} and game with ID {game_id} from the DB"
         error_message = f"Failed to read {base_message}"
         logger.info(f"Reading {base_message}")
@@ -35,7 +38,8 @@ class GameState(
             .collection("games")
             .document(game_id)
         )
-        game_state_doc = game_state_reference.get()
+        async with limiter:
+            game_state_doc = await game_state_reference.get()
         if game_state_doc.exists:
             try:
                 game_state = GameState.model_validate(game_state_doc.to_dict())
@@ -48,7 +52,7 @@ class GameState(
             logger.error(f"{error_message}: Game state does not exist")
             raise ValueError(error_message)
 
-    def to_db(self, client: Client) -> None:
+    async def to_db(self, client: AsyncClient, limiter: AsyncLimiter) -> None:
         base_message = f"game state for player with ID {self.player_id} and game with ID {self.game_id} to the DB"
         logger.info(f"Writing {base_message}")
         try:
@@ -58,7 +62,8 @@ class GameState(
                 .collection("games")
                 .document(self.game_id)
             )
-            game_state_reference.set(self.model_dump(mode="json"), merge=True)
+            async with limiter:
+                await game_state_reference.set(self.model_dump(mode="json"), merge=True)
         except Exception as e:
             error_message = f"Failed to write {base_message}"
             logger.error(f"{error_message}: {repr(e)}")
@@ -97,8 +102,12 @@ class ConnectionTurn(ConnectionTurnSubmission, TimeStamp):
     )
 
     @staticmethod
-    def from_db(
-        client: Client, player_id: str, game_id: str, turn_number: int
+    async def from_db(
+        client: AsyncClient,
+        limiter: AsyncLimiter,
+        player_id: str,
+        game_id: str,
+        turn_number: int,
     ) -> ConnectionTurn:
         base_message = f"turn {turn_number} for player with ID {player_id} and game with ID {game_id} from the DB"
         error_message = f"Failed to read {base_message}"
@@ -111,7 +120,8 @@ class ConnectionTurn(ConnectionTurnSubmission, TimeStamp):
             .collection("turns")
             .document(str(turn_number))
         )
-        turn_doc = turn_reference.get()
+        async with limiter:
+            turn_doc = await turn_reference.get()
         if turn_doc.exists:
             try:
                 turn = ConnectionTurn.model_validate(turn_doc.to_dict())
@@ -124,7 +134,7 @@ class ConnectionTurn(ConnectionTurnSubmission, TimeStamp):
             logger.error(f"{error_message}: Turn does not exist")
             raise ValueError(error_message)
 
-    def to_db(self, client: Client) -> None:
+    async def to_db(self, client: AsyncClient, limiter: AsyncLimiter) -> None:
         base_message = f"Turn {self.turn_number} for player with ID {self.player_id} and game with ID {self.game_id} to the DB"
         logger.info(f"Writing {base_message}")
         try:
@@ -136,7 +146,8 @@ class ConnectionTurn(ConnectionTurnSubmission, TimeStamp):
                 .collection("turns")
                 .document(str(self.turn_number))
             )
-            turn_reference.set(self.model_dump(mode="json"), merge=True)
+            async with limiter:
+                await turn_reference.set(self.model_dump(mode="json"), merge=True)
         except Exception as e:
             error_message = f"Failed to write {base_message}"
             logger.error(f"{error_message}: {repr(e)}")
