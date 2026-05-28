@@ -1,17 +1,22 @@
+import logging
+
+from aiolimiter import AsyncLimiter
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import StreamingResponse
 from generator.generator import GameGenerator
-from google.cloud.firestore import Client
-import logging
+from google.cloud.firestore import AsyncClient
 from schemas.browse import BrowsableGame, BrowsableGames
 from schemas.game import CreateGameRequest, Game
 from schemas.game_state import GameState
 from schemas.id import GameID
 
-from api.dependencies import get_firestore_client, get_game_generator
+from api.dependencies import (
+    get_async_firestore_client,
+    get_async_firestore_limiter,
+    get_game_generator,
+)
 
 logger = logging.getLogger(__name__)
-
 router = APIRouter(prefix="/game", tags=["Game"])
 
 
@@ -29,14 +34,18 @@ async def create_game(
 
 @router.post("/fetch", response_model=Game)
 async def fetch_game(
-    payload: GameID, db_client: Client = Depends(get_firestore_client)
+    payload: GameID,
+    async_db_client: AsyncClient = Depends(get_async_firestore_client),
+    async_db_limiter: AsyncLimiter = Depends(get_async_firestore_limiter),
 ):
-    return Game.from_db(db_client, payload.game_id)
+    return await Game.from_db(async_db_client, async_db_limiter, payload.game_id)
 
 
 @router.get("/browse", response_model=BrowsableGames)
 async def browse_games(
-    request: Request, db_client: Client = Depends(get_firestore_client)
+    request: Request,
+    async_db_client: AsyncClient = Depends(get_async_firestore_client),
+    async_db_limiter: AsyncLimiter = Depends(get_async_firestore_limiter),
 ):
     iap_email = request.headers.get("x-goog-authenticated-user-email")
     if iap_email:
@@ -44,21 +53,24 @@ async def browse_games(
     else:
         player_id = "local-player"
 
-    games_ref = db_client.collection("games").stream()
     all_games = []
-    for g in games_ref:
-        g_dict = g.to_dict()
-        if g_dict:
-            all_games.append(g_dict)
+    async with async_db_limiter:
+        async for g in async_db_client.collection("games").stream():
+            g_dict = g.to_dict()
+            if g_dict:
+                all_games.append(g_dict)
 
-    game_states_ref = (
-        db_client.collection("players").document(player_id).collection("games").stream()
-    )
     game_states = {}
-    for gs in game_states_ref:
-        gs_dict = gs.to_dict()
-        if gs_dict and "game_id" in gs_dict:
-            game_states[gs_dict["game_id"]] = gs_dict
+    async with async_db_limiter:
+        async for gs in (
+            async_db_client.collection("players")
+            .document(player_id)
+            .collection("games")
+            .stream()
+        ):
+            gs_dict = gs.to_dict()
+            if gs_dict and "game_id" in gs_dict:
+                game_states[gs_dict["game_id"]] = gs_dict
 
     browsable_games = []
     for g_dict in all_games:

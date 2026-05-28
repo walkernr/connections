@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import logging
 
-from google.cloud.firestore import Client
+from aiolimiter import AsyncLimiter
+from google.cloud.firestore import AsyncClient
 from schemas.connection import FalseConnection, TrueConnection
 from schemas.game import Game
 from schemas.game_state import (
@@ -19,14 +20,16 @@ logger = logging.getLogger(__name__)
 class Session:
     def __init__(
         self,
-        db_client: Client,
+        async_db_client: AsyncClient,
+        async_limiter: AsyncLimiter,
     ):
-        self.db_client = db_client
+        self.async_db_client = async_db_client
+        self.async_limiter = async_limiter
 
-    def start_game(self, player: Player, game: Game) -> GameState:
+    async def start_game(self, player: Player, game: Game) -> GameState:
         try:
-            game_state = GameState.from_db(
-                self.db_client, player.player_id, game.game_id
+            game_state = await GameState.from_db(
+                self.async_db_client, self.async_limiter, player.player_id, game.game_id
             )
         except Exception:
             game_state = GameState(
@@ -46,10 +49,10 @@ class Session:
                     for entry in connection.entries
                 ],
             )
-            game_state.to_db(self.db_client)
+            await game_state.to_db(self.async_db_client, self.async_limiter)
         return game_state
 
-    def game_turn_state_update(
+    async def game_turn_state_update(
         self, game_state: GameState, connection_turn: ConnectionTurn
     ) -> None:
         game_state.turn_count += 1
@@ -82,9 +85,9 @@ class Session:
                 )
             if game_state.mistakes >= game_state.max_mistakes:
                 game_state.lost = True
-        game_state.to_db(self.db_client)
+        await game_state.to_db(self.async_db_client, self.async_limiter)
 
-    def game_turn_player_update(
+    async def game_turn_player_update(
         self, player: Player, game_state: GameState, connection_turn: ConnectionTurn
     ) -> None:
         player.submissions += 1
@@ -109,9 +112,9 @@ class Session:
                 player.one_away_submissions += 1
             else:
                 player.incorrect_submissions += 1
-        player.to_db(self.db_client)
+        await player.to_db(self.async_db_client, self.async_limiter)
 
-    def game_player_update(self, player: Player, game_state: GameState) -> None:
+    async def game_player_update(self, player: Player, game_state: GameState) -> None:
         if game_state.won:
             player.games_played += 1
             player.games_won += 1
@@ -128,7 +131,7 @@ class Session:
             player.games_lost += 1
             if game_state.mistakes == 4:
                 player.four_mistakes += 1
-        player.to_db(self.db_client)
+        await player.to_db(self.async_db_client, self.async_limiter)
 
     def get_entry_to_difficulty_description(
         self, game: Game
@@ -213,7 +216,7 @@ class Session:
                 return True
         return False
 
-    def evaluate_turn(
+    async def evaluate_turn(
         self,
         game: Game,
         game_state: GameState,
@@ -248,49 +251,60 @@ class Session:
             invalid_entry=invalid_entry,
             invalid_uniqueness=invalid_uniqueness,
         )
-        turn.to_db(self.db_client)
+        await turn.to_db(self.async_db_client, self.async_limiter)
         return turn
 
-    def load_from_db(
+    async def load_from_db(
         self, game_state_id: GameStateID
     ) -> tuple[Player, Game, GameState | None]:
-        player = Player.from_db(self.db_client, game_state_id.player_id)
-        game = Game.from_db(self.db_client, game_state_id.game_id)
+        player = await Player.from_db(
+            self.async_db_client, self.async_limiter, game_state_id.player_id
+        )
+        game = await Game.from_db(
+            self.async_db_client, self.async_limiter, game_state_id.game_id
+        )
         try:
-            game_state = GameState.from_db(
-                self.db_client, game_state_id.player_id, game_state_id.game_id
+            game_state = await GameState.from_db(
+                self.async_db_client,
+                self.async_limiter,
+                game_state_id.player_id,
+                game_state_id.game_id,
             )
         except Exception:
             game_state = None
         return player, game, game_state
 
-    def get_game_turn(
+    async def get_game_turn(
         self, game_state_id: GameStateID, turn_number: int
     ) -> ConnectionTurn:
-        return ConnectionTurn.from_db(
-            self.db_client, game_state_id.player_id, game_state_id.game_id, turn_number
+        return await ConnectionTurn.from_db(
+            self.async_db_client,
+            self.async_limiter,
+            game_state_id.player_id,
+            game_state_id.game_id,
+            turn_number,
         )
 
-    def load_or_start_game(self, game_state_id: GameStateID) -> GameState:
-        player, game, game_state = self.load_from_db(game_state_id)
+    async def load_or_start_game(self, game_state_id: GameStateID) -> GameState:
+        player, game, game_state = await self.load_from_db(game_state_id)
         if game_state is None:
-            game_state = self.start_game(player, game)
+            game_state = await self.start_game(player, game)
         return game_state
 
-    def submit_turn(
+    async def submit_turn(
         self,
         connection_turn_submission: ConnectionTurnSubmission,
     ) -> GameState:
-        player, game, game_state = self.load_from_db(
+        player, game, game_state = await self.load_from_db(
             GameStateID(
                 player_id=connection_turn_submission.player_id,
                 game_id=connection_turn_submission.game_id,
             )
         )
         if game_state is None:
-            game_state = self.start_game(player, game)
-        turn = self.evaluate_turn(game, game_state, connection_turn_submission)
-        self.game_turn_state_update(game_state, turn)
-        self.game_turn_player_update(player, game_state, turn)
-        self.game_player_update(player, game_state)
+            game_state = await self.start_game(player, game)
+        turn = await self.evaluate_turn(game, game_state, connection_turn_submission)
+        await self.game_turn_state_update(game_state, turn)
+        await self.game_turn_player_update(player, game_state, turn)
+        await self.game_player_update(player, game_state)
         return game_state

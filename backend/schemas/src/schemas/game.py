@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import logging
 
-from google.cloud.firestore import Client
+from aiolimiter import AsyncLimiter
+from google.cloud.firestore import AsyncClient
 from pydantic import BaseModel, Field
 from settings.settings import get_settings
 
@@ -38,12 +39,13 @@ class GameGeneration(GameSettings, GameStateID, TimeStamp):
 
 class Game(TrueConnections, GameGeneration):
     @staticmethod
-    def from_db(client: Client, game_id: str) -> Game:
+    async def from_db(client: AsyncClient, limiter: AsyncLimiter, game_id: str) -> Game:
         base_message = f"game with ID {game_id} from the DB"
         error_message = f"Failed to read {base_message}"
         logger.info(f"Reading {base_message}")
         game_reference = client.collection("games").document(game_id)
-        game_doc = game_reference.get()
+        async with limiter:
+            game_doc = await game_reference.get()
         if game_doc.exists:
             try:
                 game = Game.model_validate(game_doc.to_dict())
@@ -69,12 +71,13 @@ class Game(TrueConnections, GameGeneration):
             creation_tries=1,
         )
 
-    def to_db(self, client: Client) -> None:
+    async def to_db(self, client: AsyncClient, limiter: AsyncLimiter) -> None:
         base_message = f"game with ID {self.game_id} to the DB"
         logger.info(f"Writing {base_message}")
         try:
             game_reference = client.collection("games").document(self.game_id)
-            game_reference.set(self.model_dump(mode="json"), merge=True)
+            async with limiter:
+                await game_reference.set(self.model_dump(mode="json"), merge=True)
         except Exception as e:
             error_message = f"Failed to write {base_message}"
             logger.error(f"{error_message}: {repr(e)}")
