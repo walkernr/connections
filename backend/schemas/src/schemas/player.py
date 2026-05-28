@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import logging
 
-from google.cloud.firestore import Client
+from aiolimiter import AsyncLimiter
+from google.cloud.firestore import AsyncClient
 from pydantic import BaseModel, Field
 
 from schemas.id import PlayerID
@@ -59,12 +60,15 @@ class PlayerStats(BaseModel):
 
 class Player(PlayerStats, PlayerID, TimeStamp):
     @staticmethod
-    def from_db(client: Client, player_id: str) -> Player:
+    async def from_db(
+        client: AsyncClient, limiter: AsyncLimiter, player_id: str
+    ) -> Player:
         base_message = f"player with ID {player_id} from the DB"
         error_message = f"Failed to read {base_message}"
         logger.info(f"Reading {base_message}")
         player_reference = client.collection("players").document(player_id)
-        player_doc = player_reference.get()
+        async with limiter:
+            player_doc = await player_reference.get()
         if player_doc.exists:
             try:
                 player = Player.model_validate(player_doc.to_dict())
@@ -77,12 +81,13 @@ class Player(PlayerStats, PlayerID, TimeStamp):
             logger.error(f"{error_message}: Player does not exist")
             raise ValueError(error_message)
 
-    def to_db(self, client: Client) -> None:
+    async def to_db(self, client: AsyncClient, limiter: AsyncLimiter) -> None:
         base_message = f"player with ID {self.player_id} to the DB"
         logger.info(f"Writing {base_message}")
         try:
             player_reference = client.collection("players").document(self.player_id)
-            player_reference.set(self.model_dump(mode="json"), merge=True)
+            async with limiter:
+                await player_reference.set(self.model_dump(mode="json"), merge=True)
         except Exception as e:
             error_message = f"Failed to write {base_message}"
             logger.error(f"{error_message}: {repr(e)}")

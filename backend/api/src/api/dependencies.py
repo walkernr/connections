@@ -1,13 +1,13 @@
 from aiolimiter import AsyncLimiter
 from fastapi import Depends, Request
 from generator.generator import GameGenerator
-from google.cloud.firestore import Client
-from google.genai.client import AsyncClient
+from google.cloud.firestore import AsyncClient as FireStoreAsyncClient
+from google.genai.client import AsyncClient as GenAIAsyncClient
 from schemas.game import Game
 from session.session import Session
 
 
-def get_async_genai_client(request: Request) -> AsyncClient:
+def get_async_genai_client(request: Request) -> GenAIAsyncClient:
     return request.app.state.async_genai_client
 
 
@@ -15,8 +15,12 @@ def get_async_genai_limiter(request: Request) -> AsyncLimiter:
     return request.app.state.async_genai_limiter
 
 
-def get_firestore_client(request: Request) -> Client:
-    return request.app.state.firebase_client
+def get_async_firestore_client(request: Request) -> FireStoreAsyncClient:
+    return request.app.state.async_firestore_client
+
+
+def get_async_firestore_limiter(request: Request) -> AsyncLimiter:
+    return request.app.state.async_firestore_limiter
 
 
 def get_examples(request: Request) -> list[Game]:
@@ -25,21 +29,24 @@ def get_examples(request: Request) -> list[Game]:
 
 def get_game_generator(
     request: Request,
-    db_client: Client = Depends(get_firestore_client),
-    async_genai_client: AsyncClient = Depends(get_async_genai_client),
+    async_db_client: FireStoreAsyncClient = Depends(get_async_firestore_client),
+    async_db_limiter: AsyncLimiter = Depends(get_async_firestore_limiter),
+    async_genai_client: GenAIAsyncClient = Depends(get_async_genai_client),
     async_genai_limiter: AsyncLimiter = Depends(get_async_genai_limiter),
     examples: list[Game] = Depends(get_examples),
 ) -> GameGenerator:
     return GameGenerator(
-        db_client=db_client,
-        genai_client=async_genai_client,
-        genai_limiter=async_genai_limiter,
+        async_db_client=async_db_client,
+        async_db_limiter=async_db_limiter,
+        async_genai_client=async_genai_client,
+        async_genai_limiter=async_genai_limiter,
         examples=examples,
     )
 
 
 def get_session(
     request: Request,
-    db_client: Client = Depends(get_firestore_client),
+    async_db_client: FireStoreAsyncClient = Depends(get_async_firestore_client),
+    async_limiter: AsyncLimiter = Depends(get_async_firestore_limiter),
 ) -> Session:
-    return Session(db_client=db_client)
+    return Session(async_db_client=async_db_client, async_limiter=async_limiter)

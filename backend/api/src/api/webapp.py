@@ -5,9 +5,9 @@ from importlib.resources import as_file, files
 from aiolimiter import AsyncLimiter
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from google.cloud.firestore import Client
+from google.cloud.firestore import AsyncClient as FireStoreAsyncClient
 from google.genai._api_client import BaseApiClient
-from google.genai.client import AsyncClient
+from google.genai.client import AsyncClient as GenAIAsyncClient
 from google.genai.types import HttpOptions, HttpRetryOptions
 from settings import get_settings
 
@@ -23,7 +23,7 @@ logging.basicConfig(
 async def lifespan(app: FastAPI):
     logging.info("Starting: Initializing async client and limiter")
     settings = get_settings()
-    app.state.async_genai_client = AsyncClient(
+    app.state.async_genai_client = GenAIAsyncClient(
         BaseApiClient(
             api_key=settings.GEMINI_API_KEY,
             http_options=HttpOptions(
@@ -45,8 +45,11 @@ async def lifespan(app: FastAPI):
         db_resource = settings.SAT_FIREBASE_DB
     else:
         db_resource = settings.DEV_FIREBASE_DB
-    app.state.firebase_client = Client(
+    app.state.async_firestore_client = FireStoreAsyncClient(
         project=settings.GCLOUD_PROJECT, database=db_resource
+    )
+    app.state.async_firestore_limiter = AsyncLimiter(
+        max_rate=settings.DB_ASYNC_RATE, time_period=settings.DB_ASYNC_PERIOD
     )
     logging.info("Initializing archive of example games")
     examples_resource = files("api.resources").joinpath("examples.json")

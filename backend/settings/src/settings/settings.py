@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     GCLOUD_PROJECT: str = Field(..., description="The GCP project name")
     DEV_FIREBASE_DB: str = Field("connections-dev", description="Firebase DB name")
     SAT_FIREBASE_DB: str = Field("connections-sat", description="Firebase DB name")
+    DB_ASYNC_RATE: int = Field(100, description="Max async DB request rate")
+    DB_ASYNC_PERIOD: int = Field(60, description="Async DB request period")
     GEMINI_API_KEY: str = Field(..., description="The Gemini API key")
     MODEL_NAME: str = Field("gemini-3.5-flash", description="The model name")
     MODEL_THINKING_LEVEL: str = Field("MINIMAL", description="The model thinking level")
