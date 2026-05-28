@@ -43,6 +43,7 @@ class Session:
                 n_entries=game.n_entries,
                 max_mistakes=game.max_mistakes,
                 creation_tries=game.creation_tries,
+                theme=game.theme,
                 remaining_entries=[
                     entry
                     for connection in game.true_connections
