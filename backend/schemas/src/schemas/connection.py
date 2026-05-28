@@ -5,10 +5,10 @@ from enum import Enum
 from pydantic import BaseModel, Field
 
 example_difficulty_map = {
-    0: "straightforward",
-    1: "tricky",
-    2: "subtle",
-    3: "challenging",
+    0: "STRAIGHTFORWARD",
+    1: "TRICKY",
+    2: "SUBTLE",
+    3: "CHALLENGING",
 }
 
 
@@ -17,10 +17,10 @@ class BaseConnection(BaseModel):
 
 
 class Dificulty(str, Enum):
-    STRAIGHTFORWARD = "straightforward"
-    TRICKY = "tricky"
-    SUBTLE = "subtle"
-    CHALLENGING = "challenging"
+    STRAIGHTFORWARD = "STRAIGHTFORWARD"
+    TRICKY = "TRICKY"
+    SUBTLE = "SUBTLE"
+    CHALLENGING = "CHALLENGING"
 
 
 class TrueConnection(BaseConnection):
