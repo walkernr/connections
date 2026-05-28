@@ -102,18 +102,20 @@ Number of connections per game: {create_game_request.n_connections}\
 """
             )
         ]
+        if create_game_request.theme:
+            parts.append(
+                Part.from_text(
+                    text=f"The user has requested the following theme for the puzzle: {create_game_request.theme}"
+                )
+            )
         if feedback:
-            parts.extend(
-                [
-                    Part.from_text(
-                        text="Your prior attempt failed for the following reasons:{}".format(
-                            "".join(f"\n* {reason}" for reason in feedback)
-                        )
-                    ),
-                    Part.from_text(
-                        text=f"Number of retries remaining: {create_game_request.max_creation_retries - try_count}"
-                    ),
-                ]
+            parts.append(
+                Part.from_text(
+                    text="Please note that your prior attempt failed for the following reasons:{}\nYou must focus to avoid repeating these mistakes.\nNumber of retries remaining: {}".format(
+                        "".join(f"\n* {reason}" for reason in feedback),
+                        create_game_request.max_creation_retries - try_count,
+                    )
+                )
             )
         return [Content(role="user", parts=parts)]
 
@@ -190,7 +192,7 @@ Model generation temperature: {create_game_request.model_generation_temperature}
                         )
                         yield CreateGameEvent(
                             type="retry",
-                            message=f"Attempt {try_count} generated a game with: {', '.join(feedback)}. Retrying...",
+                            message=f"Attempt {try_count} did not meet quality standards. Retrying...",
                         )
                         continue
                     else:
@@ -221,5 +223,5 @@ Model generation temperature: {create_game_request.model_generation_temperature}
                     ]
                     yield CreateGameEvent(
                         type="retry",
-                        message=f"Attempt {try_count} failed: {str(e)}. Retrying...",
+                        message=f"Attempt {try_count} failed. Retrying...",
                     )

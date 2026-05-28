@@ -64,6 +64,8 @@ The following are examples of games. Do not copy these examples, but use them as
 4.  When `n_connections` is not 4, you must still generate a balanced range of difficulties, progressing from easier to harder. For example, for 5 connections, you might generate one `straightforward`, two `challenging`, one `subtle`, and one `tricky`.
 5.  All entries should be composed of common English words, in ALL CAPS. Proper nouns and obscure words/phrases that are used should be well-known.
 
+The user may provide you with a theme request for the puzzle. If this is the case, you must orient the puzzle around that theme while still maintaining connection diversity within the boundaries of the theme.
+
 Your final response will be parsed as JSON. Do not include any text, explanations, or markdown formatting outside of the JSON object itself. This task does not require an extreme degree of thought, though it does require some creativity.
 
 Finally, you are creating this puzzle without any knowledge of the puzzles you have made before. You must try to think outside of the box to minimize the chances of repeating yourself.
