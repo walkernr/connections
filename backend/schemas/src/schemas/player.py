@@ -5,13 +5,10 @@ import logging
 from google.cloud.firestore import Client
 from pydantic import BaseModel, Field
 
+from schemas.id import PlayerID
 from schemas.timestamp import TimeStamp
 
 logger = logging.getLogger(__name__)
-
-
-class PlayerID(BaseModel):
-    player_id: str = Field(..., description="The ID of the player")
 
 
 class PlayerStats(BaseModel):
@@ -55,6 +52,9 @@ class PlayerStats(BaseModel):
         0, description="The number of one away submissions"
     )
     invalid_submissions: int = Field(0, description="The number of invalid submissions")
+    incorrect_submissions: int = Field(
+        0, description="The number of incorrect submissions"
+    )
 
 
 class Player(PlayerStats, PlayerID, TimeStamp):
