@@ -31,6 +31,7 @@ class GameSettings(ModelSettings):
         settings.MAX_MISTAKES,
         description="The maximum number of mistakes allowed in a game",
     )
+    theme: str | None = Field(None, description="The optional theme for the puzzle")
 
 
 class GameGeneration(GameSettings, GameStateID, TimeStamp):
