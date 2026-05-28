@@ -7,19 +7,15 @@ from pydantic import BaseModel, Field
 from settings.settings import get_settings
 
 from schemas.connection import TrueConnections
+from schemas.id import GameStateID, PlayerID
 from schemas.model import ModelSettings
-from schemas.player import PlayerID
 from schemas.timestamp import TimeStamp
 
 settings = get_settings()
 logger = logging.getLogger(__name__)
 
 
-class GameID(BaseModel):
-    game_id: str = Field(..., description="The ID of the game")
-
-
-class GameSettings(BaseModel):
+class GameSettings(ModelSettings):
     max_creation_retries: int = Field(
         settings.MAX_CREATION_RETRIES,
         description="The maximum number of creation retries",
@@ -36,9 +32,11 @@ class GameSettings(BaseModel):
     )
 
 
-class Game(TrueConnections, GameSettings, GameID, PlayerID, TimeStamp):
+class GameGeneration(GameSettings, GameStateID, TimeStamp):
     creation_tries: int = Field(..., description="The number of creation tries")
 
+
+class Game(TrueConnections, GameGeneration):
     @staticmethod
     def from_db(client: Client, game_id: str) -> Game:
         base_message = f"game with ID {game_id} from the DB"
@@ -83,7 +81,7 @@ class Game(TrueConnections, GameSettings, GameID, PlayerID, TimeStamp):
             raise ValueError(error_message)
 
 
-class CreateGameRequest(GameSettings, ModelSettings, PlayerID): ...
+class CreateGameRequest(GameSettings, PlayerID): ...
 
 
 class CreateGameEvent(BaseModel):
