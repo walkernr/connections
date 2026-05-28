@@ -7,7 +7,7 @@ connection_schema = Schema(
         "difficulty": Schema(
             type=Type.STRING,
             description="The difficulty of the connection in UPPER_CASE.",
-            enum=["straightforward", "challenging", "subtle", "tricky"],
+            enum=["STRAIGHTFORWARD", "CHALLENGING", "SUBTLE", "TRICKY"],
         ),
         "description": Schema(type=Type.STRING),
         "entries": Schema(

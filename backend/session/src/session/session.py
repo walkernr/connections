@@ -30,11 +30,16 @@ class Session:
             )
         except Exception:
             game_state = GameState(
-                game_id=game.game_id,
                 player_id=player.player_id,
+                game_id=game.game_id,
+                model_name=game.model_name,
+                model_thinking_level=game.model_thinking_level,
+                model_generation_temperature=game.model_generation_temperature,
+                max_creation_retries=game.max_creation_retries,
                 n_connections=game.n_connections,
                 n_entries=game.n_entries,
                 max_mistakes=game.max_mistakes,
+                creation_tries=game.creation_tries,
                 remaining_entries=[
                     entry
                     for connection in game.true_connections
@@ -88,10 +93,10 @@ class Session:
             if len(game_state.true_connections) == 1:
                 setattr(
                     player,
-                    f"{connection_turn.difficulty}_first",
+                    f"{connection_turn.difficulty.lower()}_first",
                     getattr(
                         player,
-                        f"{connection_turn.difficulty}_first",
+                        f"{connection_turn.difficulty.lower()}_first",
                     )
                     + 1,
                 )
@@ -102,6 +107,8 @@ class Session:
                 player.repeat_submissions += 1
             elif connection_turn.one_away:
                 player.one_away_submissions += 1
+            else:
+                player.incorrect_submissions += 1
         player.to_db(self.db_client)
 
     def game_player_update(self, player: Player, game_state: GameState) -> None:

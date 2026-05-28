@@ -6,18 +6,15 @@ from google.cloud.firestore import Client
 from pydantic import Field
 
 from schemas.connection import BaseConnection, FalseConnections, TrueConnections
-from schemas.game import GameID, GameSettings
-from schemas.player import PlayerID
+from schemas.game import GameGeneration
+from schemas.id import GameStateID
 from schemas.timestamp import TimeStamp
 
 logger = logging.getLogger(__name__)
 
 
-class GameStateID(GameID, PlayerID): ...
-
-
 class GameState(
-    FalseConnections, TrueConnections, GameSettings, GameStateID, TimeStamp
+    FalseConnections, TrueConnections, GameGeneration, GameStateID, TimeStamp
 ):
     won: bool = Field(False, description="Whether the game has been won")
     lost: bool = Field(False, description="Whether the game has been lost")
