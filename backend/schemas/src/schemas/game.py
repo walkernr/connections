@@ -53,7 +53,7 @@ class Game(TrueConnections, GameGeneration):
                 logger.info(f"Successfully read {base_message}")
                 return game
             except Exception as e:
-                logger.error(f"{error_message}: {repr(e)}")
+                logger.error(f"{error_message}: {e!r}")
                 raise ValueError(error_message)
         else:
             logger.error(f"{error_message}: Game does not exist")
@@ -61,7 +61,7 @@ class Game(TrueConnections, GameGeneration):
 
     @staticmethod
     def from_nyt(example: dict) -> Game | None:
-        if any([connection["level"] == -1 for connection in example["answers"]]):
+        if any(connection["level"] == -1 for connection in example["answers"]):
             return None
         return Game(
             player_id="nyt-archive",
@@ -81,7 +81,7 @@ class Game(TrueConnections, GameGeneration):
                 await game_reference.set(self.model_dump(mode="json"), merge=True)
         except Exception as e:
             error_message = f"Failed to write {base_message}"
-            logger.error(f"{error_message}: {repr(e)}")
+            logger.error(f"{error_message}: {e!r}")
             raise ValueError(error_message)
 
 
