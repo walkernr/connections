@@ -148,32 +148,24 @@ class Session:
         game_state: GameState,
         connection_turn_submission: ConnectionTurnSubmission,
     ) -> bool:
-        if not all(
-            [
-                entry in game_state.remaining_entries
-                for entry in connection_turn_submission.entries
-            ]
-        ):
-            return True
-        return False
+        return any(
+            entry not in game_state.remaining_entries
+            for entry in connection_turn_submission.entries
+        )
 
     def check_invalid_length(
         self,
         game: Game,
         connection_turn_submission: ConnectionTurnSubmission,
     ) -> bool:
-        if len(connection_turn_submission.entries) != game.n_entries:
-            return True
-        return False
+        return len(connection_turn_submission.entries) != game.n_entries
 
     def check_invalid_uniqueness(
         self, connection_turn_submission: ConnectionTurnSubmission
     ) -> bool:
-        if len(set(connection_turn_submission.entries)) < len(
+        return len(set(connection_turn_submission.entries)) < len(
             connection_turn_submission.entries
-        ):
-            return True
-        return False
+        )
 
     def check_match(
         self, game: Game, connection_turn_submission: ConnectionTurnSubmission
