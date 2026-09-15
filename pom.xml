@@ -26,7 +26,7 @@
                     <version>3.1.1</version>
                     <extensions>true</extensions>
                     <configuration>
-                        <pythonVersion>3.12.11</pythonVersion>
+                        <pythonVersion>3.13</pythonVersion>
                     </configuration>
                 </plugin>
                 <plugin>

@@ -48,9 +48,9 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://10.0.0.119:800
 // --- Helpers ---
 const formatModelName = (name: string) => {
     if (!name) return 'Unknown Model';
-    if (name === 'gemini-3.1-flash-lite') return 'Gemini 3.1 Flash Lite';
-    if (name === 'gemini-3.5-flash') return 'Gemini 3.5 Flash';
-    if (name === 'gemini-3.1-pro-preview') return 'Gemini 3.1 Pro';
+    if (name === 'gemini-3.5-flash-lite') return 'Gemini 3.5 Flash Lite';
+    if (name === 'gemini-3.8-flash') return 'Gemini 3.8 Flash';
+    if (name === 'gemini-3.1-pro-preview') return 'Gemini 3.1 Pro Preview';
     return name;
 };
 
@@ -318,12 +318,12 @@ const GameEndScreen: React.FC<GameEndScreenProps> = ({
                 mx: 'auto'
             }}>
                 {gameState.theme && (
-                    <Typography 
-                        variant="subtitle1" 
-                        sx={{ 
-                            fontWeight: 800, 
-                            color: '#03dac6', 
-                            letterSpacing: '0.08em', 
+                    <Typography
+                        variant="subtitle1"
+                        sx={{
+                            fontWeight: 800,
+                            color: '#03dac6',
+                            letterSpacing: '0.08em',
                             textTransform: 'uppercase',
                             fontStyle: 'italic',
                             textShadow: '0 0 10px rgba(3, 218, 198, 0.2)'
@@ -648,15 +648,15 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
     modelName, setModelName, temperature, setTemperature,
     themeText, setThemeText
 }: SettingsDialogProps) => {
-    const isPro = modelName === 'gemini-3.1-pro-preview';
+    const disallowsMinimal = modelName === 'gemini-3.1-pro-preview' || modelName === 'gemini-3.8-flash';
 
     useEffect(() => {
-        if (isPro) {
+        if (disallowsMinimal) {
             if (thinkingLevel === 'MINIMAL') {
                 setThinkingLevel('LOW');
             }
         }
-    }, [modelName, thinkingLevel, setThinkingLevel, isPro]);
+    }, [modelName, thinkingLevel, setThinkingLevel, disallowsMinimal]);
 
     return (
         <Dialog open={open} onClose={onClose}>
@@ -682,8 +682,8 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                             label="Model"
                             onChange={(e: any) => setModelName(e.target.value as string)}
                         >
-                            <MenuItem value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</MenuItem>
-                            <MenuItem value="gemini-3.5-flash">Gemini 3.5 Flash</MenuItem>
+                            <MenuItem value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</MenuItem>
+                            <MenuItem value="gemini-3.8-flash">Gemini 3.8 Flash</MenuItem>
                             <MenuItem value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview</MenuItem>
                         </Select>
                     </FormControl>
@@ -730,7 +730,7 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                 <Box sx={{ mt: 2 }}>
                     <Typography gutterBottom>Thinking Level</Typography>
                     <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                        {!isPro && (
+                        {!disallowsMinimal && (
                             <Button
                                 variant={thinkingLevel === 'MINIMAL' ? 'contained' : 'outlined'}
                                 onClick={() => setThinkingLevel('MINIMAL')}
@@ -986,9 +986,9 @@ function App() {
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [nConnections, setNConnections] = useState(4);
     const [nEntries, setNEntries] = useState(4);
-    const [thinkingLevel, setThinkingLevel] = useState('MINIMAL');
+    const [thinkingLevel, setThinkingLevel] = useState('LOW');
     const [maxMistakes, setMaxMistakes] = useState(4);
-    const [modelName, setModelName] = useState('gemini-3.5-flash');
+    const [modelName, setModelName] = useState('gemini-3.8-flash');
     const [temperature, setTemperature] = useState(1);
     const [puzzleTheme, setPuzzleTheme] = useState('');
 
@@ -1345,12 +1345,12 @@ function App() {
                     boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.2)',
                 }}>
                     {gameState.theme && (
-                        <Typography 
-                            variant="subtitle1" 
-                            sx={{ 
-                                fontWeight: 800, 
-                                color: '#03dac6', 
-                                letterSpacing: '0.08em', 
+                        <Typography
+                            variant="subtitle1"
+                            sx={{
+                                fontWeight: 800,
+                                color: '#03dac6',
+                                letterSpacing: '0.08em',
                                 textTransform: 'uppercase',
                                 fontStyle: 'italic',
                                 textShadow: '0 0 10px rgba(3, 218, 198, 0.2)'

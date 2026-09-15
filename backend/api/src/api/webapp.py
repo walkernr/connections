@@ -5,9 +5,8 @@ from importlib.resources import as_file, files
 from aiolimiter import AsyncLimiter
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from google import genai
 from google.cloud.firestore import AsyncClient as FireStoreAsyncClient
-from google.genai._api_client import BaseApiClient
-from google.genai.client import AsyncClient as GenAIAsyncClient
 from google.genai.types import HttpOptions, HttpRetryOptions
 from settings import get_settings
 
@@ -17,27 +16,28 @@ from api.utils import load_examples
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
 )
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logging.info("Starting: Initializing async client and limiter")
+    logger.info("Starting: Initializing async client and limiter")
     settings = get_settings()
-    app.state.async_genai_client = GenAIAsyncClient(
-        BaseApiClient(
-            api_key=settings.GEMINI_API_KEY,
-            http_options=HttpOptions(
-                retry_options=HttpRetryOptions(
-                    attempts=settings.MODEL_RETRY_ATTEMPTS,
-                    initial_delay=settings.MODEL_RETRY_INITIAL_DELAY,
-                    max_delay=settings.MODEL_RETRY_MAX_DELAY,
-                    exp_base=settings.MODEL_RETRY_EXP_BASE,
-                    jitter=settings.MODEL_RETRY_JITTER,
-                    http_status_codes=settings.MODEL_RETRY_STATUS_CODES,
-                ),
+    app.state.async_genai_client = genai.Client(
+        vertexai=True,
+        project=settings.GCLOUD_PROJECT,
+        location=settings.GCLOUD_LOCATION,
+        http_options=HttpOptions(
+            retry_options=HttpRetryOptions(
+                attempts=settings.MODEL_RETRY_ATTEMPTS,
+                initial_delay=settings.MODEL_RETRY_INITIAL_DELAY,
+                max_delay=settings.MODEL_RETRY_MAX_DELAY,
+                exp_base=settings.MODEL_RETRY_EXP_BASE,
+                jitter=settings.MODEL_RETRY_JITTER,
+                http_status_codes=settings.MODEL_RETRY_STATUS_CODES,
             ),
-        )
-    )
+        ),
+    ).aio
     app.state.async_genai_limiter = AsyncLimiter(
         max_rate=settings.MODEL_ASYNC_RATE, time_period=settings.MODEL_ASYNC_PERIOD
     )
@@ -51,12 +51,12 @@ async def lifespan(app: FastAPI):
     app.state.async_firestore_limiter = AsyncLimiter(
         max_rate=settings.DB_ASYNC_RATE, time_period=settings.DB_ASYNC_PERIOD
     )
-    logging.info("Initializing archive of example games")
+    logger.info("Initializing archive of example games")
     examples_resource = files("api.resources").joinpath("examples.json")
     with as_file(examples_resource) as examples_path:
         app.state.examples = load_examples(examples_path)
-    logging.info(f"Successfully loaded {len(app.state.examples)} example games")
-    logging.info("Starting server...")
+    logger.info(f"Successfully loaded {len(app.state.examples)} example games")
+    logger.info("Starting server...")
     yield
 
 

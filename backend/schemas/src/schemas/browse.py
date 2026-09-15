@@ -20,7 +20,7 @@ class GameProgress(BaseModel):
     @staticmethod
     def from_game_state(game_state: GameState | None) -> GameProgress:
         return GameProgress(
-            started=True if game_state else False,
+            started=bool(game_state),
             completed=(game_state.won or game_state.lost) if game_state else False,
             won=game_state.won if game_state else False,
             lost=game_state.lost if game_state else False,

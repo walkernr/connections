@@ -46,7 +46,7 @@ class GameState(
                 logger.info(f"Successfully read {base_message}")
                 return game_state
             except Exception as e:
-                logger.error(f"{error_message}: {repr(e)}")
+                logger.error(f"{error_message}: {e!r}")
                 raise ValueError(error_message)
         else:
             logger.error(f"{error_message}: Game state does not exist")
@@ -66,7 +66,7 @@ class GameState(
                 await game_state_reference.set(self.model_dump(mode="json"), merge=True)
         except Exception as e:
             error_message = f"Failed to write {base_message}"
-            logger.error(f"{error_message}: {repr(e)}")
+            logger.error(f"{error_message}: {e!r}")
             raise ValueError(error_message)
 
 
@@ -128,7 +128,7 @@ class ConnectionTurn(ConnectionTurnSubmission, TimeStamp):
                 logger.info(f"Successfully read {base_message}")
                 return turn
             except Exception as e:
-                logger.error(f"{error_message}: {repr(e)}")
+                logger.error(f"{error_message}: {e!r}")
                 raise ValueError(error_message)
         else:
             logger.error(f"{error_message}: Turn does not exist")
@@ -150,5 +150,5 @@ class ConnectionTurn(ConnectionTurnSubmission, TimeStamp):
                 await turn_reference.set(self.model_dump(mode="json"), merge=True)
         except Exception as e:
             error_message = f"Failed to write {base_message}"
-            logger.error(f"{error_message}: {repr(e)}")
+            logger.error(f"{error_message}: {e!r}")
             raise ValueError(error_message)

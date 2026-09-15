@@ -70,7 +70,8 @@ class GameGenerator:
         else:
             thinking_level = ThinkingLevel.HIGH
         if (
-            create_game_request.model_name == "gemini-3.1-pro-preview"
+            create_game_request.model_name
+            in ("gemini-3.1-pro-preview", "gemini-3.8-flash")
             and thinking_level == ThinkingLevel.MINIMAL
         ):
             thinking_level = ThinkingLevel.LOW
@@ -156,7 +157,7 @@ Model generation temperature: {create_game_request.model_generation_temperature}
             message="Consulting the Game Master (this may take a moment)...",
         )
         feedback = None
-        for try_count in range(0, create_game_request.max_creation_retries + 1):
+        for try_count in range(create_game_request.max_creation_retries + 1):
             try:
                 task = asyncio.create_task(
                     self.generate_game(create_game_request, try_count, feedback)
@@ -213,13 +214,13 @@ Model generation temperature: {create_game_request.model_generation_temperature}
                 if try_count == create_game_request.max_creation_retries:
                     logger.error(f"Game generation failed: {e}")
                     yield CreateGameEvent(type="error", message=str(e))
-                    raise e
+                    raise
                 else:
                     logger.warning(
-                        f"Attempt {try_count} failed with exception: {repr(e)}. Retrying..."
+                        f"Attempt {try_count} failed with exception: {e!r}. Retrying..."
                     )
                     feedback = [
-                        f"A logic error occurred while creating the game: {repr(e)}"
+                        f"A logic error occurred while creating the game: {e!r}"
                     ]
                     yield CreateGameEvent(
                         type="retry",

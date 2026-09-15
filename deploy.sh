@@ -37,7 +37,7 @@ echo "--------------------------------------------------"
 
 # --- Step 1: Enable APIs ---
 echo -e "\n${BLUE}STEP 1/10: Enabling required GCP APIs...${NC}"
-gcloud services enable run.googleapis.com iap.googleapis.com compute.googleapis.com artifactregistry.googleapis.com vpcaccess.googleapis.com iam.googleapis.com
+gcloud services enable run.googleapis.com iap.googleapis.com compute.googleapis.com artifactregistry.googleapis.com vpcaccess.googleapis.com iam.googleapis.com aiplatform.googleapis.com
 
 # --- Step 2: Create VPC Connector and Firewall Rule ---
 echo -e "\n${BLUE}STEP 2/10: Ensuring network components exist...${NC}"
@@ -60,14 +60,34 @@ if ! gcloud artifacts repositories describe ${ARTIFACT_REPO} --location=${GCP_RE
         --description="Docker repository for Connections Game"
 fi
 
+# --- Step 2.6: Configure Backend Service Account ---
+echo -e "\n${BLUE}STEP 2.6/10: Ensuring Backend Service Account exists with Vertex AI permissions...${NC}"
+BACKEND_SA_NAME="${BACKEND_SA_NAME:-connections-backend-sa}"
+BACKEND_SERVICE_ACCOUNT="${BACKEND_SA_NAME}@${GCLOUD_PROJECT}.iam.gserviceaccount.com"
+if ! gcloud iam service-accounts describe "${BACKEND_SERVICE_ACCOUNT}" --project="${GCLOUD_PROJECT}" > /dev/null 2>&1; then
+    echo "Creating backend service account ${BACKEND_SERVICE_ACCOUNT}..."
+    gcloud iam service-accounts create "${BACKEND_SA_NAME}" \
+        --display-name="Connections Backend Service Account" \
+        --project="${GCLOUD_PROJECT}"
+fi
+
+# Grant Vertex AI User and Firestore/Datastore roles to backend service account
+echo "Granting roles to backend service account..."
+gcloud projects add-iam-policy-binding "${GCLOUD_PROJECT}" \
+    --member="serviceAccount:${BACKEND_SERVICE_ACCOUNT}" \
+    --role='roles/aiplatform.user' --condition=None --quiet > /dev/null
+gcloud projects add-iam-policy-binding "${GCLOUD_PROJECT}" \
+    --member="serviceAccount:${BACKEND_SERVICE_ACCOUNT}" \
+    --role='roles/datastore.user' --condition=None --quiet > /dev/null
+
 # --- Step 3: Build and Deploy Cloud Run Services ---
 echo -e "\n${BLUE}STEP 3/10: Building and Deploying Cloud Run Services...${NC}"
 # Backend Service
 mvnd clean install -P gcp-build -pl docker/backend-docker -am
 gcloud run deploy connections-backend --image="${GCP_REGION}-docker.pkg.dev/${GCLOUD_PROJECT}/${ARTIFACT_REPO}/connections-backend:latest" \
   --region="${GCP_REGION}" --no-allow-unauthenticated --ingress=internal-and-cloud-load-balancing \
-  --set-env-vars="DEPLOYMENT_ENV=gcp,GCLOUD_PROJECT=${GCLOUD_PROJECT},ALLOWED_ORIGINS=[\"https://www.connections-walkernr.com\"]" \
-  --set-secrets="GEMINI_API_KEY=gemini-api-key:latest"
+  --service-account="${BACKEND_SERVICE_ACCOUNT}" \
+  --set-env-vars="DEPLOYMENT_ENV=gcp,GCLOUD_PROJECT=${GCLOUD_PROJECT},GCLOUD_LOCATION=${GCP_REGION},ALLOWED_ORIGINS=[\"https://www.connections-walkernr.com\"]"
 # Frontend Service
 export GCP_FRONTEND_API_URL="/api"
 mvnd clean install -P gcp-build -pl docker/frontend-docker -am
@@ -159,6 +179,8 @@ gcloud run services add-iam-policy-binding connections-frontend --region="${GCP_
   --member="serviceAccount:${IAP_SERVICE_ACCOUNT}" --role='roles/run.invoker'
 gcloud run services add-iam-policy-binding connections-backend --region="${GCP_REGION}" \
   --member="serviceAccount:${IAP_SERVICE_ACCOUNT}" --role='roles/run.invoker'
+
+
 
 # --- Done! ---
 echo "--------------------------------------------------"
