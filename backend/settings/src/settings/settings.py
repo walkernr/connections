@@ -18,7 +18,7 @@ class Settings(BaseSettings):
         description="The allowed hosts",
     )
     GCLOUD_PROJECT: str = Field(..., description="The GCP project name")
-    GCLOUD_LOCATION: str = Field("us-central1", description="The GCP location")
+    GCLOUD_LOCATION: str = Field("global", description="The GCP location")
     DEV_FIREBASE_DB: str = Field("connections-dev", description="Firebase DB name")
     SAT_FIREBASE_DB: str = Field("connections-sat", description="Firebase DB name")
     DB_ASYNC_RATE: int = Field(100, description="Max async DB request rate")
