@@ -35,14 +35,14 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     # .env
     DEPLOYMENT_ENV=local
     GCLOUD_PROJECT=your-gcp-project-id
+    GCLOUD_LOCATION=global
     ALLOWED_HOSTS='["http://localhost:5173", "http://127.0.0.1:5173"]'
     DEV_FIREBASE_DB=connections-dev
     SAT_FIREBASE_DB=connections-sat
     DB_ASYNC_RATE=100
     DB_ASYNC_PERIOD=60
-    GEMINI_API_KEY=<your-api-key>
-    MODEL_NAME=gemini-3.5-flash
-    MODEL_THINKING_LEVEL=MINIMAL
+    MODEL_NAME=gemini-3.8-flash
+    MODEL_THINKING_LEVEL=LOW
     MODEL_GENERATION_TEMPERATURE=1
     MODEL_ASYNC_RATE=100
     MODEL_ASYNC_PERIOD=60
@@ -95,6 +95,7 @@ This guide details how to deploy the application to Google Cloud Platform using 
 The final deployment consists of:
 
 - Two private **Cloud Run** services (frontend and backend).
+- A dedicated **Backend Service Account** with IAM roles for Vertex AI (`roles/aiplatform.user`) and Firestore (`roles/datastore.user`), removing the need for API keys or Secret Manager secrets.
 - A **VPC Connector** to allow the services to communicate.
 - A Global External HTTPS **Load Balancer** to provide a single, secure point of entry.
 - **Identity-Aware Proxy (IAP)** enabled on the load balancer to protect the application with Google-account-based login.
@@ -106,12 +107,6 @@ The final deployment consists of:
 
 1. **Install `gcloud` CLI:** Make sure you have the [Google Cloud SDK](https://cloud.google.com/sdk/docs/install) installed and authenticated (`gcloud auth login`).
 2. **Create a GCP Project:** [Create a new project](https://console.cloud.google.com/projectcreate) in the Google Cloud Console and ensure [billing is enabled](https://console.cloud.google.com/billing). Note your **Project ID**.
-3. **Create a Gemini API Secret:** Store your Gemini API key in Google Secret Manager for secure access by the backend service.
-
-    ```bash
-    # Replace "your-gemini-api-key" with your actual key
-    echo -n "your-gemini-api-key" | gcloud secrets create gemini-api-key --data-file=-
-    ```
 
 ### Step 2: One-Time Project Initialization in GCP Console
 

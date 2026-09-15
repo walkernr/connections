@@ -2,11 +2,10 @@
 name = "connections-settings"
 version = "1.0.0.dev"
 description = "Shared settings for the Connections application."
-requires-python = ">=3.12.0, <3.13.0"
+requires-python = ">=3.13.0, <3.14.0"
 dependencies = [
-    "pydantic>=2.13.4",
-    "pydantic-settings>=2.14.1",
-    "google-cloud-secret-manager>=2.28.0"
+    "pydantic>=2.13.5",
+    "pydantic-settings>=2.15.0",
 ]
 
 [tool.uv]

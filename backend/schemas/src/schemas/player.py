@@ -75,7 +75,7 @@ class Player(PlayerStats, PlayerID, TimeStamp):
                 logger.info(f"Successfully read {base_message}")
                 return player
             except Exception as e:
-                logger.error(f"{error_message}: {repr(e)}")
+                logger.error(f"{error_message}: {e!r}")
                 raise ValueError(error_message)
         else:
             logger.error(f"{error_message}: Player does not exist")
@@ -90,5 +90,5 @@ class Player(PlayerStats, PlayerID, TimeStamp):
                 await player_reference.set(self.model_dump(mode="json"), merge=True)
         except Exception as e:
             error_message = f"Failed to write {base_message}"
-            logger.error(f"{error_message}: {repr(e)}")
+            logger.error(f"{error_message}: {e!r}")
             raise ValueError(error_message)
