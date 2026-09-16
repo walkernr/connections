@@ -80,6 +80,14 @@ gcloud projects add-iam-policy-binding "${GCLOUD_PROJECT}" \
     --member="serviceAccount:${BACKEND_SERVICE_ACCOUNT}" \
     --role='roles/datastore.user' --condition=None --quiet > /dev/null
 
+# Allow deployer to act as the backend service account
+DEPLOYER_ACCOUNT=$(gcloud config get-value account 2>/dev/null)
+if [ -n "${DEPLOYER_ACCOUNT}" ]; then
+    gcloud iam service-accounts add-iam-policy-binding "${BACKEND_SERVICE_ACCOUNT}" \
+        --member="user:${DEPLOYER_ACCOUNT}" \
+        --role="roles/iam.serviceAccountUser" --project="${GCLOUD_PROJECT}" --quiet > /dev/null
+fi
+
 # --- Step 3: Build and Deploy Cloud Run Services ---
 echo -e "\n${BLUE}STEP 3/10: Building and Deploying Cloud Run Services...${NC}"
 # Backend Service
@@ -87,7 +95,8 @@ mvnd clean install -P gcp-build -pl docker/backend-docker -am
 gcloud run deploy connections-backend --image="${GCP_REGION}-docker.pkg.dev/${GCLOUD_PROJECT}/${ARTIFACT_REPO}/connections-backend:latest" \
   --region="${GCP_REGION}" --no-allow-unauthenticated --ingress=internal-and-cloud-load-balancing \
   --service-account="${BACKEND_SERVICE_ACCOUNT}" \
-  --set-env-vars="DEPLOYMENT_ENV=gcp,GCLOUD_PROJECT=${GCLOUD_PROJECT},GCLOUD_LOCATION=${GCP_REGION},ALLOWED_ORIGINS=[\"https://www.your-domain.com\"]"
+  --clear-secrets \
+  --set-env-vars="DEPLOYMENT_ENV=gcp,GCLOUD_PROJECT=${GCLOUD_PROJECT},GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}},ALLOWED_ORIGINS=[\"https://www.your-domain.com\"]"
 # Frontend Service
 export GCP_FRONTEND_API_URL="/api"
 mvnd clean install -P gcp-build -pl docker/frontend-docker -am
