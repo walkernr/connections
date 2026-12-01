@@ -1,4 +1,5 @@
 import logging
+from collections import deque
 from contextlib import asynccontextmanager
 from importlib.resources import as_file, files
 
@@ -7,6 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from google import genai
 from google.cloud.firestore import AsyncClient as FireStoreAsyncClient
+from google.cloud.firestore import Query
 from google.genai.types import HttpOptions, HttpRetryOptions
 from settings import get_settings
 
@@ -56,6 +58,42 @@ async def lifespan(app: FastAPI):
     with as_file(examples_resource) as examples_path:
         app.state.examples = load_examples(examples_path)
     logger.info(f"Successfully loaded {len(app.state.examples)} example games")
+    app.state.seed_vocabulary = sorted(
+        {
+            entry
+            for game in app.state.examples
+            for conn in game.true_connections
+            for entry in conn.entries
+        }
+    )
+    logger.info(
+        f"Indexed {len(app.state.seed_vocabulary)} unique seed words from example games"
+    )
+    app.state.recent_categories = deque(maxlen=80)
+    try:
+        recent_games_docs = []
+        async with app.state.async_firestore_limiter:
+            async for doc in (
+                app.state.async_firestore_client.collection("games")
+                .order_by("timestamp", direction=Query.DESCENDING)
+                .limit(20)
+                .stream()
+            ):
+                doc_dict = doc.to_dict()
+                if doc_dict:
+                    recent_games_docs.append(doc_dict)
+        for doc_dict in reversed(recent_games_docs):
+            for conn in doc_dict.get("true_connections", []):
+                desc = conn.get("description") if isinstance(conn, dict) else None
+                if desc:
+                    app.state.recent_categories.append(desc)
+        logger.info(
+            f"Loaded {len(app.state.recent_categories)} recent category descriptions from Firestore"
+        )
+    except Exception as e:
+        logger.warning(
+            f"Could not preload recent categories from Firestore (continuing with empty taboo list): {e!r}"
+        )
     logger.info("Starting server...")
     yield
 

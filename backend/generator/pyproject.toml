@@ -3,7 +3,7 @@ name = "connections-generator"
 version = "1.0.0.dev"
 description = "Module to generate Connections game puzzles."
 dependencies = [
-    "google-genai>=2.23.0",
+    "google-genai>=3.6.1",
     "aiolimiter>=1.3.0",
     "connections-schemas",
 ]

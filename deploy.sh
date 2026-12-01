@@ -96,7 +96,7 @@ gcloud run deploy connections-backend --image="${GCP_REGION}-docker.pkg.dev/${GC
   --region="${GCP_REGION}" --no-allow-unauthenticated --ingress=internal-and-cloud-load-balancing \
   --service-account="${BACKEND_SERVICE_ACCOUNT}" \
   --clear-secrets \
-  --set-env-vars="DEPLOYMENT_ENV=gcp,GCLOUD_PROJECT=${GCLOUD_PROJECT},GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}},ALLOWED_ORIGINS=[\"https://www.your-domain.com\"]"
+  --set-env-vars="DEPLOYMENT_ENV=gcp,GCLOUD_PROJECT=${GCLOUD_PROJECT},GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}},ALLOWED_HOSTS=[\"https://www.your-domain.com\"]"
 # Frontend Service
 export GCP_FRONTEND_API_URL="/api"
 mvnd clean install -P gcp-build -pl docker/frontend-docker -am

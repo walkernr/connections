@@ -44,6 +44,7 @@ class Session:
                 max_mistakes=game.max_mistakes,
                 creation_tries=game.creation_tries,
                 theme=game.theme,
+                use_google_search=game.use_google_search,
                 remaining_entries=[
                     entry
                     for connection in game.true_connections
@@ -58,6 +59,7 @@ class Session:
     ) -> None:
         game_state.turn_count += 1
         if connection_turn.match:
+            game_state.guess_history.append(list(connection_turn.entries))
             game_state.true_connections.append(
                 TrueConnection(
                     entries=connection_turn.entries,
@@ -77,6 +79,7 @@ class Session:
                 or connection_turn.invalid_entry
                 or connection_turn.invalid_uniqueness
             ):
+                game_state.guess_history.append(list(connection_turn.entries))
                 game_state.mistakes += 1
                 game_state.false_connections.append(
                     FalseConnection(
@@ -296,6 +299,11 @@ class Session:
         )
         if game_state is None:
             game_state = await self.start_game(player, game)
+        if game_state.won or game_state.lost:
+            logger.info(
+                f"Ignoring turn submission for completed game {game_state.game_id} (player {game_state.player_id})"
+            )
+            return game_state
         turn = await self.evaluate_turn(game, game_state, connection_turn_submission)
         await self.game_turn_state_update(game_state, turn)
         await self.game_turn_player_update(player, game_state, turn)

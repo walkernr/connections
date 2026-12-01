@@ -24,6 +24,10 @@ class GameState(
         ..., description="The remaining entries in the game"
     )
     turn_count: int = Field(0, description="The number of turns")
+    guess_history: list[list[str]] = Field(
+        default_factory=list,
+        description="Chronological list of valid submitted entry groups",
+    )
 
     @staticmethod
     async def from_db(

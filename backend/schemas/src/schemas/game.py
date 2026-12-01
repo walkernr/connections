@@ -32,6 +32,9 @@ class GameSettings(ModelSettings):
         description="The maximum number of mistakes allowed in a game",
     )
     theme: str | None = Field(None, description="The optional theme for the puzzle")
+    use_google_search: bool = Field(
+        False, description="Whether to use Google Search to aid in puzzle creation"
+    )
 
 
 class GameGeneration(GameSettings, GameStateID, TimeStamp):
