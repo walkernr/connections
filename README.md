@@ -41,7 +41,7 @@ This workflow is ideal for day-to-day development and provides the fastest feedb
     SAT_FIREBASE_DB=connections-sat
     DB_ASYNC_RATE=100
     DB_ASYNC_PERIOD=60
-    MODEL_NAME=gemini-3.8-flash
+    MODEL_NAME=gemini-4-hydrogen
     MODEL_THINKING_LEVEL=LOW
     MODEL_GENERATION_TEMPERATURE=1
     MODEL_ASYNC_RATE=100

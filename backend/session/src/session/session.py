@@ -44,6 +44,7 @@ class Session:
                 max_mistakes=game.max_mistakes,
                 creation_tries=game.creation_tries,
                 theme=game.theme,
+                use_google_search=game.use_google_search,
                 remaining_entries=[
                     entry
                     for connection in game.true_connections

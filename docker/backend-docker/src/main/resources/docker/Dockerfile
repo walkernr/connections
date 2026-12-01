@@ -36,6 +36,7 @@ ARG USER_GID=10001
 
 # Install runtime dependencies
 RUN apt-get update && \
+    apt-get install -y --no-install-recommends ca-certificates && \
     apt-get clean && \
     apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/*

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useLayoutEffect } from 'react';
 import axios from 'axios';
 import {
     Container,
@@ -32,6 +32,9 @@ import {
     Avatar,
     Chip,
     LinearProgress,
+    Switch,
+    SvgIcon,
+    SvgIconProps,
 } from '@mui/material';
 import SettingsIcon from '@mui/icons-material/Settings';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
@@ -42,21 +45,40 @@ import BarChartIcon from '@mui/icons-material/BarChart';
 import StarIcon from '@mui/icons-material/Star';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
 
+const GoogleIcon = (props: SvgIconProps) => (
+    <SvgIcon {...props} viewBox="0 0 24 24">
+        <path
+            d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"
+            fill="currentColor"
+        />
+    </SvgIcon>
+);
+
 // --- Configuration ---
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
 // --- Helpers ---
+const MODEL_DISPLAY_NAMES: Record<string, string> = {
+    'gemini-4-hydrogen': 'Gemini 4 Hydrogen',
+    'gemini-4-neon': 'Gemini 4 Neon',
+    'gemini-4-carbon': 'Gemini 4 Carbon',
+    'gemini-3.8-flash': 'Gemini 3.8 Flash',
+    'gemini-3.5-flash-lite': 'Gemini 3.5 Flash Lite',
+    'gemini-3.5-flash': 'Gemini 3.5 Flash',
+    'gemini-3.1-pro-preview': 'Gemini 3.1 Pro Preview',
+    'gemini-3.1-flash-lite': 'Gemini 3.1 Flash Lite',
+};
+
 const formatModelName = (name: string) => {
     if (!name) return 'Unknown Model';
-    if (name === 'gemini-3.5-flash-lite') return 'Gemini 3.5 Flash Lite';
-    if (name === 'gemini-3.8-flash') return 'Gemini 3.8 Flash';
-    if (name === 'gemini-3.1-pro-preview') return 'Gemini 3.1 Pro Preview';
-    return name;
+    return MODEL_DISPLAY_NAMES[name] || name;
 };
 
 const formatThinkingLevel = (level: string) => {
-    if (!level) return 'Minimal';
-    const lower = level.toLowerCase();
+    if (!level) return 'Low';
+    const upper = level.toUpperCase();
+    if (upper === 'XHIGH') return 'Extra High';
+    const lower = upper.toLowerCase();
     return lower.charAt(0).toUpperCase() + lower.slice(1);
 };
 
@@ -80,6 +102,7 @@ interface Game {
     true_connections: TrueConnection[];
     creation_tries: number;
     theme?: string | null;
+    use_google_search?: boolean;
 }
 
 interface FalseConnection {
@@ -106,6 +129,7 @@ interface GameState {
     true_connections: TrueConnection[];
     false_connections: FalseConnection[];
     theme?: string | null;
+    use_google_search?: boolean;
 }
 
 interface Player {
@@ -353,6 +377,19 @@ const GameEndScreen: React.FC<GameEndScreenProps> = ({
                         label={`Temp: ${gameState.model_generation_temperature}`}
                         size="small"
                         sx={{ bgcolor: 'rgba(129, 199, 132, 0.1)', color: '#81c784', fontWeight: 'bold', fontSize: '0.75rem', borderRadius: 1.5, border: '1px solid rgba(129, 199, 132, 0.2)' }}
+                    />
+                    <Chip
+                        icon={<GoogleIcon sx={{ fontSize: '0.85rem !important', color: (gameState.use_google_search ?? false) ? '#4285f4 !important' : 'inherit' }} />}
+                        label={(gameState.use_google_search ?? false) ? 'Search: On' : 'Search: Off'}
+                        size="small"
+                        sx={{
+                            bgcolor: (gameState.use_google_search ?? false) ? 'rgba(66, 133, 244, 0.1)' : 'rgba(255, 255, 255, 0.05)',
+                            color: (gameState.use_google_search ?? false) ? '#4285f4' : 'text.disabled',
+                            fontWeight: 'bold',
+                            fontSize: '0.75rem',
+                            borderRadius: 1.5,
+                            border: (gameState.use_google_search ?? false) ? '1px solid rgba(66, 133, 244, 0.3)' : '1px solid rgba(255, 255, 255, 0.1)'
+                        }}
                     />
                 </Box>
             </Box>
@@ -640,23 +677,25 @@ interface SettingsDialogProps {
     setTemperature: (val: number) => void;
     themeText: string;
     setThemeText: (val: string) => void;
+    useGoogleSearch: boolean;
+    setUseGoogleSearch: (val: boolean) => void;
 }
 
 const SettingsDialog: React.FC<SettingsDialogProps> = ({
     open, onClose, nConnections, setNConnections, nEntries, setNEntries,
     thinkingLevel, setThinkingLevel, maxMistakes, setMaxMistakes,
     modelName, setModelName, temperature, setTemperature,
-    themeText, setThemeText
+    themeText, setThemeText, useGoogleSearch, setUseGoogleSearch
 }: SettingsDialogProps) => {
-    const disallowsMinimal = modelName === 'gemini-3.1-pro-preview' || modelName === 'gemini-3.8-flash';
+    const allowsXHigh = modelName === 'gemini-4-hydrogen' || modelName === 'gemini-4-neon';
 
     useEffect(() => {
-        if (disallowsMinimal) {
-            if (thinkingLevel === 'MINIMAL') {
-                setThinkingLevel('LOW');
-            }
+        if (thinkingLevel === 'MINIMAL') {
+            setThinkingLevel('LOW');
+        } else if (!allowsXHigh && thinkingLevel === 'XHIGH') {
+            setThinkingLevel('HIGH');
         }
-    }, [modelName, thinkingLevel, setThinkingLevel, disallowsMinimal]);
+    }, [modelName, thinkingLevel, setThinkingLevel, allowsXHigh]);
 
     return (
         <Dialog open={open} onClose={onClose}>
@@ -682,9 +721,9 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                             label="Model"
                             onChange={(e: any) => setModelName(e.target.value as string)}
                         >
-                            <MenuItem value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</MenuItem>
-                            <MenuItem value="gemini-3.8-flash">Gemini 3.8 Flash</MenuItem>
-                            <MenuItem value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview</MenuItem>
+                            <MenuItem value="gemini-4-hydrogen">Gemini 4 Hydrogen</MenuItem>
+                            <MenuItem value="gemini-4-neon">Gemini 4 Neon</MenuItem>
+                            <MenuItem value="gemini-4-carbon">Gemini 4 Carbon</MenuItem>
                         </Select>
                     </FormControl>
                 </Box>
@@ -730,15 +769,6 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                 <Box sx={{ mt: 2 }}>
                     <Typography gutterBottom>Thinking Level</Typography>
                     <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                        {!disallowsMinimal && (
-                            <Button
-                                variant={thinkingLevel === 'MINIMAL' ? 'contained' : 'outlined'}
-                                onClick={() => setThinkingLevel('MINIMAL')}
-                                size="small"
-                            >
-                                Minimal
-                            </Button>
-                        )}
                         <Button
                             variant={thinkingLevel === 'LOW' ? 'contained' : 'outlined'}
                             onClick={() => setThinkingLevel('LOW')}
@@ -760,6 +790,15 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                         >
                             High
                         </Button>
+                        {allowsXHigh && (
+                            <Button
+                                variant={thinkingLevel === 'XHIGH' ? 'contained' : 'outlined'}
+                                onClick={() => setThinkingLevel('XHIGH')}
+                                size="small"
+                            >
+                                Extra High
+                            </Button>
+                        )}
                     </Box>
                 </Box>
                 <Box sx={{ mt: 2 }}>
@@ -772,6 +811,17 @@ const SettingsDialog: React.FC<SettingsDialogProps> = ({
                         step={0.1}
                         marks
                         valueLabelDisplay="auto"
+                    />
+                </Box>
+                <Box sx={{ mt: 2.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <GoogleIcon sx={{ fontSize: 20, color: useGoogleSearch ? '#4285f4' : 'text.secondary' }} />
+                        <Typography variant="body2">Use Google Search</Typography>
+                    </Box>
+                    <Switch
+                        checked={useGoogleSearch}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUseGoogleSearch(e.target.checked)}
+                        color="primary"
                     />
                 </Box>
             </DialogContent>
@@ -794,6 +844,7 @@ interface BrowsableGame {
     max_mistakes: number;
     creation_tries: number;
     theme?: string | null;
+    use_google_search?: boolean;
     progress: {
         started: boolean;
         completed: boolean;
@@ -936,6 +987,16 @@ const GameBrowserScreen = ({ onPlayGame }: GameBrowserProps) => {
                                         <Chip label={formatModelName(g.model_name)} size="small" sx={{ bgcolor: '#2a1a3a', color: '#b39ddb', borderRadius: 1 }} />
                                         <Chip label={`Thinking: ${formatThinkingLevel(g.model_thinking_level)}`} size="small" sx={{ bgcolor: '#2e1c3e', color: '#ce93d8', borderRadius: 1 }} />
                                         <Chip label={`Temp: ${g.model_generation_temperature}`} size="small" sx={{ bgcolor: '#1a2a1a', color: '#81c784', borderRadius: 1 }} />
+                                        <Chip
+                                            icon={<GoogleIcon sx={{ fontSize: '0.85rem !important', color: (g.use_google_search ?? false) ? '#4285f4 !important' : 'inherit' }} />}
+                                            label={(g.use_google_search ?? false) ? 'Search: On' : 'Search: Off'}
+                                            size="small"
+                                            sx={{
+                                                bgcolor: (g.use_google_search ?? false) ? '#1a233a' : '#222222',
+                                                color: (g.use_google_search ?? false) ? '#90caf9' : 'grey.500',
+                                                borderRadius: 1
+                                            }}
+                                        />
                                     </Box>
 
                                     {g.progress.started && !g.progress.completed && (
@@ -988,9 +1049,10 @@ function App() {
     const [nEntries, setNEntries] = useState(4);
     const [thinkingLevel, setThinkingLevel] = useState('LOW');
     const [maxMistakes, setMaxMistakes] = useState(4);
-    const [modelName, setModelName] = useState('gemini-3.8-flash');
+    const [modelName, setModelName] = useState('gemini-4-hydrogen');
     const [temperature, setTemperature] = useState(1);
     const [puzzleTheme, setPuzzleTheme] = useState('');
+    const [useGoogleSearch, setUseGoogleSearch] = useState(true);
 
     const createWordItems = (words: string[]): WordItem[] => {
         return words.map((word, index) => ({
@@ -1039,7 +1101,8 @@ function App() {
                     n_connections: nConnections,
                     n_entries: nEntries,
                     max_mistakes: maxMistakes,
-                    theme: puzzleTheme || undefined
+                    theme: puzzleTheme || undefined,
+                    use_google_search: useGoogleSearch
                 })
             });
 
@@ -1063,36 +1126,38 @@ function App() {
 
                 for (const line of lines) {
                     if (!line.trim()) continue;
+                    let event: GameGenerationEvent;
                     try {
-                        const event: GameGenerationEvent = JSON.parse(line);
-                        if (event.type === 'status') {
-                            if (event.message === 'Thinking...') {
-                                setLoadingSubMessage(event.message);
-                            } else {
-                                setLoadingMessage(event.message || 'Loading...');
-                                setLoadingSubMessage('');
-                            }
-                        } else if (event.type === 'retry') {
-                            setLoadingMessage(event.message || 'Retrying...');
-                            setLoadingSubMessage('');
-                        } else if (event.type === 'result' && event.data) {
-                            const game = event.data;
-                            const startResponse = await axios.post<GameState>(
-                                `${API_BASE_URL}/session/get`,
-                                {
-                                    game_id: game.game_id,
-                                    player_id: player?.player_id || 'local-player'
-                                },
-                                { withCredentials: true }
-                            );
-                            setGameState(startResponse.data);
-                            setShuffledWords(createWordItems(startResponse.data.remaining_entries).sort(() => Math.random() - 0.5));
-                            fetchPlayer(); // Refresh player stats to reflect new game creation!
-                        } else if (event.type === 'error') {
-                            throw new Error(event.message || 'Unknown error during generation');
-                        }
+                        event = JSON.parse(line);
                     } catch (e) {
                         console.error("Error parsing SSE event:", e);
+                        continue;
+                    }
+                    if (event.type === 'status') {
+                        if (event.message === 'Thinking...') {
+                            setLoadingSubMessage(event.message);
+                        } else {
+                            setLoadingMessage(event.message || 'Loading...');
+                            setLoadingSubMessage('');
+                        }
+                    } else if (event.type === 'retry') {
+                        setLoadingMessage(event.message || 'Retrying...');
+                        setLoadingSubMessage('');
+                    } else if (event.type === 'result' && event.data) {
+                        const game = event.data;
+                        const startResponse = await axios.post<GameState>(
+                            `${API_BASE_URL}/session/get`,
+                            {
+                                game_id: game.game_id,
+                                player_id: player?.player_id || 'local-player'
+                            },
+                            { withCredentials: true }
+                        );
+                        setGameState(startResponse.data);
+                        setShuffledWords(createWordItems(startResponse.data.remaining_entries).sort(() => Math.random() - 0.5));
+                        fetchPlayer(); // Refresh player stats to reflect new game creation!
+                    } else if (event.type === 'error') {
+                        throw new Error(event.message || 'Unknown error during generation');
                     }
                 }
             }
@@ -1103,7 +1168,7 @@ function App() {
         } finally {
             setLoading(false);
         }
-    }, [nConnections, nEntries, thinkingLevel, maxMistakes, modelName, temperature, player?.player_id, fetchPlayer, puzzleTheme]);
+    }, [nConnections, nEntries, thinkingLevel, maxMistakes, modelName, temperature, player?.player_id, fetchPlayer, puzzleTheme, useGoogleSearch]);
 
     const handlePlayGame = useCallback(async (gameId: string) => {
         setLoading(true);
@@ -1381,6 +1446,19 @@ function App() {
                             size="small"
                             sx={{ bgcolor: 'rgba(129, 199, 132, 0.1)', color: '#81c784', fontWeight: 'bold', fontSize: '0.75rem', borderRadius: 1.5, border: '1px solid rgba(129, 199, 132, 0.2)' }}
                         />
+                        <Chip
+                            icon={<GoogleIcon sx={{ fontSize: '0.85rem !important', color: (gameState.use_google_search ?? false) ? '#4285f4 !important' : 'inherit' }} />}
+                            label={(gameState.use_google_search ?? false) ? 'Search: On' : 'Search: Off'}
+                            size="small"
+                            sx={{
+                                bgcolor: (gameState.use_google_search ?? false) ? 'rgba(66, 133, 244, 0.1)' : 'rgba(255, 255, 255, 0.05)',
+                                color: (gameState.use_google_search ?? false) ? '#4285f4' : 'text.disabled',
+                                fontWeight: 'bold',
+                                fontSize: '0.75rem',
+                                borderRadius: 1.5,
+                                border: (gameState.use_google_search ?? false) ? '1px solid rgba(66, 133, 244, 0.3)' : '1px solid rgba(255, 255, 255, 0.1)'
+                            }}
+                        />
                     </Box>
                 </Box>
 
@@ -1462,6 +1540,8 @@ function App() {
                     setTemperature={setTemperature}
                     themeText={puzzleTheme}
                     setThemeText={setPuzzleTheme}
+                    useGoogleSearch={useGoogleSearch}
+                    setUseGoogleSearch={setUseGoogleSearch}
                 />
                 <Snackbar
                     open={feedback.open}
