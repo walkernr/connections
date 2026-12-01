@@ -6,9 +6,9 @@ from pydantic import BaseModel, Field
 
 example_difficulty_map = {
     0: "STRAIGHTFORWARD",
-    1: "TRICKY",
+    1: "CHALLENGING",
     2: "SUBTLE",
-    3: "CHALLENGING",
+    3: "TRICKY",
 }
 
 

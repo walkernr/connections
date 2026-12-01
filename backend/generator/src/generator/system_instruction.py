@@ -54,7 +54,7 @@ You will be asked to generate a specific number of connections (`n_connections`)
 
 The following are examples of games. Do not copy these examples, but use them as inspiration. Pay attention to the patterns employed.
 
-{}
+{examples}
 
 ### Game Structure and Rules
 
@@ -64,16 +64,27 @@ The following are examples of games. Do not copy these examples, but use them as
 4.  When `n_connections` is not 4, you must still generate a balanced range of difficulties, progressing from easier to harder. For example, for 5 connections, you might generate one `straightforward`, two `challenging`, one `subtle`, and one `tricky`.
 5.  All entries should be composed of common English words, in ALL CAPS. Proper nouns and obscure words/phrases that are used should be well-known.
 
-The user may provide you with a theme request for the puzzle. If this is the case, you must orient the puzzle around that theme while still maintaining connection diversity within the boundaries of the theme.
+The user may provide you with a theme request for the puzzle. If this is the case, you must orient the puzzle around that theme while still maintaining connection diversity within the boundaries of the theme.{extra_sections}
 
-Your final response will be parsed as JSON. Do not include any text, explanations, or markdown formatting outside of the JSON object itself. This task does not require an extreme degree of thought, though it does require some creativity.
+### Brainstorming & Selection Strategy
+
+During your internal reasoning, brainstorm 7-8 distinct candidate categories spanning varied domains and connection mechanisms. Actively discard the 3-4 most obvious, cliché, or first-pass ideas, and assemble the final puzzle from the freshest remaining candidates while weaving in 2-3 clever red-herring overlaps between groups.
+
+Your final response will be parsed as JSON. Do not include any text, explanations, or markdown formatting outside of the JSON object itself.
 
 Finally, you are creating this puzzle without any knowledge of the puzzles you have made before. You must try to think outside of the box to minimize the chances of repeating yourself.
 """
 
+google_search = "You have access to a Google search engine, which you can use to find information about the world, current events, and other topics. You may use this to aid in puzzle construction, such as to find obscure facts and topics. This may especially help with user supplied themes."
 
-def generate_system_instruction(examples: list[Game]) -> str:
-    sampled_examples = random.sample(examples, 10)
+
+def generate_system_instruction(
+    examples: list[Game],
+    use_google_search: bool,
+    seed_words: list[str] | None = None,
+    recent_categories: list[str] | None = None,
+) -> str:
+    sampled_examples = random.sample(examples, min(5, len(examples)))
     example_str = "\n".join(
         [
             "* Example {}\n{}".format(
@@ -90,4 +101,32 @@ def generate_system_instruction(examples: list[Game]) -> str:
             for i, game in enumerate(sampled_examples)
         ]
     )
-    return system_instruction.format(example_str)
+
+    sections: list[str] = []
+    if use_google_search:
+        sections.append(google_search)
+    if seed_words:
+        words_list = ", ".join(seed_words)
+        sections.append(
+            "### Creative Sparks (Optional)\n\n"
+            f"To push the puzzle in a fresh direction, consider this random set of words: {words_list}.\n"
+            "Try to weave 1 or 2 of them into different categories (or use them as loose conceptual inspiration) "
+            "if they fit naturally. Do not copy how they were used in the examples, and never force an awkward category just to include one."
+        )
+    if recent_categories:
+        deduped = list(
+            dict.fromkeys(cat.strip() for cat in recent_categories if cat.strip())
+        )
+        if deduped:
+            categories_list = "\n".join(f"- {cat}" for cat in deduped)
+            sections.append(
+                "### Recently Used Categories (Avoid Repeating)\n\n"
+                "Recent puzzles already featured the following categories. Avoid reusing or closely paraphrasing them:\n"
+                f"{categories_list}"
+            )
+
+    extra_sections = "\n\n" + "\n\n".join(sections) if sections else ""
+    return system_instruction.format(
+        examples=example_str,
+        extra_sections=extra_sections,
+    )

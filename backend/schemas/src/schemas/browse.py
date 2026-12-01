@@ -51,6 +51,7 @@ class BrowsableGame(GameGeneration):
             max_mistakes=game.max_mistakes,
             creation_tries=game.creation_tries,
             theme=game.theme,
+            use_google_search=game.use_google_search,
             progress=GameProgress.from_game_state(game_state),
         )
 

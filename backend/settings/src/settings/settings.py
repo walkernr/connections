@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     SAT_FIREBASE_DB: str = Field("connections-sat", description="Firebase DB name")
     DB_ASYNC_RATE: int = Field(100, description="Max async DB request rate")
     DB_ASYNC_PERIOD: int = Field(60, description="Async DB request period")
-    MODEL_NAME: str = Field("gemini-3.8-flash", description="The model name")
+    MODEL_NAME: str = Field("gemini-4-hydrogen", description="The model name")
     MODEL_THINKING_LEVEL: str = Field("LOW", description="The model thinking level")
     MODEL_GENERATION_TEMPERATURE: float = Field(
         1, description="The model generation temperatures"
