@@ -23,6 +23,7 @@ connections_dependency_group = [
     "connections-session",
 ]
 dev = [
+    "pytest>=8.3.0",
     "ruff>=0.16.7",
 ]
 

@@ -9,6 +9,13 @@ from schemas.game import Game
 from session.session import Session
 
 
+def get_current_player_id(request: Request) -> str:
+    iap_email = request.headers.get("x-goog-authenticated-user-email")
+    if iap_email:
+        return iap_email.split(":")[-1]
+    return "local-player"
+
+
 def get_async_genai_client(request: Request) -> GenAIAsyncClient:
     return request.app.state.async_genai_client
 

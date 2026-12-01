@@ -2,19 +2,26 @@ from fastapi import APIRouter, Depends
 from schemas.game_state import ConnectionTurnSubmission, GameState, GameStateID
 from session.session import Session
 
-from api.dependencies import get_session
+from api.dependencies import get_current_player_id, get_session
 
 router = APIRouter(prefix="/session", tags=["Session"])
 
 
 @router.post("/get", response_model=GameState)
-async def start(payload: GameStateID, session: Session = Depends(get_session)):
-    return await session.load_or_start_game(payload)
+async def start(
+    payload: GameStateID,
+    player_id: str = Depends(get_current_player_id),
+    session: Session = Depends(get_session),
+):
+    authenticated_payload = payload.model_copy(update={"player_id": player_id})
+    return await session.load_or_start_game(authenticated_payload)
 
 
 @router.post("/submit", response_model=GameState)
 async def submit_turn(
     payload: ConnectionTurnSubmission,
+    player_id: str = Depends(get_current_player_id),
     session: Session = Depends(get_session),
 ):
-    return await session.submit_turn(payload)
+    authenticated_payload = payload.model_copy(update={"player_id": player_id})
+    return await session.submit_turn(authenticated_payload)

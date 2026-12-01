@@ -27,6 +27,7 @@
                     <extensions>true</extensions>
                     <configuration>
                         <pythonVersion>3.13</pythonVersion>
+                        <testPackage>pytest</testPackage>
                     </configuration>
                 </plugin>
                 <plugin>

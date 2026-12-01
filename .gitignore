@@ -35,6 +35,7 @@ buildNumber.properties
 *habushu.placeholder.txt
 *.lock
 *.ruff_cache
+.pytest_cache
 *dist
 
 # Node
