@@ -1,7 +1,7 @@
 import logging
 
 from aiolimiter import AsyncLimiter
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 from generator.generator import GameGenerator
 from google.cloud.firestore import AsyncClient
@@ -13,6 +13,7 @@ from schemas.id import GameID
 from api.dependencies import (
     get_async_firestore_client,
     get_async_firestore_limiter,
+    get_current_player_id,
     get_game_generator,
 )
 
@@ -23,10 +24,13 @@ router = APIRouter(prefix="/game", tags=["Game"])
 @router.post("/create")
 async def create_game(
     payload: CreateGameRequest,
+    player_id: str = Depends(get_current_player_id),
     game_generator: GameGenerator = Depends(get_game_generator),
 ) -> StreamingResponse:
+    authenticated_payload = payload.model_copy(update={"player_id": player_id})
+
     async def event_generator():
-        async for event in game_generator.create_game(payload):
+        async for event in game_generator.create_game(authenticated_payload):
             yield f"{event.model_dump_json()}\n\n"
 
     return StreamingResponse(event_generator(), media_type="text/event-stream")
@@ -43,15 +47,10 @@ async def fetch_game(
 
 @router.get("/browse", response_model=BrowsableGames)
 async def browse_games(
-    request: Request,
+    player_id: str = Depends(get_current_player_id),
     async_db_client: AsyncClient = Depends(get_async_firestore_client),
     async_db_limiter: AsyncLimiter = Depends(get_async_firestore_limiter),
 ):
-    iap_email = request.headers.get("x-goog-authenticated-user-email")
-    if iap_email:
-        player_id = iap_email.split(":")[-1]
-    else:
-        player_id = "local-player"
 
     all_games = []
     async with async_db_limiter:
