@@ -104,6 +104,8 @@ export interface BrowsableGame {
 
 export interface BrowsableGamesResponse {
     games: BrowsableGame[];
+    next_cursor?: string | null;
+    has_more?: boolean;
 }
 
 export interface WordItem {
