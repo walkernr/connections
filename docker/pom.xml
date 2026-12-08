@@ -23,8 +23,7 @@
 
 
     <modules>
-        <module>backend-docker</module>
-        <module>frontend-docker</module>
+        <module>app-docker</module>
     </modules>
 
     <build>

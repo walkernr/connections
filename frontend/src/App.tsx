@@ -19,6 +19,7 @@ import {
     createTheme,
 } from '@mui/material';
 import SettingsIcon from '@mui/icons-material/Settings';
+import LogoutIcon from '@mui/icons-material/Logout';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import PersonIcon from '@mui/icons-material/Person';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
@@ -35,6 +36,7 @@ import {
     formatModelName,
     formatThinkingLevel,
 } from './utils/formatting';
+import { getCsrfToken, setupAxiosCsrf } from './utils/auth';
 import { GoogleIcon } from './components/GoogleIcon';
 import { WordCard } from './components/WordCard';
 import { SolvedConnection } from './components/SolvedConnection';
@@ -42,6 +44,9 @@ import { GameEndScreen } from './components/GameEndScreen';
 import { PlayerStatsScreen } from './components/PlayerStatsScreen';
 import { SettingsDialog } from './components/SettingsDialog';
 import { GameBrowserScreen } from './components/GameBrowserScreen';
+import { LoginScreen } from './components/LoginScreen';
+
+setupAxiosCsrf();
 
 const theme = createTheme({
     palette: {
@@ -58,6 +63,12 @@ const theme = createTheme({
 });
 
 function App() {
+    const [authChecked, setAuthChecked] = useState<boolean>(false);
+    const [authRequired, setAuthRequired] = useState<boolean>(false);
+    const [authenticated, setAuthenticated] = useState<boolean>(false);
+    const [googleClientId, setGoogleClientId] = useState<string>('');
+    const [authError, setAuthError] = useState<string>('');
+
     const [gameState, setGameState] = useState<GameState | null>(null);
     const [fullGameSolution, setFullGameSolution] = useState<Game | null>(null);
     const [player, setPlayer] = useState<Player | null>(null);
@@ -95,13 +106,70 @@ function App() {
             });
             setPlayer(res.data);
         } catch (err) {
-            console.error('Failed to fetch player profile:', err);
+            if (axios.isAxiosError(err) && (err.response?.status === 401 || err.response?.status === 403)) {
+                setAuthenticated(false);
+                if (err.response.status === 403) {
+                    setAuthError(err.response.data?.detail || 'Your account is not authorized.');
+                }
+            } else {
+                console.error('Failed to fetch player profile:', err);
+            }
         }
     }, []);
 
     useEffect(() => {
-        fetchPlayer();
-    }, [fetchPlayer]);
+        const initAuth = async () => {
+            try {
+                const cfgRes = await axios.get<{ auth_required: boolean; google_client_id: string }>(
+                    `${API_BASE_URL}/auth/config`,
+                    { withCredentials: true }
+                );
+                setAuthRequired(cfgRes.data.auth_required);
+                setGoogleClientId(cfgRes.data.google_client_id || '');
+
+                if (!cfgRes.data.auth_required) {
+                    setAuthenticated(true);
+                    return;
+                }
+
+                try {
+                    await axios.get(`${API_BASE_URL}/auth/me`, { withCredentials: true });
+                    setAuthenticated(true);
+                } catch (meErr) {
+                    setAuthenticated(false);
+                    if (axios.isAxiosError(meErr) && meErr.response?.status === 403) {
+                        setAuthError(meErr.response.data?.detail || 'Your account is not authorized.');
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to initialize authentication:', err);
+                setAuthError('Unable to reach server. Please refresh.');
+            } finally {
+                setAuthChecked(true);
+            }
+        };
+        initAuth();
+    }, []);
+
+    useEffect(() => {
+        if (authChecked && authenticated) {
+            fetchPlayer();
+        }
+    }, [authChecked, authenticated, fetchPlayer]);
+
+    const handleLogout = async () => {
+        try {
+            await axios.post(`${API_BASE_URL}/auth/logout`, {}, { withCredentials: true });
+        } catch (err) {
+            console.error('Failed to sign out cleanly:', err);
+        } finally {
+            setGameState(null);
+            setFullGameSolution(null);
+            setPlayer(null);
+            setAuthenticated(false);
+            window.location.reload();
+        }
+    };
 
     const handleNewGame = useCallback(async () => {
         setLoading(true);
@@ -113,9 +181,14 @@ function App() {
         setSelectedWords([]);
 
         try {
+            const csrfToken = getCsrfToken();
+            const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+            if (csrfToken) {
+                headers['X-CSRF-Token'] = csrfToken;
+            }
             const response = await fetch(`${API_BASE_URL}/game/create`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers,
                 credentials: 'include',
                 body: JSON.stringify({
                     player_id: player?.player_id || 'local-player',
@@ -527,52 +600,77 @@ function App() {
         <ThemeProvider theme={theme}>
             <CssBaseline />
             <Container maxWidth="sm" sx={{ py: 2, position: 'relative' }}>
-                <Box sx={{ position: 'absolute', top: 16, right: 16, display: 'flex', gap: 1 }}>
-                    <IconButton onClick={() => setSettingsOpen(true)}>
-                        <SettingsIcon />
-                    </IconButton>
-                </Box>
+                {authChecked && authenticated && (
+                    <Box sx={{ position: 'absolute', top: 16, right: 16, display: 'flex', gap: 0.5 }}>
+                        <IconButton onClick={() => setSettingsOpen(true)} aria-label="Game Settings">
+                            <SettingsIcon />
+                        </IconButton>
+                        {authRequired && (
+                            <IconButton onClick={handleLogout} aria-label="Sign Out" title="Sign Out">
+                                <LogoutIcon />
+                            </IconButton>
+                        )}
+                    </Box>
+                )}
                 <Typography variant="h3" align="center" sx={{ mb: 2 }}>Connections</Typography>
 
-                <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
-                    <Tabs value={activeTab} onChange={(_, val) => setActiveTab(val)} centered>
-                        <Tab icon={<PlayArrowIcon />} label="Play Game" value="play" />
-                        <Tab icon={<PersonIcon />} label="Player Profile" value="stats" />
-                        <Tab icon={<TrendingUpIcon />} label="Game Archive" value="browse" />
-                    </Tabs>
-                </Box>
+                {!authChecked ? (
+                    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8, gap: 2 }}>
+                        <CircularProgress />
+                        <Typography color="text.secondary">Loading...</Typography>
+                    </Box>
+                ) : !authenticated ? (
+                    <LoginScreen
+                        googleClientId={googleClientId}
+                        initialError={authError}
+                        onAuthenticated={() => {
+                            setAuthError('');
+                            setAuthenticated(true);
+                        }}
+                    />
+                ) : (
+                    <>
+                        <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
+                            <Tabs value={activeTab} onChange={(_, val) => setActiveTab(val)} centered>
+                                <Tab icon={<PlayArrowIcon />} label="Play Game" value="play" />
+                                <Tab icon={<PersonIcon />} label="Player Profile" value="stats" />
+                                <Tab icon={<TrendingUpIcon />} label="Game Archive" value="browse" />
+                            </Tabs>
+                        </Box>
 
-                {activeTab === 'play' && renderGameContent()}
-                {activeTab === 'stats' && <PlayerStatsScreen player={player} />}
-                {activeTab === 'browse' && <GameBrowserScreen onPlayGame={handlePlayGame} />}
+                        {activeTab === 'play' && renderGameContent()}
+                        {activeTab === 'stats' && <PlayerStatsScreen player={player} />}
+                        {activeTab === 'browse' && <GameBrowserScreen onPlayGame={handlePlayGame} />}
 
-                <SettingsDialog
-                    open={settingsOpen}
-                    onClose={() => setSettingsOpen(false)}
-                    nConnections={nConnections}
-                    setNConnections={setNConnections}
-                    nEntries={nEntries}
-                    setNEntries={setNEntries}
-                    thinkingLevel={thinkingLevel}
-                    setThinkingLevel={setThinkingLevel}
-                    maxMistakes={maxMistakes}
-                    setMaxMistakes={setMaxMistakes}
-                    modelName={modelName}
-                    setModelName={setModelName}
-                    temperature={temperature}
-                    setTemperature={setTemperature}
-                    themeText={puzzleTheme}
-                    setThemeText={setPuzzleTheme}
-                    useGoogleSearch={useGoogleSearch}
-                    setUseGoogleSearch={setUseGoogleSearch}
-                />
-                <Snackbar
-                    open={feedback.open}
-                    autoHideDuration={2000}
-                    onClose={() => setFeedback({ ...feedback, open: false })}
-                    message={feedback.message}
-                    anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-                />
+                        <SettingsDialog
+                            open={settingsOpen}
+                            onClose={() => setSettingsOpen(false)}
+                            nConnections={nConnections}
+                            setNConnections={setNConnections}
+                            nEntries={nEntries}
+                            setNEntries={setNEntries}
+                            thinkingLevel={thinkingLevel}
+                            setThinkingLevel={setThinkingLevel}
+                            maxMistakes={maxMistakes}
+                            setMaxMistakes={setMaxMistakes}
+                            modelName={modelName}
+                            setModelName={setModelName}
+                            temperature={temperature}
+                            setTemperature={setTemperature}
+                            themeText={puzzleTheme}
+                            setThemeText={setPuzzleTheme}
+                            useGoogleSearch={useGoogleSearch}
+                            setUseGoogleSearch={setUseGoogleSearch}
+                        />
+                        <Snackbar
+                            open={feedback.open}
+                            autoHideDuration={2000}
+                            onClose={() => setFeedback({ ...feedback, open: false })}
+                            message={feedback.message}
+                            anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+                        />
+                    </>
+                )}
             </Container>
         </ThemeProvider>
     );

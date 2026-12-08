@@ -51,7 +51,7 @@ export const PlayerStatsScreen: React.FC<PlayerStatsProps> = ({ player }) => {
                             </Typography>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.5 }}>
                                 <Chip
-                                    label={player.player_id === 'local-player' ? 'Local Developer' : 'Authenticated via IAP'}
+                                    label={player.player_id === 'local-player' ? 'Local Developer' : 'Signed in with Google'}
                                     size="small"
                                     color={player.player_id === 'local-player' ? 'default' : 'primary'}
                                     variant="outlined"
