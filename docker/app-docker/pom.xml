@@ -45,10 +45,8 @@
             <id>gcp-build</id>
             <properties>
                 <docker.build.command.args>
-                    --cache-from type=registry,ref=us-central1-docker.pkg.dev/${env.GCLOUD_PROJECT}/connections-repo/connections-app-cache
-                    --cache-to type=registry,ref=us-central1-docker.pkg.dev/${env.GCLOUD_PROJECT}/connections-repo/connections-app-cache,mode=max
                     --tag us-central1-docker.pkg.dev/${env.GCLOUD_PROJECT}/connections-repo/connections-app:${docker.build.image.tag}
-                    --push
+                    --load
                     .
                 </docker.build.command.args>
             </properties>

@@ -12,8 +12,6 @@ This project is an implementation of the NYT Connections game, built with a Pyth
 - `docker/app-docker/`: Multi-stage `Dockerfile` bundling the React frontend and FastAPI backend into a single Cloud Run container.
 - `docker-compose.yaml`: Orchestrates the unified app container for local deployment.
 - `deploy.sh`: Idempotent GCP deployment script (single Cloud Run service + free domain mapping + Secret Manager session key).
-- `migrate_users.sh`: Idempotent migration script that copies existing IAP allowlisted users into Firestore (`config/auth`) and validates the result.
-- `teardown_legacy.sh`: Idempotent cleanup script to remove legacy Load Balancer, static IP, and VPC Connector resources.
 - `pom.xml`: Root Maven POM for building all modules.
 
 ## How to Run
@@ -103,13 +101,6 @@ This architecture runs at **~$0/month fixed cost** (no External Load Balancer or
 
 Authorized emails are stored in Firestore (`connections-sat` → collection `config` → document `auth` → field `allowed_emails`). Add or remove emails directly in the Firestore Console—changes take effect within 60 seconds with no redeploy.
 
-If migrating from the legacy IAP setup, run:
-
-```bash
-bash migrate_users.sh --dry-run   # preview discovered IAP users
-bash migrate_users.sh             # write & verify in Firestore config/auth
-```
-
 ### Deploying to GCP
 
 1. Configure `gcp.env` with `GCLOUD_PROJECT`, `GCP_REGION`, `ARTIFACT_REPO`, `CUSTOM_DOMAIN`, `GOOGLE_OAUTH_CLIENT_ID` (or existing `IAP_OAUTH_CLIENT_ID`), and `IAP_USER_EMAIL` (bootstrap owner email).
@@ -118,10 +109,4 @@ bash migrate_users.sh             # write & verify in Firestore config/auth
 
 ```bash
 bash deploy.sh
-```
-
-4. *(If migrating from the legacy Load Balancer setup)* After verifying your custom domain works on `connections-app`, delete the legacy networking resources:
-
-```bash
-bash teardown_legacy.sh
 ```

@@ -133,17 +133,19 @@ fi
 
 # --- Step 5: Build & Deploy Single Unified Cloud Run Service ---
 echo -e "\n${BLUE}STEP 5/6: Building and Deploying Unified Cloud Run Service...${NC}"
+IMAGE_URI="${GCP_REGION}-docker.pkg.dev/${GCLOUD_PROJECT}/${ARTIFACT_REPO}/${SERVICE_NAME}:latest"
 mvnd clean install -P gcp-build -pl docker/app-docker -am
+docker push "${IMAGE_URI}"
 
 BOOTSTRAP_ALLOWED_USERS="[]"
 if [ -n "${IAP_USER_EMAIL:-}" ]; then
   BOOTSTRAP_ALLOWED_USERS="[\"${IAP_USER_EMAIL}\"]"
 fi
 
-ENV_VARS="^@^DEPLOYMENT_ENV=gcp@GCLOUD_PROJECT=${GCLOUD_PROJECT}@GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}}@GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}@ALLOWED_HOSTS=[\"https://${CUSTOM_DOMAIN}\"]@ALLOWED_USERS=${BOOTSTRAP_ALLOWED_USERS}"
+ENV_VARS="^|^DEPLOYMENT_ENV=gcp|GCLOUD_PROJECT=${GCLOUD_PROJECT}|GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}}|GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}|ALLOWED_HOSTS=[\"https://${CUSTOM_DOMAIN}\"]|ALLOWED_USERS=${BOOTSTRAP_ALLOWED_USERS}"
 
 gcloud run deploy "${SERVICE_NAME}" \
-  --image="${GCP_REGION}-docker.pkg.dev/${GCLOUD_PROJECT}/${ARTIFACT_REPO}/${SERVICE_NAME}:latest" \
+  --image="${IMAGE_URI}" \
   --region="${GCP_REGION}" \
   --allow-unauthenticated \
   --ingress=all \
