@@ -15,6 +15,7 @@ from api.dependencies import (
     get_async_firestore_limiter,
     get_current_player_id,
     get_game_generator,
+    verify_csrf,
 )
 
 logger = logging.getLogger(__name__)
@@ -25,6 +26,7 @@ router = APIRouter(prefix="/game", tags=["Game"])
 async def create_game(
     payload: CreateGameRequest,
     player_id: str = Depends(get_current_player_id),
+    _: None = Depends(verify_csrf),
     game_generator: GameGenerator = Depends(get_game_generator),
 ) -> StreamingResponse:
     authenticated_payload = payload.model_copy(update={"player_id": player_id})
@@ -39,6 +41,8 @@ async def create_game(
 @router.post("/fetch", response_model=Game)
 async def fetch_game(
     payload: GameID,
+    _player_id: str = Depends(get_current_player_id),
+    _csrf: None = Depends(verify_csrf),
     async_db_client: AsyncClient = Depends(get_async_firestore_client),
     async_db_limiter: AsyncLimiter = Depends(get_async_firestore_limiter),
 ):

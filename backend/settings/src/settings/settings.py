@@ -48,6 +48,27 @@ class Settings(BaseSettings):
     MAX_MISTAKES: int = Field(
         4, description="The maximum number of mistakes allowed in a game"
     )
+    GOOGLE_OAUTH_CLIENT_ID: str = Field(
+        "", description="Google OAuth 2.0 Web Client ID for Sign-In"
+    )
+    SESSION_SECRET: str = Field(
+        "", description="Secret key used to sign session cookies"
+    )
+    SESSION_TTL_DAYS: int = Field(14, description="Session cookie lifetime in days")
+    ALLOWED_USERS: list[str] = Field(
+        default_factory=list,
+        description="Bootstrap/fallback list of allowlisted user emails",
+    )
+    ALLOWLIST_CACHE_TTL_SECONDS: int = Field(
+        60, description="Cache TTL in seconds for Firestore allowlist lookups"
+    )
+    STATIC_DIR: str = Field(
+        "", description="Optional directory path containing built frontend assets"
+    )
+    AUTH_REQUIRED: bool | None = Field(
+        None,
+        description="Override auth requirement; defaults to True when DEPLOYMENT_ENV is gcp",
+    )
 
 
 @lru_cache

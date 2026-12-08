@@ -1,18 +1,22 @@
 import logging
+import os
 from collections import deque
 from contextlib import asynccontextmanager
 from importlib.resources import as_file, files
+from pathlib import Path
 
 from aiolimiter import AsyncLimiter
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from google import genai
 from google.cloud.firestore import AsyncClient as FireStoreAsyncClient
 from google.cloud.firestore import Query
 from google.genai.types import HttpOptions, HttpRetryOptions
 from settings import get_settings
 
-from api.routers import game, player, session
+from api.auth import AllowlistManager, is_auth_required
+from api.routers import auth, game, player, session
 from api.utils import load_examples
 
 logging.basicConfig(
@@ -20,11 +24,33 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+_SECURITY_CSP = (
+    "default-src 'self'; "
+    "script-src 'self' https://accounts.google.com/gsi/client; "
+    "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com; "
+    "img-src 'self' data: https:; "
+    "frame-src https://accounts.google.com/gsi/; "
+    "connect-src 'self' https://accounts.google.com/gsi/; "
+    "object-src 'none'; "
+    "frame-ancestors 'none'; "
+    "base-uri 'self'"
+)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Starting: Initializing async client and limiter")
     settings = get_settings()
+    if is_auth_required(settings):
+        if not settings.GOOGLE_OAUTH_CLIENT_ID:
+            raise RuntimeError(
+                "GOOGLE_OAUTH_CLIENT_ID must be set when authentication is required."
+            )
+        if not settings.SESSION_SECRET or len(settings.SESSION_SECRET) < 32:
+            raise RuntimeError(
+                "SESSION_SECRET (at least 32 characters) must be set when authentication is required."
+            )
     app.state.async_genai_client = genai.Client(
         vertexai=True,
         project=settings.GCLOUD_PROJECT,
@@ -53,6 +79,17 @@ async def lifespan(app: FastAPI):
     app.state.async_firestore_limiter = AsyncLimiter(
         max_rate=settings.DB_ASYNC_RATE, time_period=settings.DB_ASYNC_PERIOD
     )
+    app.state.allowlist_manager = AllowlistManager(
+        async_db_client=app.state.async_firestore_client,
+        async_db_limiter=app.state.async_firestore_limiter,
+        bootstrap_emails=settings.ALLOWED_USERS,
+        cache_ttl_seconds=settings.ALLOWLIST_CACHE_TTL_SECONDS,
+    )
+    if is_auth_required(settings):
+        allowed = await app.state.allowlist_manager.get_allowed_emails(
+            force_refresh=True
+        )
+        logger.info(f"Loaded {len(allowed)} allowlisted user(s) for access control")
     logger.info("Initializing archive of example games")
     examples_resource = files("api.resources").joinpath("examples.json")
     with as_file(examples_resource) as examples_path:
@@ -110,16 +147,55 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.ALLOWED_HOSTS,
         allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "X-CSRF-Token"],
     )
+
+    @app.middleware("http")
+    async def add_security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault(
+            "Referrer-Policy", "strict-origin-when-cross-origin"
+        )
+        response.headers.setdefault(
+            "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+        )
+        response.headers.setdefault("Content-Security-Policy", _SECURITY_CSP)
+        if request.url.path.startswith("/api/"):
+            response.headers.setdefault("Cache-Control", "no-store")
+        return response
+
+    app.include_router(auth.router, prefix="/api")
     app.include_router(game.router, prefix="/api")
     app.include_router(player.router, prefix="/api")
     app.include_router(session.router, prefix="/api")
 
-    @app.get("/", tags=["Root"])
-    async def read_root():
-        return {"message": "Welcome to the Connections API"}
+    static_dir = Path(settings.STATIC_DIR).resolve() if settings.STATIC_DIR else None
+    index_html = static_dir / "index.html" if static_dir else None
+
+    if static_dir and index_html and index_html.is_file():
+        static_root_prefix = str(static_dir) + os.sep
+        logger.info(f"Serving frontend static files from {static_dir}")
+
+        @app.get("/", include_in_schema=False)
+        async def serve_spa_root():
+            return FileResponse(index_html, headers={"Cache-Control": "no-cache"})
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        async def serve_spa(full_path: str):
+            if full_path == "api" or full_path.startswith("api/"):
+                raise HTTPException(status_code=404, detail="Not Found")
+            candidate = (static_dir / full_path).resolve()
+            if str(candidate).startswith(static_root_prefix) and candidate.is_file():
+                return FileResponse(candidate)
+            return FileResponse(index_html, headers={"Cache-Control": "no-cache"})
+    else:
+
+        @app.get("/", tags=["Root"])
+        async def read_root():
+            return {"message": "Welcome to the Connections API"}
 
     return app
 

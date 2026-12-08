@@ -1,6 +1,6 @@
 import { Game, GameState } from '../types';
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const MODEL_DISPLAY_NAMES: Record<string, string> = {
     'gemini-4-hydrogen': 'Gemini 4 Hydrogen',

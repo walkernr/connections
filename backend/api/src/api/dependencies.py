@@ -1,19 +1,71 @@
+import hmac
 from collections import deque
 
 from aiolimiter import AsyncLimiter
-from fastapi import Depends, Request
+from fastapi import Depends, HTTPException, Request
 from generator.generator import GameGenerator
 from google.cloud.firestore import AsyncClient as FireStoreAsyncClient
 from google.genai.client import AsyncClient as GenAIAsyncClient
 from schemas.game import Game
 from session.session import Session
+from settings import get_settings
+
+from api.auth import (
+    CSRF_COOKIE_NAME,
+    CSRF_HEADER_NAME,
+    AllowlistManager,
+    get_session_cookie_name,
+    is_auth_required,
+    verify_session_token,
+)
 
 
-def get_current_player_id(request: Request) -> str:
-    iap_email = request.headers.get("x-goog-authenticated-user-email")
-    if iap_email:
-        return iap_email.split(":")[-1]
-    return "local-player"
+def get_allowlist_manager(request: Request) -> AllowlistManager:
+    return request.app.state.allowlist_manager
+
+
+def verify_csrf(request: Request) -> None:
+    settings = get_settings()
+    if not is_auth_required(settings):
+        return
+    if request.method.upper() not in ("POST", "PUT", "PATCH", "DELETE"):
+        return
+    cookie_token = request.cookies.get(CSRF_COOKIE_NAME, "")
+    header_token = request.headers.get(CSRF_HEADER_NAME, "")
+    if (
+        not cookie_token
+        or not header_token
+        or not hmac.compare_digest(cookie_token, header_token)
+    ):
+        raise HTTPException(status_code=403, detail="CSRF validation failed")
+
+
+async def get_current_player_id(
+    request: Request,
+    allowlist_manager: AllowlistManager = Depends(get_allowlist_manager),
+) -> str:
+    settings = get_settings()
+    cookie_name = get_session_cookie_name(settings)
+    session_token = request.cookies.get(cookie_name)
+
+    if not is_auth_required(settings):
+        if session_token and settings.SESSION_SECRET:
+            email = verify_session_token(session_token, settings.SESSION_SECRET)
+            if email:
+                return email
+        return "local-player"
+
+    if not session_token or not settings.SESSION_SECRET:
+        raise HTTPException(status_code=401, detail="Authentication required")
+
+    email = verify_session_token(session_token, settings.SESSION_SECRET)
+    if not email:
+        raise HTTPException(status_code=401, detail="Session expired or invalid")
+
+    if not await allowlist_manager.is_allowed(email):
+        raise HTTPException(status_code=403, detail="Account is not authorized")
+
+    return email
 
 
 def get_async_genai_client(request: Request) -> GenAIAsyncClient:
