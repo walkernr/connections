@@ -32,10 +32,16 @@ interface GameBrowserProps {
     onPlayGame: (gameId: string) => void;
 }
 
+const PAGE_SIZE = 20;
+
 export const GameBrowserScreen: React.FC<GameBrowserProps> = ({ onPlayGame }) => {
     const [games, setGames] = useState<BrowsableGame[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
+    const [loadingMore, setLoadingMore] = useState<boolean>(false);
     const [error, setError] = useState<string>('');
+    const [loadMoreError, setLoadMoreError] = useState<string>('');
+    const [nextCursor, setNextCursor] = useState<string | null>(null);
+    const [hasMore, setHasMore] = useState<boolean>(false);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
     const [modelFilter, setModelFilter] = useState<string>('all');
@@ -43,12 +49,18 @@ export const GameBrowserScreen: React.FC<GameBrowserProps> = ({ onPlayGame }) =>
     const fetchGames = useCallback(async () => {
         setLoading(true);
         setError('');
+        setLoadMoreError('');
         try {
             const response = await axios.get<BrowsableGamesResponse>(
                 `${API_BASE_URL}/game/browse`,
-                { withCredentials: true }
+                {
+                    params: { limit: PAGE_SIZE },
+                    withCredentials: true,
+                }
             );
             setGames(response.data.games || []);
+            setNextCursor(response.data.next_cursor ?? null);
+            setHasMore(Boolean(response.data.has_more && response.data.next_cursor));
         } catch (err) {
             console.error('Failed to fetch games:', err);
             setError('Failed to load games database.');
@@ -56,6 +68,34 @@ export const GameBrowserScreen: React.FC<GameBrowserProps> = ({ onPlayGame }) =>
             setLoading(false);
         }
     }, []);
+
+    const handleLoadMore = useCallback(async () => {
+        if (!nextCursor || loadingMore) return;
+        setLoadingMore(true);
+        setLoadMoreError('');
+        try {
+            const response = await axios.get<BrowsableGamesResponse>(
+                `${API_BASE_URL}/game/browse`,
+                {
+                    params: { limit: PAGE_SIZE, cursor: nextCursor },
+                    withCredentials: true,
+                }
+            );
+            const incoming = response.data.games || [];
+            setGames((prev) => {
+                const seen = new Set(prev.map((g) => g.game_id));
+                const deduped = incoming.filter((g) => !seen.has(g.game_id));
+                return [...prev, ...deduped];
+            });
+            setNextCursor(response.data.next_cursor ?? null);
+            setHasMore(Boolean(response.data.has_more && response.data.next_cursor));
+        } catch (err) {
+            console.error('Failed to load more games:', err);
+            setLoadMoreError('Failed to load more puzzles. Please try again.');
+        } finally {
+            setLoadingMore(false);
+        }
+    }, [nextCursor, loadingMore]);
 
     useEffect(() => {
         fetchGames();
@@ -205,19 +245,31 @@ export const GameBrowserScreen: React.FC<GameBrowserProps> = ({ onPlayGame }) =>
                             ))}
                         </Box>
                         <Typography variant="caption" color="text.secondary">
-                            {filteredGames.length} / {games.length} puzzles
+                            {filteredGames.length} / {games.length} loaded{hasMore ? '+' : ''}
                         </Typography>
                     </Box>
                 </Box>
 
                 {filteredGames.length === 0 ? (
                     <Box sx={{ p: 4, textAlign: 'center', bgcolor: 'background.paper', borderRadius: 3, border: '1px solid', borderColor: 'grey.800' }}>
-                        <Typography variant="subtitle1" sx={{ mb: 1 }}>No puzzles match your filters</Typography>
-                        {hasActiveFilters && (
-                            <Button variant="outlined" size="small" onClick={clearFilters}>
-                                Clear Filters
-                            </Button>
-                        )}
+                        <Typography variant="subtitle1" sx={{ mb: 1 }}>No loaded puzzles match your filters</Typography>
+                        <Box sx={{ display: 'flex', gap: 1.5, justifyContent: 'center', flexWrap: 'wrap' }}>
+                            {hasActiveFilters && (
+                                <Button variant="outlined" size="small" onClick={clearFilters}>
+                                    Clear Filters
+                                </Button>
+                            )}
+                            {hasMore && (
+                                <Button
+                                    variant="contained"
+                                    size="small"
+                                    onClick={handleLoadMore}
+                                    disabled={loadingMore}
+                                >
+                                    {loadingMore ? 'Loading...' : 'Load More Puzzles'}
+                                </Button>
+                            )}
+                        </Box>
                     </Box>
                 ) : (
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -319,6 +371,22 @@ export const GameBrowserScreen: React.FC<GameBrowserProps> = ({ onPlayGame }) =>
                                 </Card>
                             );
                         })}
+                        {loadMoreError && (
+                            <Alert severity="error">{loadMoreError}</Alert>
+                        )}
+                        {hasMore && (
+                            <Box sx={{ display: 'flex', justifyContent: 'center', pt: 1 }}>
+                                <Button
+                                    variant="outlined"
+                                    onClick={handleLoadMore}
+                                    disabled={loadingMore}
+                                    startIcon={loadingMore ? <CircularProgress size={16} color="inherit" /> : undefined}
+                                    sx={{ borderRadius: 2, fontWeight: 'bold', px: 3 }}
+                                >
+                                    {loadingMore ? 'Loading more puzzles...' : 'Load More Puzzles'}
+                                </Button>
+                            </Box>
+                        )}
                     </Box>
                 )}
             </Box>

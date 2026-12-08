@@ -1,10 +1,11 @@
 import logging
 
 from aiolimiter import AsyncLimiter
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import StreamingResponse
 from generator.generator import GameGenerator
 from google.cloud.firestore import AsyncClient
+from google.cloud.firestore import Query as FirestoreQuery
 from schemas.browse import BrowsableGame, BrowsableGames
 from schemas.game import CreateGameRequest, Game
 from schemas.game_state import GameState
@@ -51,32 +52,57 @@ async def fetch_game(
 
 @router.get("/browse", response_model=BrowsableGames)
 async def browse_games(
+    limit: int = Query(20, ge=1, le=100, description="Number of games per page"),
+    cursor: str | None = Query(
+        None, description="Timestamp cursor from previous page's next_cursor"
+    ),
     player_id: str = Depends(get_current_player_id),
     async_db_client: AsyncClient = Depends(get_async_firestore_client),
     async_db_limiter: AsyncLimiter = Depends(get_async_firestore_limiter),
 ):
+    query = async_db_client.collection("games").order_by(
+        "timestamp", direction=FirestoreQuery.DESCENDING
+    )
+    if cursor:
+        query = query.start_after({"timestamp": cursor})
+    query = query.limit(limit + 1)
 
-    all_games = []
+    fetched_games: list[dict] = []
     async with async_db_limiter:
-        async for g in async_db_client.collection("games").stream():
+        async for g in query.stream():
             g_dict = g.to_dict()
             if g_dict:
-                all_games.append(g_dict)
+                fetched_games.append(g_dict)
 
-    game_states = {}
-    async with async_db_limiter:
-        async for gs in (
+    has_more = len(fetched_games) > limit
+    page_games = fetched_games[:limit]
+    next_cursor = (
+        str(page_games[-1]["timestamp"])
+        if has_more and page_games and page_games[-1].get("timestamp")
+        else None
+    )
+
+    game_states: dict[str, dict] = {}
+    page_game_ids = [
+        g_dict["game_id"] for g_dict in page_games if g_dict.get("game_id")
+    ]
+    if page_game_ids:
+        state_refs = [
             async_db_client.collection("players")
             .document(player_id)
             .collection("games")
-            .stream()
-        ):
-            gs_dict = gs.to_dict()
-            if gs_dict and "game_id" in gs_dict:
-                game_states[gs_dict["game_id"]] = gs_dict
+            .document(game_id)
+            for game_id in page_game_ids
+        ]
+        async with async_db_limiter:
+            async for gs in async_db_client.get_all(state_refs):
+                if gs.exists:
+                    gs_dict = gs.to_dict()
+                    if gs_dict and "game_id" in gs_dict:
+                        game_states[gs_dict["game_id"]] = gs_dict
 
     browsable_games = []
-    for g_dict in all_games:
+    for g_dict in page_games:
         game_id = g_dict.get("game_id")
         if not game_id:
             continue
@@ -90,5 +116,8 @@ async def browse_games(
             logger.error(f"Failed to validate game or game state for ID {game_id}: {e}")
             continue
 
-    browsable_games.sort(key=lambda x: x.timestamp or "", reverse=True)
-    return BrowsableGames(games=browsable_games)
+    return BrowsableGames(
+        games=browsable_games,
+        next_cursor=next_cursor,
+        has_more=has_more,
+    )

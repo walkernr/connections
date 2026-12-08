@@ -30,6 +30,7 @@ GCP_REGION="${GCP_REGION:-us-central1}"
 ARTIFACT_REPO="${ARTIFACT_REPO:-connections-repo}"
 CUSTOM_DOMAIN="${CUSTOM_DOMAIN:-www.your-domain.com}"
 SERVICE_NAME="${SERVICE_NAME:-connections-app}"
+MAX_INSTANCES="${MAX_INSTANCES:-2}"
 BACKEND_SA_NAME="${BACKEND_SA_NAME:-connections-backend-sa}"
 SESSION_SECRET_NAME="${SESSION_SECRET_NAME:-connections-session-secret}"
 GOOGLE_OAUTH_CLIENT_ID="${GOOGLE_OAUTH_CLIENT_ID:-${IAP_OAUTH_CLIENT_ID:-}}"
@@ -149,6 +150,7 @@ gcloud run deploy "${SERVICE_NAME}" \
   --region="${GCP_REGION}" \
   --allow-unauthenticated \
   --ingress=all \
+  --max-instances="${MAX_INSTANCES}" \
   --service-account="${BACKEND_SERVICE_ACCOUNT}" \
   --set-secrets="SESSION_SECRET=${SESSION_SECRET_NAME}:latest" \
   --set-env-vars="${ENV_VARS}"

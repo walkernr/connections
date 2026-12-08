@@ -58,3 +58,9 @@ class BrowsableGame(GameGeneration):
 
 class BrowsableGames(BaseModel):
     games: list[BrowsableGame] = Field(..., description="The list of games")
+    next_cursor: str | None = Field(
+        None, description="Cursor timestamp to fetch the next page of games"
+    )
+    has_more: bool = Field(
+        False, description="True if more games exist beyond this page"
+    )
