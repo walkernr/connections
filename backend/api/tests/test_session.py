@@ -17,6 +17,7 @@ def _build_game() -> Game:
             TrueConnection(
                 difficulty="STRAIGHTFORWARD",
                 description="WET WEATHER",
+                explanation="All four are forms of precipitation.",
                 entries=["HAIL", "RAIN", "SLEET", "SNOW"],
             ),
             TrueConnection(
@@ -76,6 +77,7 @@ class TestSession(unittest.IsolatedAsyncioTestCase):
         )
         self.assertIsInstance(exact, TrueConnection)
         self.assertEqual(exact.difficulty.value, "STRAIGHTFORWARD")
+        self.assertEqual(exact.explanation, "All four are forms of precipitation.")
 
         one_away = self.session.check_match(
             self.game,
@@ -143,6 +145,11 @@ class TestSession(unittest.IsolatedAsyncioTestCase):
                 )
 
             self.assertTrue(self.game_state.won)
+            self.assertEqual(
+                self.game_state.true_connections[0].explanation,
+                "All four are forms of precipitation.",
+            )
+            self.assertIsNone(self.game_state.true_connections[1].explanation)
             self.assertEqual(len(self.game_state.guess_history), 5)
             self.assertEqual(self.player.games_won, 1)
             self.assertEqual(self.player.one_mistake, 1)

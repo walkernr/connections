@@ -47,7 +47,11 @@ export const difficultyEmojis: Record<string, string> = {
 	tricky: '🟪'
 };
 
-export const buildShareableResults = (gameState: GameState, fullGameSolution: Game): string => {
+export const buildShareableResults = (
+	gameState: GameState,
+	fullGameSolution: Game,
+	shareUrl?: string
+): string => {
 	const entryToDifficulty: Record<string, string> = {};
 	for (const conn of fullGameSolution.true_connections) {
 		const diff = conn.difficulty.toLowerCase();
@@ -70,6 +74,15 @@ export const buildShareableResults = (gameState: GameState, fullGameSolution: Ga
 
 	const title = gameState.theme ? `Connections — ${gameState.theme}` : 'Connections';
 	const meta = `${formatModelName(gameState.model_name)} | Thinking: ${formatThinkingLevel(gameState.model_thinking_level)} | Search: ${(gameState.use_google_search ?? false) ? 'On' : 'Off'}`;
+	const url =
+		shareUrl ??
+		(typeof window !== 'undefined' && gameState.game_id
+			? `${window.location.origin}/game/${gameState.game_id}`
+			: '');
 
-	return [title, meta, ...emojiRows].join('\n');
+	const lines = [title, meta, ...emojiRows];
+	if (url) {
+		lines.push('', url);
+	}
+	return lines.join('\n');
 };

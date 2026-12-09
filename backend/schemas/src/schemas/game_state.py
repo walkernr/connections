@@ -89,6 +89,9 @@ class ConnectionTurn(ConnectionTurnSubmission, TimeStamp):
     description: str | None = Field(
         None, description="The description of the match, if there was one"
     )
+    explanation: str | None = Field(
+        None, description="The explanation of the match, if there was one"
+    )
     one_away: bool = Field(
         False, description="Whether the submission was one away from a true connection"
     )

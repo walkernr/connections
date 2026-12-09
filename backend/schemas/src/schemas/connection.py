@@ -28,6 +28,10 @@ class TrueConnection(BaseConnection):
         ..., description="The difficulty of the true connection"
     )
     description: str = Field(..., description="The description of the true connection")
+    explanation: str | None = Field(
+        None,
+        description="A concise explanation of how the entries fit the connection",
+    )
 
     @staticmethod
     def from_nyt(example: dict) -> TrueConnection:

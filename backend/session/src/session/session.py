@@ -65,6 +65,7 @@ class Session:
                     entries=connection_turn.entries,
                     difficulty=connection_turn.difficulty,
                     description=connection_turn.description,
+                    explanation=connection_turn.explanation,
                 )
             )
             game_state.remaining_entries = list(
@@ -139,9 +140,13 @@ class Session:
 
     def get_entry_to_difficulty_description(
         self, game: Game
-    ) -> dict[str, tuple[str, str]]:
+    ) -> dict[str, tuple[str, str, str | None]]:
         return {
-            entry: (true_connection.difficulty, true_connection.description)
+            entry: (
+                true_connection.difficulty,
+                true_connection.description,
+                true_connection.explanation,
+            )
             for true_connection in game.true_connections
             for entry in true_connection.entries
         }
@@ -192,6 +197,7 @@ class Session:
                 entries=connection_turn_submission.entries,
                 difficulty=best_target[0],
                 description=best_target[1],
+                explanation=best_target[2],
             )
         elif best_score == game.n_entries - 1:
             return FalseConnection(
@@ -227,11 +233,13 @@ class Session:
             match = True
             difficulty = connection.difficulty
             description = connection.description
+            explanation = connection.explanation
             one_away = False
         else:
             match = False
             difficulty = None
             description = None
+            explanation = None
             one_away = connection.one_away
         turn = ConnectionTurn(
             player_id=game_state.player_id,
@@ -241,6 +249,7 @@ class Session:
             match=match,
             difficulty=difficulty,
             description=description,
+            explanation=explanation,
             one_away=one_away,
             repeat=repeat,
             invalid_length=invalid_length,
