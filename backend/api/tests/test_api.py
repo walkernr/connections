@@ -1,4 +1,6 @@
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -14,6 +16,7 @@ from api.dependencies import get_current_player_id, verify_csrf
 from api.routers.auth import GoogleLoginRequest, login_with_google
 from api.routers.game import browse_games
 from api.routers.session import start, submit_turn
+from api.webapp import build_csp_header
 from fastapi import HTTPException, Response
 from schemas.connection import TrueConnection
 from schemas.game import Game
@@ -347,6 +350,28 @@ class TestBrowsePagination(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(page2.has_more)
         self.assertIsNone(page2.next_cursor)
         self.assertEqual(db.get_all_requested_ids[1], ["g1"])
+
+
+class TestCspBuilder(unittest.TestCase):
+    def test_build_csp_header_hashes_inline_scripts_without_unsafe_inline(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            html_path = Path(tmpdir) / "index.html"
+            html_path.write_text(
+                "<!doctype html><html><body>"
+                '<script src="/_app/entry.js"></script>'
+                '<script>{__sveltekit_abc = {base: ""};}</script>'
+                "</body></html>",
+                encoding="utf-8",
+            )
+            csp = build_csp_header(html_path)
+            script_src = next(
+                part.strip()
+                for part in csp.split(";")
+                if part.strip().startswith("script-src")
+            )
+            self.assertIn("'sha256-", script_src)
+            self.assertNotIn("'unsafe-inline'", script_src)
+            self.assertIn("https://accounts.google.com/gsi/client", script_src)
 
 
 if __name__ == "__main__":

@@ -97,6 +97,7 @@
                                         <exclude>node_modules/**</exclude>
                                         <exclude>dist/**</exclude>
                                         <exclude>.vite/**</exclude>
+                                        <exclude>.svelte-kit/**</exclude>
                                     </excludes>
                                 </resource>
                             </resources>
