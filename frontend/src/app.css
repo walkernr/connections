@@ -1,0 +1,439 @@
+@import 'tailwindcss';
+
+/* Map Material 3 semantic CSS variables directly into Tailwind v4 theme utilities */
+@theme {
+	--color-surface: var(--md-sys-color-surface);
+	--color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+	--color-surface-container-low: var(--md-sys-color-surface-container-low);
+	--color-surface-container: var(--md-sys-color-surface-container);
+	--color-surface-container-high: var(--md-sys-color-surface-container-high);
+	--color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+
+	--color-on-surface: var(--md-sys-color-on-surface);
+	--color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+	--color-outline: var(--md-sys-color-outline);
+	--color-outline-variant: var(--md-sys-color-outline-variant);
+
+	--color-primary: var(--md-sys-color-primary);
+	--color-on-primary: var(--md-sys-color-on-primary);
+	--color-primary-container: var(--md-sys-color-primary-container);
+	--color-on-primary-container: var(--md-sys-color-on-primary-container);
+
+	--color-secondary: var(--md-sys-color-secondary);
+	--color-on-secondary: var(--md-sys-color-on-secondary);
+	--color-secondary-container: var(--md-sys-color-secondary-container);
+	--color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+
+	--color-tertiary: var(--md-sys-color-tertiary);
+	--color-on-tertiary: var(--md-sys-color-on-tertiary);
+	--color-tertiary-container: var(--md-sys-color-tertiary-container);
+	--color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+
+	--color-error: var(--md-sys-color-error);
+	--color-on-error: var(--md-sys-color-on-error);
+	--color-error-container: var(--md-sys-color-error-container);
+	--color-on-error-container: var(--md-sys-color-on-error-container);
+
+	--color-inverse-surface: var(--md-sys-color-inverse-surface);
+	--color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+
+	--color-diff-yellow-bg: var(--conn-diff-yellow-bg);
+	--color-diff-yellow-fg: var(--conn-diff-yellow-fg);
+	--color-diff-green-bg: var(--conn-diff-green-bg);
+	--color-diff-green-fg: var(--conn-diff-green-fg);
+	--color-diff-blue-bg: var(--conn-diff-blue-bg);
+	--color-diff-blue-fg: var(--conn-diff-blue-fg);
+	--color-diff-purple-bg: var(--conn-diff-purple-bg);
+	--color-diff-purple-fg: var(--conn-diff-purple-fg);
+
+	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================================================
+   Shared semantic tokens (Error & Inverse)
+   ============================================================================ */
+:root,
+[data-mode='light'] {
+	--md-sys-color-error: #ba1a1a;
+	--md-sys-color-on-error: #ffffff;
+	--md-sys-color-error-container: #ffdad6;
+	--md-sys-color-on-error-container: #410002;
+	--md-sys-color-inverse-surface: #322f35;
+	--md-sys-color-inverse-on-surface: #f5eff7;
+
+	color-scheme: light;
+}
+
+[data-mode='dark'] {
+	--md-sys-color-error: #ffb4ab;
+	--md-sys-color-on-error: #690005;
+	--md-sys-color-error-container: #93000a;
+	--md-sys-color-on-error-container: #ffdad6;
+	--md-sys-color-inverse-surface: #ece0e6;
+	--md-sys-color-inverse-on-surface: #21171c;
+
+	color-scheme: dark;
+}
+
+/* ============================================================================
+   1. Garnet (Default — Reddish-Purple, Mulberry & Rose-Stone)
+   ============================================================================ */
+:root,
+[data-palette='garnet'][data-mode='light'] {
+	--md-sys-color-surface: #fdf8fa;
+	--md-sys-color-surface-container-lowest: #ffffff;
+	--md-sys-color-surface-container-low: #f7eef2;
+	--md-sys-color-surface-container: #f2e5eb;
+	--md-sys-color-surface-container-high: #ecdce4;
+	--md-sys-color-surface-container-highest: #e5d3dc;
+	--md-sys-color-on-surface: #21171c;
+	--md-sys-color-on-surface-variant: #53414a;
+	--md-sys-color-outline: #85707b;
+	--md-sys-color-outline-variant: #d7c1cc;
+	--md-sys-color-primary: #8e2452;
+	--md-sys-color-on-primary: #ffffff;
+	--md-sys-color-primary-container: #ffd8e6;
+	--md-sys-color-on-primary-container: #3b061e;
+	--md-sys-color-secondary: #765463;
+	--md-sys-color-on-secondary: #ffffff;
+	--md-sys-color-secondary-container: #f6d8e5;
+	--md-sys-color-on-secondary-container: #2c1420;
+	--md-sys-color-tertiary: #7c563a;
+	--md-sys-color-on-tertiary: #ffffff;
+	--md-sys-color-tertiary-container: #ffdcc4;
+	--md-sys-color-on-tertiary-container: #2e1504;
+
+	/* Harmonized Connections Difficulties (Warm Mulberry / Rose-Stone) */
+	--conn-diff-yellow-bg: #f3dfa8;
+	--conn-diff-yellow-fg: #342705;
+	--conn-diff-green-bg: #cfe2c0;
+	--conn-diff-green-fg: #1c2d12;
+	--conn-diff-blue-bg: #cedbf0;
+	--conn-diff-blue-fg: #162640;
+	--conn-diff-purple-bg: #e6c8e4;
+	--conn-diff-purple-fg: #371636;
+}
+
+[data-palette='garnet'][data-mode='dark'] {
+	--md-sys-color-surface: #161013;
+	--md-sys-color-surface-container-lowest: #100b0e;
+	--md-sys-color-surface-container-low: #1f171b;
+	--md-sys-color-surface-container: #261c21;
+	--md-sys-color-surface-container-high: #30252b;
+	--md-sys-color-surface-container-highest: #3c2f36;
+	--md-sys-color-on-surface: #eee0e6;
+	--md-sys-color-on-surface-variant: #d5c0ca;
+	--md-sys-color-outline: #9e8a94;
+	--md-sys-color-outline-variant: #53414a;
+	--md-sys-color-primary: #f5a7c7;
+	--md-sys-color-on-primary: #550b2d;
+	--md-sys-color-primary-container: #721740;
+	--md-sys-color-on-primary-container: #ffd8e6;
+	--md-sys-color-secondary: #e4bccd;
+	--md-sys-color-on-secondary: #432735;
+	--md-sys-color-secondary-container: #5b3d4b;
+	--md-sys-color-on-secondary-container: #f6d8e5;
+	--md-sys-color-tertiary: #efb996;
+	--md-sys-color-on-tertiary: #482911;
+	--md-sys-color-tertiary-container: #623f25;
+	--md-sys-color-on-tertiary-container: #ffdcc4;
+
+	/* Harmonized Connections Difficulties (Deep Mulberry / Rose-Stone) */
+	--conn-diff-yellow-bg: #5c491d;
+	--conn-diff-yellow-fg: #fae8b6;
+	--conn-diff-green-bg: #2f4a28;
+	--conn-diff-green-fg: #d5ecc4;
+	--conn-diff-blue-bg: #293f60;
+	--conn-diff-blue-fg: #d6e3fa;
+	--conn-diff-purple-bg: #5a2b58;
+	--conn-diff-purple-fg: #f3d4f0;
+}
+
+/* ============================================================================
+   2. Terracotta (Warm Clay, Sand & Espresso)
+   ============================================================================ */
+[data-palette='terracotta'][data-mode='light'] {
+	--md-sys-color-surface: #fcf8f4;
+	--md-sys-color-surface-container-lowest: #ffffff;
+	--md-sys-color-surface-container-low: #f6f0ea;
+	--md-sys-color-surface-container: #f0e8e1;
+	--md-sys-color-surface-container-high: #eae0d8;
+	--md-sys-color-surface-container-highest: #e4d9cf;
+	--md-sys-color-on-surface: #211a16;
+	--md-sys-color-on-surface-variant: #52443c;
+	--md-sys-color-outline: #85746b;
+	--md-sys-color-outline-variant: #d6c3b8;
+	--md-sys-color-primary: #8e492c;
+	--md-sys-color-on-primary: #ffffff;
+	--md-sys-color-primary-container: #ffdbcc;
+	--md-sys-color-on-primary-container: #3a1404;
+	--md-sys-color-secondary: #765749;
+	--md-sys-color-on-secondary: #ffffff;
+	--md-sys-color-secondary-container: #f3dcd0;
+	--md-sys-color-on-secondary-container: #2b160d;
+	--md-sys-color-tertiary: #665f30;
+	--md-sys-color-on-tertiary: #ffffff;
+	--md-sys-color-tertiary-container: #eee5ab;
+	--md-sys-color-on-tertiary-container: #201c00;
+
+	/* Harmonized Connections Difficulties (Warm Clay, Ochre & Olive) */
+	--conn-diff-yellow-bg: #efe1a2;
+	--conn-diff-yellow-fg: #2e2503;
+	--conn-diff-green-bg: #d0dfc0;
+	--conn-diff-green-fg: #1c2b10;
+	--conn-diff-blue-bg: #cadbe6;
+	--conn-diff-blue-fg: #142733;
+	--conn-diff-purple-bg: #e2cbe0;
+	--conn-diff-purple-fg: #321930;
+}
+
+[data-palette='terracotta'][data-mode='dark'] {
+	--md-sys-color-surface: #161210;
+	--md-sys-color-surface-container-lowest: #100d0b;
+	--md-sys-color-surface-container-low: #1f1a17;
+	--md-sys-color-surface-container: #25201c;
+	--md-sys-color-surface-container-high: #302925;
+	--md-sys-color-surface-container-highest: #3b332e;
+	--md-sys-color-on-surface: #ede0d9;
+	--md-sys-color-on-surface-variant: #d5c3b9;
+	--md-sys-color-outline: #9e8d84;
+	--md-sys-color-outline-variant: #52443c;
+	--md-sys-color-primary: #f9b597;
+	--md-sys-color-on-primary: #52200a;
+	--md-sys-color-primary-container: #70341a;
+	--md-sys-color-on-primary-container: #ffdbcc;
+	--md-sys-color-secondary: #e5bfb0;
+	--md-sys-color-on-secondary: #432a1e;
+	--md-sys-color-secondary-container: #5c4034;
+	--md-sys-color-on-secondary-container: #ffdbcc;
+	--md-sys-color-tertiary: #d1c88f;
+	--md-sys-color-on-tertiary: #363007;
+	--md-sys-color-tertiary-container: #4d471c;
+	--md-sys-color-on-tertiary-container: #eee5ab;
+
+	/* Harmonized Connections Difficulties (Deep Ochre, Olive & Fig) */
+	--conn-diff-yellow-bg: #57481a;
+	--conn-diff-yellow-fg: #f6ebb4;
+	--conn-diff-green-bg: #344726;
+	--conn-diff-green-fg: #d9e9c7;
+	--conn-diff-blue-bg: #284152;
+	--conn-diff-blue-fg: #d3e5f2;
+	--conn-diff-purple-bg: #51314d;
+	--conn-diff-purple-fg: #eed6eb;
+}
+
+/* ============================================================================
+   3. Indigo (Calm Slate Blue & Cool Mist)
+   ============================================================================ */
+[data-palette='indigo'][data-mode='light'] {
+	--md-sys-color-surface: #f8f9fd;
+	--md-sys-color-surface-container-lowest: #ffffff;
+	--md-sys-color-surface-container-low: #f1f3f9;
+	--md-sys-color-surface-container: #ebeef5;
+	--md-sys-color-surface-container-high: #e4e8f1;
+	--md-sys-color-surface-container-highest: #dde2ec;
+	--md-sys-color-on-surface: #181b22;
+	--md-sys-color-on-surface-variant: #444752;
+	--md-sys-color-outline: #747783;
+	--md-sys-color-outline-variant: #c4c7d4;
+	--md-sys-color-primary: #395796;
+	--md-sys-color-on-primary: #ffffff;
+	--md-sys-color-primary-container: #d8e2ff;
+	--md-sys-color-on-primary-container: #071e4c;
+	--md-sys-color-secondary: #565e73;
+	--md-sys-color-on-secondary: #ffffff;
+	--md-sys-color-secondary-container: #dce2f6;
+	--md-sys-color-on-secondary-container: #141b2c;
+	--md-sys-color-tertiary: #6e5575;
+	--md-sys-color-on-tertiary: #ffffff;
+	--md-sys-color-tertiary-container: #f4dafc;
+	--md-sys-color-on-tertiary-container: #28132f;
+
+	/* Harmonized Connections Difficulties (Cool Mist, Cornflower & Iris) */
+	--conn-diff-yellow-bg: #efe3b0;
+	--conn-diff-yellow-fg: #2c2505;
+	--conn-diff-green-bg: #c9e4d2;
+	--conn-diff-green-fg: #102d1d;
+	--conn-diff-blue-bg: #c9dafc;
+	--conn-diff-blue-fg: #0b2252;
+	--conn-diff-purple-bg: #e3cff5;
+	--conn-diff-purple-fg: #2c1440;
+}
+
+[data-palette='indigo'][data-mode='dark'] {
+	--md-sys-color-surface: #111319;
+	--md-sys-color-surface-container-lowest: #0c0e13;
+	--md-sys-color-surface-container-low: #191c23;
+	--md-sys-color-surface-container: #1f222b;
+	--md-sys-color-surface-container-high: #292d37;
+	--md-sys-color-surface-container-highest: #343843;
+	--md-sys-color-on-surface: #e2e4ec;
+	--md-sys-color-on-surface-variant: #c3c6d4;
+	--md-sys-color-outline: #8d909e;
+	--md-sys-color-outline-variant: #434753;
+	--md-sys-color-primary: #adc6ff;
+	--md-sys-color-on-primary: #0a2a65;
+	--md-sys-color-primary-container: #22407c;
+	--md-sys-color-on-primary-container: #d8e2ff;
+	--md-sys-color-secondary: #bfc6dd;
+	--md-sys-color-on-secondary: #283043;
+	--md-sys-color-secondary-container: #3e465b;
+	--md-sys-color-on-secondary-container: #dce2f6;
+	--md-sys-color-tertiary: #dcbce2;
+	--md-sys-color-on-tertiary: #3d2844;
+	--md-sys-color-tertiary-container: #553e5c;
+	--md-sys-color-on-tertiary-container: #f4dafc;
+
+	/* Harmonized Connections Difficulties (Deep Slate, Pine & Twilight) */
+	--conn-diff-yellow-bg: #52461d;
+	--conn-diff-yellow-fg: #f5eab8;
+	--conn-diff-green-bg: #1f4a37;
+	--conn-diff-green-fg: #c9eedb;
+	--conn-diff-blue-bg: #244075;
+	--conn-diff-blue-fg: #d6e2ff;
+	--conn-diff-purple-bg: #4c3266;
+	--conn-diff-purple-fg: #ecd8fc;
+}
+
+/* ============================================================================
+   4. Sage (Eucalyptus & Warm Alabaster)
+   ============================================================================ */
+[data-palette='sage'][data-mode='light'] {
+	--md-sys-color-surface: #f8f9f5;
+	--md-sys-color-surface-container-lowest: #ffffff;
+	--md-sys-color-surface-container-low: #f2f4ee;
+	--md-sys-color-surface-container: #ecefe8;
+	--md-sys-color-surface-container-high: #e5e9e1;
+	--md-sys-color-surface-container-highest: #dfe4da;
+	--md-sys-color-on-surface: #191d19;
+	--md-sys-color-on-surface-variant: #424941;
+	--md-sys-color-outline: #727970;
+	--md-sys-color-outline-variant: #c4cbc0;
+	--md-sys-color-primary: #2b634b;
+	--md-sys-color-on-primary: #ffffff;
+	--md-sys-color-primary-container: #bcefd3;
+	--md-sys-color-on-primary-container: #073824;
+	--md-sys-color-secondary: #4a6357;
+	--md-sys-color-on-secondary: #ffffff;
+	--md-sys-color-secondary-container: #cfe8d9;
+	--md-sys-color-on-secondary-container: #0c2117;
+	--md-sys-color-tertiary: #3c6377;
+	--md-sys-color-on-tertiary: #ffffff;
+	--md-sys-color-tertiary-container: #d3e7f4;
+	--md-sys-color-on-tertiary-container: #0d2b3b;
+
+	/* Harmonized Connections Difficulties (Botanical Wheat, Eucalyptus & Thistle) */
+	--conn-diff-yellow-bg: #ede2ab;
+	--conn-diff-yellow-fg: #2b2504;
+	--conn-diff-green-bg: #c2e8ce;
+	--conn-diff-green-fg: #0a311e;
+	--conn-diff-blue-bg: #c7e0ef;
+	--conn-diff-blue-fg: #0e2a3b;
+	--conn-diff-purple-bg: #dfd0ea;
+	--conn-diff-purple-fg: #2b1938;
+}
+
+[data-palette='sage'][data-mode='dark'] {
+	--md-sys-color-surface: #111411;
+	--md-sys-color-surface-container-lowest: #0c0f0c;
+	--md-sys-color-surface-container-low: #181c18;
+	--md-sys-color-surface-container: #1e231e;
+	--md-sys-color-surface-container-high: #272d27;
+	--md-sys-color-surface-container-highest: #313831;
+	--md-sys-color-on-surface: #e3e6e0;
+	--md-sys-color-on-surface-variant: #c0c8bc;
+	--md-sys-color-outline: #8a9287;
+	--md-sys-color-outline-variant: #3e463d;
+	--md-sys-color-primary: #93d5b3;
+	--md-sys-color-on-primary: #003824;
+	--md-sys-color-primary-container: #134d36;
+	--md-sys-color-on-primary-container: #bcefd3;
+	--md-sys-color-secondary: #b3ccbd;
+	--md-sys-color-on-secondary: #1d352a;
+	--md-sys-color-secondary-container: #334b3f;
+	--md-sys-color-on-secondary-container: #cfe8d9;
+	--md-sys-color-tertiary: #a5cce0;
+	--md-sys-color-on-tertiary: #0c3345;
+	--md-sys-color-tertiary-container: #244a5d;
+	--md-sys-color-on-tertiary-container: #d3e7f4;
+
+	/* Harmonized Connections Difficulties (Deep Lichen, Forest & Thistle) */
+	--conn-diff-yellow-bg: #4f461c;
+	--conn-diff-yellow-fg: #f3e9b5;
+	--conn-diff-green-bg: #1b4b34;
+	--conn-diff-green-fg: #c6eed6;
+	--conn-diff-blue-bg: #214559;
+	--conn-diff-blue-fg: #cfe6f5;
+	--conn-diff-purple-bg: #473257;
+	--conn-diff-purple-fg: #ead9f5;
+}
+
+/* ============================================================================
+   Base Polish & Micro-interactions
+   ============================================================================ */
+html {
+	font-family: var(--font-sans);
+	background-color: var(--md-sys-color-surface);
+	color: var(--md-sys-color-on-surface);
+	transition:
+		background-color 220ms cubic-bezier(0.2, 0, 0, 1),
+		color 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes m3-shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	18% {
+		transform: translateX(-6px);
+	}
+	36% {
+		transform: translateX(6px);
+	}
+	54% {
+		transform: translateX(-4px);
+	}
+	72% {
+		transform: translateX(4px);
+	}
+	90% {
+		transform: translateX(-2px);
+	}
+}
+
+.animate-shake {
+	animation: m3-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Clean M3 Range Slider Styling */
+input[type='range'].m3-slider {
+	-webkit-appearance: none;
+	appearance: none;
+	height: 6px;
+	border-radius: 9999px;
+	background: var(--md-sys-color-surface-container-highest);
+	outline: none;
+}
+
+input[type='range'].m3-slider::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 9999px;
+	background: var(--md-sys-color-primary);
+	border: 3px solid var(--md-sys-color-surface-container-high);
+	cursor: pointer;
+	transition: transform 150ms ease;
+}
+
+input[type='range'].m3-slider:not(:disabled)::-webkit-slider-thumb:hover {
+	transform: scale(1.15);
+}
+
+input[type='range'].m3-slider:disabled::-webkit-slider-thumb {
+	background: var(--md-sys-color-outline);
+	cursor: not-allowed;
+}

@@ -1,7 +1,10 @@
+import base64
+import hashlib
 import logging
 import os
 from collections import deque
 from contextlib import asynccontextmanager
+from html.parser import HTMLParser
 from importlib.resources import as_file, files
 from pathlib import Path
 
@@ -24,18 +27,56 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-_SECURITY_CSP = (
-    "default-src 'self'; "
-    "script-src 'self' https://accounts.google.com/gsi/client; "
-    "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; "
-    "font-src 'self' https://fonts.gstatic.com; "
-    "img-src 'self' data: https:; "
-    "frame-src https://accounts.google.com/gsi/; "
-    "connect-src 'self' https://accounts.google.com/gsi/; "
-    "object-src 'none'; "
-    "frame-ancestors 'none'; "
-    "base-uri 'self'"
-)
+
+class _InlineScriptExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self._in_inline_script = False
+        self._buf: list[str] = []
+        self.scripts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]):
+        if tag.lower() == "script":
+            attr_names = {k.lower() for k, _ in attrs}
+            if "src" not in attr_names:
+                self._in_inline_script = True
+                self._buf = []
+
+    def handle_data(self, data: str):
+        if self._in_inline_script:
+            self._buf.append(data)
+
+    def handle_endtag(self, tag: str):
+        if tag.lower() == "script" and self._in_inline_script:
+            content = "".join(self._buf)
+            if content:
+                self.scripts.append(content)
+            self._in_inline_script = False
+            self._buf = []
+
+
+def build_csp_header(index_html: Path | None = None) -> str:
+    script_sources = ["'self'", "https://accounts.google.com/gsi/client"]
+    if index_html and index_html.is_file():
+        parser = _InlineScriptExtractor()
+        parser.feed(index_html.read_text(encoding="utf-8"))
+        for script_text in parser.scripts:
+            digest = hashlib.sha256(script_text.encode("utf-8")).digest()
+            b64_hash = base64.b64encode(digest).decode("ascii")
+            script_sources.append(f"'sha256-{b64_hash}'")
+
+    return (
+        "default-src 'self'; "
+        f"script-src {' '.join(script_sources)}; "
+        "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data: https:; "
+        "frame-src https://accounts.google.com/gsi/; "
+        "connect-src 'self' https://accounts.google.com/gsi/; "
+        "object-src 'none'; "
+        "frame-ancestors 'none'; "
+        "base-uri 'self'"
+    )
 
 
 @asynccontextmanager
@@ -151,6 +192,10 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type", "X-CSRF-Token"],
     )
 
+    static_dir = Path(settings.STATIC_DIR).resolve() if settings.STATIC_DIR else None
+    index_html = static_dir / "index.html" if static_dir else None
+    csp_header = build_csp_header(index_html)
+
     @app.middleware("http")
     async def add_security_headers(request: Request, call_next):
         response = await call_next(request)
@@ -162,7 +207,7 @@ def create_app() -> FastAPI:
         response.headers.setdefault(
             "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
         )
-        response.headers.setdefault("Content-Security-Policy", _SECURITY_CSP)
+        response.headers.setdefault("Content-Security-Policy", csp_header)
         if request.url.path.startswith("/api/"):
             response.headers.setdefault("Cache-Control", "no-store")
         return response
@@ -171,9 +216,6 @@ def create_app() -> FastAPI:
     app.include_router(game.router, prefix="/api")
     app.include_router(player.router, prefix="/api")
     app.include_router(session.router, prefix="/api")
-
-    static_dir = Path(settings.STATIC_DIR).resolve() if settings.STATIC_DIR else None
-    index_html = static_dir / "index.html" if static_dir else None
 
     if static_dir and index_html and index_html.is_file():
         static_root_prefix = str(static_dir) + os.sep
