@@ -100,6 +100,18 @@ class TestGameGenerator(unittest.TestCase):
         self.assertIn("### Recently Used Categories (Avoid Repeating)", si)
         self.assertEqual(si.count("- PLANETS"), 1)
         self.assertIn("- PASTA SHAPES", si)
+        self.assertIn("emitted before `entries`", si)
+        self.assertNotIn("**Transformations:**", si)
+        item_schema = cfg.response_schema.items
+        self.assertEqual(
+            item_schema.property_ordering,
+            ["difficulty", "description", "explanation", "entries"],
+        )
+        self.assertEqual(
+            item_schema.required,
+            ["difficulty", "description", "explanation", "entries"],
+        )
+        self.assertIn("explanation", item_schema.properties)
 
     def test_construct_generation_config_themed_without_search(self):
         req = CreateGameRequest(

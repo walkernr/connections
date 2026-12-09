@@ -1,6 +1,7 @@
 export interface TrueConnection {
 	difficulty: string;
 	description: string;
+	explanation?: string | null;
 	entries: string[];
 }
 
