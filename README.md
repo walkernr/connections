@@ -9,7 +9,7 @@ An AI-powered word-grouping puzzle game inspired by NYT Connections, built with 
 - **Gemini 4 Puzzle Generation:** Choose between Gemini 4 Hydrogen, Neon, and Carbon with configurable thinking levels (`LOW` / `MEDIUM` / `HIGH` / `XHIGH`), temperature, optional custom themes, and optional **Google Search grounding** for niche or current-event topics.
 - **Built-in Variety & Quality Controls:** Few-shot example sampling, soft creative seed-word sparks, a rolling Firestore taboo list of recent categories, and an `explanation`-before-`entries` structured output schema that doubles as tap-to-expand category explanations.
 - **Material 3 (Material You) UI:** Four tonal palettes (Garnet, Terracotta, Indigo, Sage) in Light and Dark modes, palette-harmonized difficulty colors, shareable spoiler-free emoji results with direct puzzle links, player stats, and a paginated puzzle archive.
-- **Low-Cost GCP Architecture (~$0/mo fixed):** Single scale-to-zero Cloud Run service serving both the static SvelteKit SPA and FastAPI API, authenticated via Google Sign-In (`google-auth`) and a Firestore email allowlist, with optional free Cloud Run custom domain mapping.
+- **Low-Cost GCP Architecture (~$0/mo fixed):** Single scale-to-zero Cloud Run service serving both the static SvelteKit SPA and FastAPI API, authenticated via Google Sign-In (`google-auth`) and a Firestore email allowlist, with in-app access requests, one-click admin approval, optional `ntfy.sh` / Discord / Slack push alerts, and optional free custom domain mapping.
 
 ## Project Structure
 
@@ -25,42 +25,69 @@ An AI-powered word-grouping puzzle game inspired by NYT Connections, built with 
 - `docker-compose.yaml`: Local container orchestration.
 - `deploy.sh`: Idempotent GCP deployment script.
 
+## Prerequisites
+
+- **Java (JDK 17+)** and **Apache Maven** (`mvn` or faster [`mvnd`](https://maven.apache.org/tools/mvn4.html))
+- **Docker** and **Docker Compose**
+- **Google Cloud CLI (`gcloud`)**
+- A **Google Cloud project** with billing enabled (required for Vertex AI, Cloud Run, and Artifact Registry)
+
 ## Local Development
-
-### Prerequisites
-
-- Java (JDK 17+) and Apache Maven (or `mvnd`)
-- Docker and Docker Compose
-- Google Cloud CLI (`gcloud`) with Vertex AI and Firestore enabled in your GCP project
-
-### Setup & Run
 
 1. **Configure Environment:**
 
-   Copy `.env.sample` to `.env` and set your `GCLOUD_PROJECT` (and Firestore database name if different from `connections-dev`):
+   Copy `.env.sample` to `.env` and set `GCLOUD_PROJECT` (and `DEV_FIREBASE_DB` — use `(default)` if you want to share your project's default free-tier Firestore database):
 
    ```bash
    cp .env.sample .env
    ```
 
-2. **Authenticate with Google Cloud:**
+2. **Authenticate & Create a Local Firestore Database (one-time):**
 
    ```bash
    gcloud auth application-default login
+   gcloud services enable aiplatform.googleapis.com firestore.googleapis.com --project=<your-gcp-project-id>
+   gcloud firestore databases create \
+     --database=connections-dev \
+     --location=nam5 \
+     --type=firestore-native \
+     --project=<your-gcp-project-id>
    ```
+
+   *(Skip the `databases create` step if you already have a `(default)` Firestore Native database and set `DEV_FIREBASE_DB=(default)` in `.env`.)*
 
    `docker-compose.yaml` mounts `${HOME}/.config/gcloud/application_default_credentials.json` automatically (override via `GOOGLE_ADC_PATH` in `.env` if needed).
 
 3. **Build and Run:**
 
    ```bash
-   mvnd clean install -pl docker/app-docker -am
+   mvnd clean install -pl docker/app-docker -am   # or `mvn ...`
    docker-compose up
    ```
 
 4. **Open the App:**
    - **Web App:** [http://localhost:5173](http://localhost:5173)
    - **API Docs:** [http://localhost:5173/docs](http://localhost:5173/docs)
+
+   In local mode (`DEPLOYMENT_ENV=local`), Google Sign-In is bypassed so you play immediately as `local-player`, and the in-app **Access Management** shield modal is enabled against your dev Firestore database for testing.
+
+## Running Tests & Checks
+
+- **Full Maven build + backend tests (wired into Habushu's `test` phase):**
+  ```bash
+  mvnd test
+  ```
+- **Backend tests & lint directly:**
+  ```bash
+  (cd backend/api && .venv/bin/pytest -v)
+  backend/api/.venv/bin/ruff check backend/ scripts/
+  ```
+- **Frontend type-check & production build:**
+  ```bash
+  pnpm --dir frontend install --frozen-lockfile
+  pnpm --dir frontend run check
+  pnpm --dir frontend run build
+  ```
 
 ## Example Puzzles & Seed Vocabulary
 
@@ -89,32 +116,58 @@ If you'd like to use a larger external archive (such as [Eyefyre/NYT-Connections
   If `backend/api/src/api/resources/examples.local.json` exists, it is automatically packaged into the container and loaded ahead of the bundled `examples.json` while remaining gitignored.
 - **Or point `EXAMPLES_PATH` directly at a file in `.env`** — the loader auto-detects both the native schema and Eyefyre's JSON format.
 
-## GCP Deployment (Single Cloud Run Service + Google Sign-In)
+## Self-Hosting on GCP (Cloud Run + Google Sign-In)
 
-### Architecture
+### Architecture & Cost Notes
 
-- A single **Cloud Run** service serving both the SvelteKit SPA (`/`) and FastAPI API (`/api/*`), scaling to zero when idle (`--max-instances` configurable in `.env`).
-- A dedicated **Backend Service Account** with least-privilege IAM roles for Vertex AI (`roles/aiplatform.user`), Firestore (`roles/datastore.user`), and the session signing secret (`roles/secretmanager.secretAccessor`).
-- **Google Sign-In** (Google Identity Services) verified server-side with `google-auth`, gated by a **Firestore allowlist** (`config/auth.allowed_emails`), using signed `HttpOnly` cookies (`__Host-connections_session`) and double-submit CSRF protection.
-- **Optional Custom Domain Mapping** with a free **Google-managed SSL certificate** (leave `CUSTOM_DOMAIN` blank in `.env` to use Cloud Run's default `*.run.app` URL).
+- **Fixed infrastructure (~$0/mo):** Single scale-to-zero **Cloud Run** service serving both the SvelteKit SPA (`/`) and FastAPI API (`/api/*`), Artifact Registry with an automated 3-version cleanup policy, Secret Manager for the session signing key, and optional free Cloud Run custom domain mapping with Google-managed SSL.
+- **Pay-as-you-go usage:** Vertex AI Gemini 4 tokens (plus optional Google Search grounding calls when enabled per puzzle). `MAX_INSTANCES` (default `2`) caps concurrent Cloud Run scaling.
+- **Security:** Dedicated backend Service Account with least-privilege IAM roles (`roles/aiplatform.user`, `roles/datastore.user`, `roles/secretmanager.secretAccessor`), Google Sign-In verified server-side via `google-auth`, signed `HttpOnly`/`Secure` `__Host-` session cookies, double-submit CSRF tokens, strict SHA-256 CSP, and a Firestore allowlist.
+
+### One-Time GCP Setup
+
+1. **Authenticate `gcloud` (with Owner/Editor access to your project):**
+   ```bash
+   gcloud auth login
+   gcloud config set project <your-gcp-project-id>
+   ```
+
+2. **Create a Production Firestore Database:**
+   ```bash
+   gcloud services enable firestore.googleapis.com --project=<your-gcp-project-id>
+   gcloud firestore databases create \
+     --database=connections-sat \
+     --location=nam5 \
+     --type=firestore-native \
+     --project=<your-gcp-project-id>
+   ```
+   *(Tip: to stay inside GCP's Always Free Firestore tier, you can create/use the `(default)` database and set `SAT_FIREBASE_DB=(default)` in `.env`.)*
+
+3. **Create a Google OAuth 2.0 Web Client (for Sign-In):**
+   - In **GCP Console → Google Auth Platform** (or *APIs & Services → OAuth consent screen*):
+     - Configure **Audience** as **External** and set Publishing status to **In production** (because the app only requests basic `openid`, `email`, and `profile` scopes, no Google app verification review is required).
+   - Under **Clients → Create client → Web application**:
+     - Under **Authorized JavaScript origins**, add your app origin (`https://www.your-domain.com`).
+     - *(If deploying without a custom domain, leave `CUSTOM_DOMAIN=` blank in `.env`, run `bash deploy.sh` once to get your assigned `https://<service>-<hash>-uc.a.run.app` URL, then paste that origin here.)*
+   - Copy the generated **Client ID** (`...apps.googleusercontent.com`) into `GOOGLE_OAUTH_CLIENT_ID` in `.env` — **no Client Secret is needed**.
+
+4. **Configure `.env`:**
+   Fill in the **GCP Cloud Run Deployment** section of `.env` (`GCLOUD_PROJECT`, `GCP_REGION`, `ARTIFACT_REPO`, `SERVICE_NAME`, `SAT_FIREBASE_DB`, `GOOGLE_OAUTH_CLIENT_ID`, `OWNER_EMAIL`, and optionally `CUSTOM_DOMAIN`, `ADMIN_EMAILS`, `ACCESS_REQUEST_WEBHOOK_URL`, and `ACCESS_REQUEST_WEBHOOK_TOKEN`).
+
+5. **Optional Custom Domain:**
+   If `CUSTOM_DOMAIN` is set in `.env`, verify domain ownership once (`gcloud domains verify your-domain.com --project=<your-gcp-project-id>`) and point your DNS `CNAME` record (e.g., `www`) to `ghs.googlehosted.com.`.
+
+6. **Deploy (Idempotent):**
+   ```bash
+   bash deploy.sh
+   ```
 
 ### Managing Authorized Users & Access Requests
 
 - **Request Access Flow:** Non-allowlisted visitors who sign in with Google see a verified **Request Access** card where they can submit an optional note. Requests are stored idempotently in Firestore (`access_requests/{email}`), preventing unauthenticated spam.
 - **In-App Admin Approval:** Admins (`ADMIN_EMAILS`, defaulting to `OWNER_EMAIL`) see a shield icon in the header with a pending-request badge to approve/deny requests or directly add/remove allowlisted emails without opening GCP Console.
-- **Instant Push Notifications (ntfy / Discord / Slack):** Set `ACCESS_REQUEST_WEBHOOK_URL` in `.env` (e.g., `https://ntfy.sh/<your-secret-topic>`, plus optional `ACCESS_REQUEST_WEBHOOK_TOKEN` for authenticated ntfy topics) to receive a push alert whenever a new request arrives.
+- **Instant Push Notifications (`ntfy` / Discord / Slack):** Set `ACCESS_REQUEST_WEBHOOK_URL` in `.env` (e.g., `https://ntfy.sh/<random-unguessable-topic>`, plus optional `ACCESS_REQUEST_WEBHOOK_TOKEN` for protected ntfy topics, which `deploy.sh` stores in Secret Manager) to get push alerts whenever a new request arrives.
 - **Firestore Console (optional):** Authorized emails live in `$SAT_FIREBASE_DB` → collection `config` → document `auth` → field `allowed_emails`.
-
-### Deploying
-
-1. Fill in the **GCP Cloud Run Deployment** section of `.env` (`GCLOUD_PROJECT`, `GCP_REGION`, `ARTIFACT_REPO`, `SERVICE_NAME`, `GOOGLE_OAUTH_CLIENT_ID`, `OWNER_EMAIL`, and optionally `CUSTOM_DOMAIN`, `ADMIN_EMAILS`, and `ACCESS_REQUEST_WEBHOOK_URL`).
-2. Add your app origin (`https://your-domain.com` or your `*.run.app` URL) to **Authorized JavaScript origins** on your Google OAuth 2.0 Web Client in GCP Console, and set the OAuth Consent Screen publishing status to **In production** (basic `email`/`profile` scopes require no Google review, letting your app's allowlist be the sole gatekeeper).
-3. If using a custom domain, verify domain ownership in GCP (`gcloud domains verify your-domain.com`) and point your DNS `CNAME` record to `ghs.googlehosted.com`.
-4. Run the idempotent deployment script:
-
-   ```bash
-   bash deploy.sh
-   ```
 
 ## License
 
