@@ -163,7 +163,7 @@ If you'd like to use a larger external archive (such as [Eyefyre/NYT-Connections
 
 - **Request Access Flow:** Non-allowlisted visitors who sign in with Google see a verified **Request Access** card where they can submit an optional note. Requests are stored idempotently in Firestore (`access_requests/{email}`), preventing unauthenticated spam.
 - **In-App Admin Approval:** Admins (`ADMIN_EMAILS`, defaulting to `OWNER_EMAIL`) see a shield icon in the header with a pending-request badge to approve/deny requests or directly add/remove allowlisted emails without opening GCP Console.
-- **Instant Push Notifications (`ntfy` / Discord / Slack):** Set `ACCESS_REQUEST_WEBHOOK_URL` in `.env` (e.g., `https://ntfy.sh/<random-unguessable-topic>`, plus optional `ACCESS_REQUEST_WEBHOOK_TOKEN` for protected ntfy topics, which `deploy.sh` stores in Secret Manager) to get push alerts whenever a new request arrives.
+- **Instant Push Notifications (Discord / Slack / `ntfy`):** Set `ACCESS_REQUEST_WEBHOOK_URL` in `.env` to a Discord webhook, Slack Incoming Webhook, or `ntfy` topic URL (plus optional `ACCESS_REQUEST_WEBHOOK_TOKEN`, stored in Secret Manager by `deploy.sh`). For Cloud Run, **Discord or Slack webhooks** are the most reliable free option — free-tier `ntfy.sh` accounts are still IP-rate-limited on shared Cloud Run egress IPs even with a token (paid `ntfy.sh` tiers or self-hosted `ntfy` avoid this).
 - **Firestore Console (optional):** Authorized emails live in `$SAT_FIREBASE_DB` → collection `config` → document `auth` → field `allowed_emails`.
 
 ## License

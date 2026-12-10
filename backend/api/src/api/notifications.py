@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import ipaddress
 import json
 import logging
 import socket
+import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 
@@ -123,6 +125,16 @@ def _send_webhook_sync(
                 f"Sent access request notification to {host} (HTTP {resp.status})"
             )
             return 200 <= resp.status < 300
+    except urllib.error.HTTPError as e:
+        body_preview = ""
+        with contextlib.suppress(OSError):
+            raw = e.read(300)
+            if raw:
+                body_preview = f" — {_strip_header_newlines(raw.decode('utf-8', errors='replace'))}"
+        logger.warning(
+            f"Failed to deliver access request notification to {host}: HTTP {e.code} {e.reason}{body_preview}"
+        )
+        return False
     except Exception as e:
         logger.warning(f"Failed to deliver access request notification to {host}: {e!r}")
         return False

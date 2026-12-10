@@ -188,7 +188,7 @@
 
 <div class="flex flex-col items-center py-10">
 	<div
-		class="w-full max-w-md rounded-[28px] border border-outline-variant bg-surface-container-low p-8 text-center"
+		class="w-full max-w-md rounded-[28px] border border-outline-variant/50 bg-surface-container-low px-6 py-8 text-center sm:p-9"
 	>
 		{#if unlistedAccount}
 			<div
@@ -323,7 +323,7 @@
 						class="h-7 w-7 animate-spin rounded-full border-3 border-primary border-t-transparent"
 					></span>
 				{:else}
-					<div bind:this={buttonEl}></div>
+					<div class="gsi-button-shell inline-flex items-center justify-center" bind:this={buttonEl}></div>
 				{/if}
 			</div>
 		{/if}

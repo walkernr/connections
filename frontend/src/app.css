@@ -443,6 +443,12 @@ html {
 	animation: m3-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
+/* Prevent Chromium from painting an opaque white box behind the cross-origin Google Sign-In iframe in dark mode */
+.gsi-button-shell,
+.gsi-button-shell iframe {
+	color-scheme: light !important;
+}
+
 /* Clean M3 Range Slider Styling */
 input[type='range'].m3-slider {
 	-webkit-appearance: none;

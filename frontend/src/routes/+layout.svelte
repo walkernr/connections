@@ -51,63 +51,61 @@
 
 <div class="min-h-screen bg-surface pb-12 text-on-surface">
 	<div class="mx-auto max-w-xl px-4">
-		<!-- Material 3 Header (inline bar on mobile, centered wordmark on sm+) -->
-		<header class="pt-5 pb-4 sm:relative sm:pt-6">
-			<div class="flex items-center justify-between gap-2 sm:block">
-				<!-- Wordmark -->
-				<div class="sm:text-center">
-					<a
-						href="/"
-						class="inline-block text-2xl font-extrabold tracking-tight text-on-surface no-underline sm:text-4xl"
-					>
-						Connections
-					</a>
-				</div>
-
-				<!-- Utility Controls -->
-				<div class="flex shrink-0 items-center gap-0.5 sm:absolute sm:top-5 sm:right-0">
-					<ThemePicker />
-					{#if authState.checked && authState.authenticated}
-						{#if authState.isAdmin}
-							<button
-								type="button"
-								onclick={() => (authState.adminDialogOpen = true)}
-								aria-label="Access Management"
-								title="Access Management"
-								class="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
-							>
-								<Icon name="shield" class="h-5 w-5" />
-								{#if authState.pendingAccessRequests > 0}
-									<span
-										class="absolute top-1 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-on-primary"
-									>
-										{authState.pendingAccessRequests}
-									</span>
-								{/if}
-							</button>
-						{/if}
+		<!-- Material 3 Header -->
+		<header class="pt-3 pb-4 sm:pt-4">
+			<!-- Utility Controls -->
+			<div class="relative flex items-center justify-end gap-0.5">
+				<ThemePicker />
+				{#if authState.checked && authState.authenticated}
+					{#if authState.isAdmin}
 						<button
 							type="button"
-							onclick={() => (settingsState.open = true)}
-							aria-label="Game Settings"
-							title="Game Settings"
+							onclick={() => (authState.adminDialogOpen = true)}
+							aria-label="Access Management"
+							title="Access Management"
+							class="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
+						>
+							<Icon name="shield" class="h-5 w-5" />
+							{#if authState.pendingAccessRequests > 0}
+								<span
+									class="absolute top-1 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-on-primary"
+								>
+									{authState.pendingAccessRequests}
+								</span>
+							{/if}
+						</button>
+					{/if}
+					<button
+						type="button"
+						onclick={() => (settingsState.open = true)}
+						aria-label="Game Settings"
+						title="Game Settings"
+						class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
+					>
+						<Icon name="settings" class="h-5 w-5" />
+					</button>
+					{#if authState.required}
+						<button
+							type="button"
+							onclick={() => authState.logout()}
+							aria-label="Sign Out"
+							title="Sign Out"
 							class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
 						>
-							<Icon name="settings" class="h-5 w-5" />
+							<Icon name="logout" class="h-5 w-5" />
 						</button>
-						{#if authState.required}
-							<button
-								type="button"
-								onclick={() => authState.logout()}
-								aria-label="Sign Out"
-								title="Sign Out"
-								class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
-							>
-								<Icon name="logout" class="h-5 w-5" />
-							</button>
-						{/if}
 					{/if}
-				</div>
+				{/if}
+			</div>
+
+			<!-- Centered Wordmark -->
+			<div class="mt-1 text-center">
+				<a
+					href="/"
+					class="inline-block text-3xl font-extrabold tracking-tight text-on-surface no-underline sm:text-4xl"
+				>
+					Connections
+				</a>
 			</div>
 
 			<!-- Centered Material 3 Segmented Navigation Tabs -->
