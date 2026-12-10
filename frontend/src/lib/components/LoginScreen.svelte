@@ -2,17 +2,7 @@
 	import { ApiError, apiRequest } from '#lib/api/client.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import { themeState } from '#lib/state/theme.svelte.ts';
-
-	interface GoogleCredentialResponse {
-		credential?: string;
-	}
-
-	interface AuthMePayload {
-		email: string;
-		auth_required: boolean;
-		is_admin?: boolean;
-		pending_access_requests?: number;
-	}
+	import type { AuthMePayload } from '#lib/types.ts';
 
 	interface UnlistedAccount {
 		email: string;
@@ -28,7 +18,7 @@
 	}: {
 		googleClientId: string;
 		initialError?: string;
-		onAuthenticated: (me?: AuthMePayload) => void;
+		onAuthenticated: (me?: AuthMePayload) => void | Promise<void>;
 	} = $props();
 
 	let buttonEl = $state<HTMLDivElement | null>(null);
@@ -36,6 +26,7 @@
 	let submitting = $state(false);
 	let requestingAccess = $state(false);
 	let error = $state('');
+	let infoMessage = $state('');
 	let note = $state('');
 	let unlistedAccount = $state<UnlistedAccount | null>(null);
 
@@ -45,7 +36,9 @@
 
 	$effect(() => {
 		if (!googleClientId) {
-			error = 'Google Sign-In is not configured on this server.';
+			if (!initialError) {
+				error = 'Google Sign-In is not configured on this server.';
+			}
 			return;
 		}
 		if (window.google?.accounts?.id) {
@@ -58,9 +51,16 @@
 		const onLoad = () => {
 			scriptReady = true;
 		};
+		const onError = () => {
+			error = 'Failed to load Google Sign-In. Please refresh and try again.';
+		};
 		if (existing) {
 			existing.addEventListener('load', onLoad);
-			return () => existing.removeEventListener('load', onLoad);
+			existing.addEventListener('error', onError);
+			return () => {
+				existing.removeEventListener('load', onLoad);
+				existing.removeEventListener('error', onError);
+			};
 		}
 		const script = document.createElement('script');
 		script.src = 'https://accounts.google.com/gsi/client';
@@ -68,7 +68,8 @@
 		script.defer = true;
 		script.onload = onLoad;
 		script.onerror = () => {
-			error = 'Failed to load Google Sign-In. Please refresh and try again.';
+			script.remove();
+			onError();
 		};
 		document.head.appendChild(script);
 		return () => {
@@ -90,19 +91,21 @@
 			return;
 		}
 
-		const handleCredential = async (response: GoogleCredentialResponse) => {
+		const handleCredential = async (response: { credential?: string }) => {
 			if (!response.credential) {
 				error = 'Google Sign-In did not return a credential.';
 				return;
 			}
 			submitting = true;
 			error = '';
+			infoMessage = '';
 			try {
 				const me = await apiRequest<AuthMePayload>('/auth/google', {
 					method: 'POST',
-					body: { credential: response.credential }
+					body: { credential: response.credential },
+					skipAuthNotify: true
 				});
-				onAuthenticated(me);
+				await onAuthenticated(me);
 			} catch (err: unknown) {
 				if (
 					err instanceof ApiError &&
@@ -130,6 +133,9 @@
 			}
 		};
 
+		const containerWidth = buttonEl.parentElement?.clientWidth || 280;
+		const buttonWidth = Math.max(200, Math.min(280, Math.floor(containerWidth - 8)));
+
 		buttonEl.replaceChildren();
 		window.google.accounts.id.initialize({
 			client_id: googleClientId,
@@ -139,7 +145,7 @@
 			theme: mode === 'dark' ? 'filled_black' : 'outline',
 			size: 'large',
 			shape: 'pill',
-			width: 280,
+			width: buttonWidth,
 			text: 'signin_with'
 		});
 	});
@@ -156,12 +162,14 @@
 					body: {
 						request_token: unlistedAccount.requestToken,
 						note: note.trim()
-					}
+					},
+					skipAuthNotify: true
 				}
 			);
 			if (res.status === 'already_approved') {
 				unlistedAccount = null;
 				error = '';
+				infoMessage = 'Your account is already approved! Sign in with Google below to start playing.';
 				return;
 			}
 			unlistedAccount = {
@@ -183,6 +191,7 @@
 		unlistedAccount = null;
 		note = '';
 		error = '';
+		infoMessage = '';
 	}
 </script>
 
@@ -201,7 +210,7 @@
 			</div>
 
 			{#if unlistedAccount.requestStatus === 'pending'}
-				<h2 class="text-2xl font-bold text-on-surface">Request Pending</h2>
+				<h1 class="text-2xl font-bold text-on-surface">Request Pending</h1>
 				<p class="mt-2 text-sm text-on-surface-variant">
 					Your access request for
 					<strong class="text-on-surface">{unlistedAccount.email}</strong>
@@ -218,7 +227,7 @@
 					</button>
 				</div>
 			{:else if unlistedAccount.requestStatus === 'denied'}
-				<h2 class="text-2xl font-bold text-on-surface">Access Not Approved</h2>
+				<h1 class="text-2xl font-bold text-on-surface">Access Not Approved</h1>
 				<p class="mt-2 text-sm text-on-surface-variant">
 					Access for <strong class="text-on-surface">{unlistedAccount.email}</strong> was not approved.
 					Reach out to the host if you think this was a mistake.
@@ -232,7 +241,7 @@
 					Use a Different Account
 				</button>
 			{:else}
-				<h2 class="text-2xl font-bold text-on-surface">Request Access</h2>
+				<h1 class="text-2xl font-bold text-on-surface">Request Access</h1>
 				<p class="mt-2 text-sm text-on-surface-variant">
 					Connections is invite-only. Request access for your verified Google account below.
 				</p>
@@ -268,7 +277,7 @@
 						onkeydown={(e) => {
 							if (e.key === 'Enter') handleRequestAccess();
 						}}
-						class="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none"
+						class="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/80 focus:border-primary focus:ring-2 focus:ring-primary/25 focus:outline-none"
 					/>
 				</div>
 
@@ -304,10 +313,18 @@
 				<Icon name="lock" class="h-7 w-7" />
 			</div>
 
-			<h2 class="text-2xl font-bold text-on-surface">Sign in to Connections</h2>
+			<h1 class="text-2xl font-bold text-on-surface">Sign in to Connections</h1>
 			<p class="mt-2 text-sm text-on-surface-variant">
 				Use your Google account to sign in or request invite access.
 			</p>
+
+			{#if infoMessage}
+				<div
+					class="mt-5 rounded-2xl bg-secondary-container px-4 py-3 text-left text-sm font-medium text-on-secondary-container"
+				>
+					{infoMessage}
+				</div>
+			{/if}
 
 			{#if error}
 				<div
@@ -323,7 +340,10 @@
 						class="h-7 w-7 animate-spin rounded-full border-3 border-primary border-t-transparent"
 					></span>
 				{:else}
-					<div class="gsi-button-shell inline-flex items-center justify-center" bind:this={buttonEl}></div>
+					<div
+						class="gsi-button-shell inline-flex items-center justify-center"
+						bind:this={buttonEl}
+					></div>
 				{/if}
 			</div>
 		{/if}

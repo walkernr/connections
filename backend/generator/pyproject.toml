@@ -6,15 +6,19 @@ build-backend = "setuptools.build_meta"
 name = "connections-generator"
 version = "1.0.0"
 description = "Module to generate Connections game puzzles."
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.13, <3.14"
 dependencies = [
-    "google-genai>=3.6.1",
     "aiolimiter>=1.3.0",
+    "google-cloud-firestore>=2.30.0",
+    "google-genai>=3.6.1",
     "connections-schemas",
+    "connections-settings",
 ]
 
 [tool.uv.sources]
 connections-schemas = { workspace = true }
+connections-settings = { workspace = true }
 
 [tool.setuptools.packages.find]
 where = ["src"]

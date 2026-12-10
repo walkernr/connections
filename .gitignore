@@ -14,10 +14,11 @@ __pycache__/
 *.py[cod]
 *$py.class
 .env
+.env.*
+!.env.sample
 gcp.env
-!/frontend/.env
-/dist/
-/build/
+dist/
+build/
 *.egg-info/
 venv/
 .venv/

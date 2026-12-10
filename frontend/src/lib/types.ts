@@ -1,3 +1,10 @@
+export interface AuthMePayload {
+	email: string;
+	auth_required: boolean;
+	is_admin?: boolean;
+	pending_access_requests?: number;
+}
+
 export interface TrueConnection {
 	difficulty: string;
 	description: string;
@@ -10,7 +17,7 @@ export interface FalseConnection {
 	one_away: boolean;
 }
 
-export interface Game {
+export interface CreatedGameSummary {
 	player_id: string;
 	game_id: string;
 	model_name: string;
@@ -20,10 +27,13 @@ export interface Game {
 	n_connections: number;
 	n_entries: number;
 	max_mistakes: number;
-	true_connections: TrueConnection[];
 	creation_tries: number;
 	theme?: string | null;
 	use_google_search?: boolean;
+}
+
+export interface Game extends CreatedGameSummary {
+	true_connections: TrueConnection[];
 }
 
 export interface GameState {
@@ -73,25 +83,13 @@ export interface Player {
 }
 
 export interface GameGenerationEvent {
-	type: string;
+	type: 'status' | 'retry' | 'result' | 'error' | string;
 	message?: string;
-	data?: Game;
+	data?: CreatedGameSummary;
 }
 
-export interface BrowsableGame {
+export interface BrowsableGame extends CreatedGameSummary {
 	timestamp: string;
-	player_id: string;
-	game_id: string;
-	model_name: string;
-	model_thinking_level: string;
-	model_generation_temperature: number;
-	max_creation_retries: number;
-	n_connections: number;
-	n_entries: number;
-	max_mistakes: number;
-	creation_tries: number;
-	theme?: string | null;
-	use_google_search?: boolean;
 	progress: {
 		started: boolean;
 		completed: boolean;
@@ -117,3 +115,4 @@ export interface WordItem {
 export type PaletteId = 'garnet' | 'terracotta' | 'indigo' | 'sage';
 export type ColorMode = 'dark' | 'light';
 export type StatusFilter = 'all' | 'unplayed' | 'in_progress' | 'won' | 'lost';
+export type ThinkingLevelOption = 'LOW' | 'MEDIUM' | 'HIGH' | 'XHIGH';

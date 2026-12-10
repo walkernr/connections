@@ -1,24 +1,34 @@
 import json
 import tempfile
 import unittest
+import urllib.error
+import urllib.request
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 from api.access_requests import AccessRequestManager
 from api.auth import (
-    CSRF_COOKIE_NAME,
     CSRF_HEADER_NAME,
+    PROD_CSRF_COOKIE_NAME,
     PROD_SESSION_COOKIE_NAME,
     AllowlistManager,
     GoogleIdentity,
     create_access_request_token,
     create_session_token,
+    is_auth_required,
+    is_secure_cookie_env,
     verify_access_request_token,
     verify_session_token,
 )
 from api.dependencies import get_current_player_id, require_admin, verify_csrf
-from api.notifications import validate_webhook_url
+from api.notifications import (
+    _NoRedirectHandler,
+    _send_webhook_sync,
+    validate_webhook_url,
+)
+from api.rate_limit import ConcurrentUserGuard, SlidingWindowRateLimiter
 from api.routers.admin import (
     AdminEmailAction,
     approve_access,
@@ -32,15 +42,21 @@ from api.routers.auth import (
     login_with_google,
     request_access,
 )
-from api.routers.game import browse_games
+from api.routers.game import browse_games, fetch_game
 from api.routers.session import start, submit_turn
-from api.webapp import build_csp_header
+from api.webapp import build_csp_header, create_app
 from fastapi import HTTPException, Response
 from fastapi.responses import JSONResponse
+from fastapi.testclient import TestClient
+from google.api_core.exceptions import AlreadyExists
 from google.cloud.firestore import ArrayRemove, ArrayUnion
+from pydantic import ValidationError
 from schemas.connection import TrueConnection
+from schemas.exceptions import DocumentNotFoundError
 from schemas.game import Game
 from schemas.game_state import ConnectionTurnSubmission, GameState, GameStateID
+from schemas.id import GameID
+from schemas.timestamp import TimeStamp
 from settings.settings import Settings
 
 TEST_SECRET = "a" * 64
@@ -70,15 +86,17 @@ class _FakeFirestore:
         return _FakeDoc(self._exists, {"allowed_emails": self._allowed})
 
 
-class TestSessionTokens(unittest.TestCase):
+class TestSessionTokensAndSecurityPrimitives(unittest.TestCase):
     def test_create_and_verify_session_token(self):
         token = create_session_token("Alice@Example.com ", TEST_SECRET, ttl_seconds=300)
         self.assertEqual(verify_session_token(token, TEST_SECRET), "alice@example.com")
 
-    def test_tampered_or_expired_token_rejected(self):
+    def test_tampered_expired_and_non_ascii_tokens_rejected_cleanly(self):
         token = create_session_token("alice@example.com", TEST_SECRET, ttl_seconds=300)
         self.assertIsNone(verify_session_token(token + "x", TEST_SECRET))
         self.assertIsNone(verify_session_token(token, "b" * 64))
+        self.assertIsNone(verify_session_token("héllo.wörld", TEST_SECRET))
+        self.assertIsNone(verify_access_request_token("req.héllo.wörld", TEST_SECRET))
 
         expired = create_session_token("alice@example.com", TEST_SECRET, ttl_seconds=-1)
         self.assertIsNone(verify_session_token(expired, TEST_SECRET))
@@ -87,15 +105,36 @@ class TestSessionTokens(unittest.TestCase):
         req_tok = create_access_request_token(
             "NewUser@Example.com", "New User", TEST_SECRET, ttl_seconds=300
         )
-        # Valid as an access-request token
         identity = verify_access_request_token(req_tok, TEST_SECRET)
         self.assertEqual(identity, GoogleIdentity("newuser@example.com", "New User"))
-        # Strictly rejected as a session token
         self.assertIsNone(verify_session_token(req_tok, TEST_SECRET))
 
-        # Session token strictly rejected as an access-request token
         sess_tok = create_session_token("alice@example.com", TEST_SECRET, ttl_seconds=300)
         self.assertIsNone(verify_access_request_token(sess_tok, TEST_SECRET))
+
+    def test_fail_closed_auth_and_cookie_defaults(self):
+        for env in ("gcp", "GCP", "production", "staging", "custom"):
+            s = Settings(_env_file=None, DEPLOYMENT_ENV=env, GCLOUD_PROJECT="p")
+            self.assertTrue(is_auth_required(s))
+            self.assertTrue(is_secure_cookie_env(s))
+
+        local = Settings(_env_file=None, DEPLOYMENT_ENV="local", GCLOUD_PROJECT="p")
+        self.assertFalse(is_auth_required(local))
+        self.assertFalse(is_secure_cookie_env(local))
+
+    def test_game_id_blocks_path_traversal_and_fixed_width_timestamps(self):
+        for bad in ("", "a/b", "../secret", "__name__", "has space", "bad\\id"):
+            with self.assertRaises(ValidationError):
+                GameID(game_id=bad)
+
+        ts_zero = TimeStamp(timestamp=datetime(2026, 12, 10, 10, 0, 0, 0, tzinfo=UTC))
+        ts_micro = TimeStamp(
+            timestamp=datetime(2026, 12, 10, 10, 0, 0, 123456, tzinfo=UTC)
+        )
+        s_zero = ts_zero.model_dump(mode="json")["timestamp"]
+        s_micro = ts_micro.model_dump(mode="json")["timestamp"]
+        self.assertEqual(s_zero, "2026-12-10T10:00:00.000000Z")
+        self.assertLess(s_zero, s_micro)
 
 
 class TestApiAuth(unittest.IsolatedAsyncioTestCase):
@@ -106,6 +145,7 @@ class TestApiAuth(unittest.IsolatedAsyncioTestCase):
             GCLOUD_PROJECT="test-project",
             GOOGLE_OAUTH_CLIENT_ID="test-client.apps.googleusercontent.com",
             SESSION_SECRET=TEST_SECRET,
+            ALLOWED_HOSTS=["https://connections.example.com"],
         )
 
     def _local_settings(self) -> Settings:
@@ -124,12 +164,10 @@ class TestApiAuth(unittest.IsolatedAsyncioTestCase):
             player_id = await get_current_player_id(req, allowlist_manager=allowlist)
         self.assertEqual(player_id, "local-player")
 
-    async def test_prod_mode_requires_valid_cookie_and_allowlist(self):
+    async def test_prod_mode_requires_valid_cookie_allowlist_and_unrevoked_session(self):
         settings = self._prod_settings()
-        allowlist = AllowlistManager(
-            _FakeFirestore(["alice@example.com"]),
-            async_db_limiter=None,
-        )
+        db = _InMemoryFirestore(["alice@example.com"])
+        allowlist = AllowlistManager(db, async_db_limiter=None)
         valid_token = create_session_token(
             "alice@example.com", TEST_SECRET, ttl_seconds=300
         )
@@ -138,21 +176,27 @@ class TestApiAuth(unittest.IsolatedAsyncioTestCase):
         )
 
         with patch("api.dependencies.get_settings", return_value=settings):
-            # Missing cookie -> 401
             with self.assertRaises(HTTPException) as ctx:
                 await get_current_player_id(
                     SimpleNamespace(cookies={}), allowlist_manager=allowlist
                 )
             self.assertEqual(ctx.exception.status_code, 401)
 
-            # Valid cookie + allowlisted -> succeeds
             email = await get_current_player_id(
                 SimpleNamespace(cookies={PROD_SESSION_COOKIE_NAME: valid_token}),
                 allowlist_manager=allowlist,
             )
             self.assertEqual(email, "alice@example.com")
 
-            # Valid cookie + NOT allowlisted -> 403 fail closed
+            # Revoking sessions immediately invalidates previously issued tokens
+            await allowlist.revoke_user_sessions("alice@example.com")
+            with self.assertRaises(HTTPException) as ctx:
+                await get_current_player_id(
+                    SimpleNamespace(cookies={PROD_SESSION_COOKIE_NAME: valid_token}),
+                    allowlist_manager=allowlist,
+                )
+            self.assertEqual(ctx.exception.status_code, 401)
+
             with self.assertRaises(HTTPException) as ctx:
                 await get_current_player_id(
                     SimpleNamespace(cookies={PROD_SESSION_COOKIE_NAME: blocked_token}),
@@ -160,27 +204,29 @@ class TestApiAuth(unittest.IsolatedAsyncioTestCase):
                 )
             self.assertEqual(ctx.exception.status_code, 403)
 
-    def test_verify_csrf_in_prod_mode(self):
+    def test_verify_csrf_in_prod_mode_uses_host_cookie_and_handles_non_ascii(self):
         settings = self._prod_settings()
         with patch("api.dependencies.get_settings", return_value=settings):
-            # Valid double-submit token passes
             verify_csrf(
                 SimpleNamespace(
                     method="POST",
-                    cookies={CSRF_COOKIE_NAME: "tok123"},
+                    cookies={PROD_CSRF_COOKIE_NAME: "tok123"},
                     headers={CSRF_HEADER_NAME: "tok123"},
                 )
             )
-            # Mismatched header fails with 403
-            with self.assertRaises(HTTPException) as ctx:
-                verify_csrf(
-                    SimpleNamespace(
-                        method="POST",
-                        cookies={CSRF_COOKIE_NAME: "tok123"},
-                        headers={CSRF_HEADER_NAME: "wrong"},
+            for bad_headers in (
+                {CSRF_HEADER_NAME: "wrong"},
+                {CSRF_HEADER_NAME: "tök123"},
+            ):
+                with self.assertRaises(HTTPException) as ctx:
+                    verify_csrf(
+                        SimpleNamespace(
+                            method="POST",
+                            cookies={PROD_CSRF_COOKIE_NAME: "tok123"},
+                            headers=bad_headers,
+                        )
                     )
-                )
-            self.assertEqual(ctx.exception.status_code, 403)
+                self.assertEqual(ctx.exception.status_code, 403)
 
     async def test_google_login_sets_hardened_cookies_and_blocks_unauthorized(self):
         settings = self._prod_settings()
@@ -201,7 +247,7 @@ class TestApiAuth(unittest.IsolatedAsyncioTestCase):
         ):
             resp = Response()
             result = await login_with_google(
-                GoogleLoginRequest(credential="fake-jwt"),
+                GoogleLoginRequest(credential="a.b.c"),
                 response=resp,
                 allowlist_manager=allowlist,
                 access_request_manager=req_manager,
@@ -214,7 +260,12 @@ class TestApiAuth(unittest.IsolatedAsyncioTestCase):
                     for c in set_cookies
                 )
             )
-            self.assertTrue(any(CSRF_COOKIE_NAME in c for c in set_cookies))
+            self.assertTrue(
+                any(
+                    PROD_CSRF_COOKIE_NAME in c and "Secure" in c
+                    for c in set_cookies
+                )
+            )
 
         with (
             patch("api.routers.auth.get_settings", return_value=settings),
@@ -226,7 +277,7 @@ class TestApiAuth(unittest.IsolatedAsyncioTestCase):
             ),
         ):
             denied = await login_with_google(
-                GoogleLoginRequest(credential="fake-jwt"),
+                GoogleLoginRequest(credential="a.b.c"),
                 response=Response(),
                 allowlist_manager=allowlist,
                 access_request_manager=req_manager,
@@ -264,6 +315,84 @@ class TestApiAuth(unittest.IsolatedAsyncioTestCase):
         )
         called_submit = mock_session.submit_turn.call_args.args[0]
         self.assertEqual(called_submit.player_id, "alice@example.com")
+
+    async def test_fetch_game_blocks_premature_solution_and_masks_creator(self):
+        in_progress = GameState(
+            player_id="alice@example.com",
+            game_id="g1",
+            remaining_entries=["A", "B", "C", "D"],
+            won=False,
+            lost=False,
+        )
+        finished = GameState(
+            player_id="alice@example.com",
+            game_id="g1",
+            remaining_entries=[],
+            won=True,
+            lost=False,
+        )
+        sample_game = Game(
+            player_id="creator@example.com",
+            game_id="g1",
+            true_connections=[
+                TrueConnection(
+                    difficulty="STRAIGHTFORWARD",
+                    description="D1",
+                    entries=["A", "B", "C", "D"],
+                )
+            ],
+        )
+
+        # Unstarted -> 403
+        with (
+            patch(
+                "schemas.game_state.GameState.from_db",
+                new=AsyncMock(side_effect=DocumentNotFoundError("not started")),
+            ),
+            self.assertRaises(HTTPException) as ctx,
+        ):
+            await fetch_game(
+                GameID(game_id="g1"),
+                player_id="alice@example.com",
+                async_db_client=None,
+                async_db_limiter=None,
+            )
+        self.assertEqual(ctx.exception.status_code, 403)
+
+        # In progress -> 403
+        with (
+            patch(
+                "schemas.game_state.GameState.from_db",
+                new=AsyncMock(return_value=in_progress),
+            ),
+            self.assertRaises(HTTPException) as ctx,
+        ):
+            await fetch_game(
+                GameID(game_id="g1"),
+                player_id="alice@example.com",
+                async_db_client=None,
+                async_db_limiter=None,
+            )
+        self.assertEqual(ctx.exception.status_code, 403)
+
+        # Completed -> 200 with masked creator email
+        with (
+            patch(
+                "schemas.game_state.GameState.from_db",
+                new=AsyncMock(return_value=finished),
+            ),
+            patch(
+                "schemas.game.Game.from_db",
+                new=AsyncMock(return_value=sample_game),
+            ),
+        ):
+            result = await fetch_game(
+                GameID(game_id="g1"),
+                player_id="alice@example.com",
+                async_db_client=None,
+                async_db_limiter=None,
+            )
+        self.assertEqual(result.player_id, "creator")
 
 
 class _NoopLimiter:
@@ -353,11 +482,11 @@ class TestBrowsePagination(unittest.IsolatedAsyncioTestCase):
         g["timestamp"] = ts
         return g
 
-    async def test_browse_games_cursor_pagination_and_batched_states(self):
+    async def test_browse_games_cursor_pagination_masked_creator_and_invalid_cursor(self):
         games = [
-            self._sample_game_dict("g1", "2026-12-01T10:00:00+00:00"),
-            self._sample_game_dict("g2", "2026-12-02T10:00:00+00:00"),
-            self._sample_game_dict("g3", "2026-12-03T10:00:00+00:00"),
+            self._sample_game_dict("g1", "2026-12-01T10:00:00.000000Z"),
+            self._sample_game_dict("g2", "2026-12-02T10:00:00.000000Z"),
+            self._sample_game_dict("g3", "2026-12-03T10:00:00.000000Z"),
         ]
         state_g3 = GameState(
             player_id="alice@example.com",
@@ -378,8 +507,9 @@ class TestBrowsePagination(unittest.IsolatedAsyncioTestCase):
             async_db_limiter=limiter,
         )
         self.assertEqual([g.game_id for g in page1.games], ["g3", "g2"])
+        self.assertEqual(page1.games[0].player_id, "alice")
         self.assertTrue(page1.has_more)
-        self.assertEqual(page1.next_cursor, "2026-12-02T10:00:00+00:00")
+        self.assertEqual(page1.next_cursor, "2026-12-02T10:00:00.000000Z")
         self.assertTrue(page1.games[0].progress.won)
         self.assertFalse(page1.games[1].progress.started)
         self.assertEqual(db.get_all_requested_ids[0], ["g3", "g2"])
@@ -396,9 +526,19 @@ class TestBrowsePagination(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(page2.next_cursor)
         self.assertEqual(db.get_all_requested_ids[1], ["g1"])
 
+        with self.assertRaises(HTTPException) as ctx:
+            await browse_games(
+                limit=2,
+                cursor="not-a-timestamp",
+                player_id="alice@example.com",
+                async_db_client=db,
+                async_db_limiter=limiter,
+            )
+        self.assertEqual(ctx.exception.status_code, 400)
 
-class TestCspBuilder(unittest.TestCase):
-    def test_build_csp_header_hashes_inline_scripts_without_unsafe_inline(self):
+
+class TestCspBuilderAndHttpIntegration(unittest.TestCase):
+    def test_build_csp_header_hashes_inline_scripts_and_enforces_directives(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             html_path = Path(tmpdir) / "index.html"
             html_path.write_text(
@@ -408,7 +548,7 @@ class TestCspBuilder(unittest.TestCase):
                 "</body></html>",
                 encoding="utf-8",
             )
-            csp = build_csp_header(html_path)
+            csp = build_csp_header(html_path, secure=True)
             script_src = next(
                 part.strip()
                 for part in csp.split(";")
@@ -417,6 +557,76 @@ class TestCspBuilder(unittest.TestCase):
             self.assertIn("'sha256-", script_src)
             self.assertNotIn("'unsafe-inline'", script_src)
             self.assertIn("https://accounts.google.com/gsi/client", script_src)
+            self.assertIn("form-action 'self'", csp)
+            self.assertIn("upgrade-insecure-requests", csp)
+
+    def test_fastapi_middleware_healthz_prod_docs_body_limit_and_spa_404(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            static_dir = Path(tmpdir)
+            (static_dir / "index.html").write_text(
+                "<!doctype html><html><body>SPA</body></html>", encoding="utf-8"
+            )
+            immutable_dir = static_dir / "_app" / "immutable"
+            immutable_dir.mkdir(parents=True)
+            (immutable_dir / "chunk.js").write_text("console.log(1);", encoding="utf-8")
+
+            prod_settings = Settings(
+                _env_file=None,
+                DEPLOYMENT_ENV="gcp",
+                GCLOUD_PROJECT="test-project",
+                GOOGLE_OAUTH_CLIENT_ID="test-client.apps.googleusercontent.com",
+                SESSION_SECRET=TEST_SECRET,
+                ALLOWED_HOSTS=["https://connections.example.com"],
+                STATIC_DIR=str(static_dir),
+                MAX_REQUEST_BODY_BYTES=4096,
+            )
+
+            with patch("api.webapp.get_settings", return_value=prod_settings):
+                test_app = create_app()
+
+            # Test HTTP endpoints without invoking GCP startup lifespan
+            client = TestClient(test_app, raise_server_exceptions=False)
+
+            health = client.get("/healthz")
+            self.assertEqual(health.status_code, 200)
+            self.assertEqual(health.json(), {"status": "ok"})
+            self.assertEqual(health.headers.get("x-frame-options"), "DENY")
+            self.assertIn(
+                "max-age=31536000",
+                health.headers.get("strict-transport-security", ""),
+            )
+            self.assertEqual(
+                health.headers.get("cross-origin-opener-policy"),
+                "same-origin-allow-popups",
+            )
+
+            # OpenAPI/docs disabled in production (SPA fallback serves HTML, never OpenAPI JSON)
+            self.assertNotEqual(
+                client.get("/openapi.json").headers.get("content-type", ""),
+                "application/json",
+            )
+
+            # Missing immutable chunk returns 404 (not 200 HTML)
+            self.assertEqual(client.get("/_app/immutable/missing.js").status_code, 404)
+
+            # Present immutable chunk gets long-lived immutable caching
+            chunk = client.get("/_app/immutable/chunk.js")
+            self.assertEqual(chunk.status_code, 200)
+            self.assertIn("immutable", chunk.headers.get("cache-control", ""))
+
+            # Direct /index.html gets no-cache
+            idx = client.get("/index.html")
+            self.assertEqual(idx.status_code, 200)
+            self.assertEqual(idx.headers.get("cache-control"), "no-cache")
+
+            # Oversized /api/* POST returns 413 with security headers
+            big = client.post(
+                "/api/auth/google",
+                content="x" * 5000,
+                headers={"Content-Type": "application/json"},
+            )
+            self.assertEqual(big.status_code, 413)
+            self.assertEqual(big.headers.get("x-content-type-options"), "nosniff")
 
 
 class _InMemoryDocRef:
@@ -428,6 +638,11 @@ class _InMemoryDocRef:
         if self._doc_id in self._store:
             return _FakeDoc(True, self._store[self._doc_id])
         return _FakeDoc(False, None)
+
+    async def create(self, data: dict):
+        if self._doc_id in self._store:
+            raise AlreadyExists("Document already exists")
+        self._store[self._doc_id] = dict(data)
 
     async def set(self, data: dict, merge: bool = False):
         current = dict(self._store.get(self._doc_id, {})) if merge else {}
@@ -441,6 +656,10 @@ class _InMemoryDocRef:
             elif isinstance(v, ArrayRemove):
                 existing = list(current.get(k, []))
                 current[k] = [item for item in existing if item not in v.values]
+            elif isinstance(v, dict) and isinstance(current.get(k), dict) and merge:
+                merged = dict(current[k])
+                merged.update(v)
+                current[k] = merged
             else:
                 current[k] = v
         self._store[self._doc_id] = current
@@ -495,9 +714,10 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
             GCLOUD_PROJECT="test-project",
             GOOGLE_OAUTH_CLIENT_ID="test-client.apps.googleusercontent.com",
             SESSION_SECRET=TEST_SECRET,
+            ALLOWED_HOSTS=["https://connections.example.com"],
             ALLOWED_USERS=["owner@example.com"],
             ADMIN_EMAILS=["owner@example.com"],
-            ACCESS_REQUEST_WEBHOOK_URL="https://ntfy.sh/test-connections-topic",
+            ACCESS_REQUEST_WEBHOOK_URL="https://ntfy.example.com/test-connections-topic",
         )
 
     async def test_request_access_idempotency_and_admin_lifecycle(self):
@@ -508,7 +728,6 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
         )
         req_manager = AccessRequestManager(db, async_db_limiter=None)
 
-        # 1. Forged request token rejected with 401
         with patch("api.routers.auth.get_settings", return_value=settings):
             with self.assertRaises(HTTPException) as ctx:
                 await request_access(
@@ -518,7 +737,6 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
                 )
             self.assertEqual(ctx.exception.status_code, 401)
 
-        # 2. Valid request token creates request and sends ntfy notification once
         req_tok = create_access_request_token(
             "alex@example.com", "Alex", TEST_SECRET, ttl_seconds=300
         )
@@ -535,7 +753,6 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(res1.status, "pending")
             self.assertFalse(res1.already_requested)
 
-            # Duplicate request must be idempotent and NOT re-trigger webhook
             res2 = await request_access(
                 AccessRequestPayload(request_token=req_tok, note="Spam retry"),
                 allowlist_manager=allowlist,
@@ -545,7 +762,6 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(res2.already_requested)
             self.assertEqual(mock_notify.await_count, 1)
 
-        # 3. Non-admin allowlisted user is blocked from admin endpoints
         with patch("api.dependencies.get_settings", return_value=settings):
             with self.assertRaises(HTTPException) as ctx:
                 await require_admin(player_id="friend@example.com")
@@ -554,7 +770,6 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
             admin = await require_admin(player_id="owner@example.com")
             self.assertEqual(admin, "owner@example.com")
 
-        # 4. Admin lists pending requests and approves Alex -> allowlist immediately updated
         with patch("api.routers.admin.get_settings", return_value=settings):
             overview = await get_access_overview(
                 _="owner@example.com",
@@ -573,7 +788,6 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
             )
             self.assertTrue(await allowlist.is_allowed("alex@example.com"))
 
-            # 5. Admin cannot remove owner/admin account (self-lockout guard)
             with self.assertRaises(HTTPException) as ctx:
                 await remove_access(
                     AdminEmailAction(email="owner@example.com"),
@@ -583,7 +797,6 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
                 )
             self.assertEqual(ctx.exception.status_code, 400)
 
-            # 6. Admin can remove a regular user and access is revoked immediately
             await remove_access(
                 AdminEmailAction(email="alex@example.com"),
                 admin_email="owner@example.com",
@@ -592,7 +805,6 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
             )
             self.assertFalse(await allowlist.is_allowed("alex@example.com"))
 
-            # 7. Admin can deny a pending request
             bob_tok = create_access_request_token("bob@example.com", "Bob", TEST_SECRET)
             with patch("api.routers.auth.get_settings", return_value=settings):
                 await request_access(
@@ -610,15 +822,18 @@ class TestAccessRequestsAndAdmin(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(bob_doc["status"], "denied")
 
 
-class TestWebhookSafety(unittest.TestCase):
-    def test_validate_webhook_url_blocks_ssrf_and_non_https(self):
+class TestWebhookSafetyAndRateLimiting(unittest.IsolatedAsyncioTestCase):
+    def test_validate_webhook_url_blocks_ssrf_cgnat_creds_ports_and_redirects(self):
         self.assertIsNone(validate_webhook_url(""))
         self.assertIsNone(validate_webhook_url("http://ntfy.sh/topic"))
         self.assertIsNone(validate_webhook_url("https://localhost/topic"))
         self.assertIsNone(validate_webhook_url("https://127.0.0.1/topic"))
         self.assertIsNone(validate_webhook_url("https://169.254.169.254/latest/meta-data"))
         self.assertIsNone(validate_webhook_url("https://10.0.0.1/topic"))
+        self.assertIsNone(validate_webhook_url("https://100.64.0.1/topic"))
         self.assertIsNone(validate_webhook_url("https://metadata.google.internal/computeMetadata"))
+        self.assertIsNone(validate_webhook_url("https://user:pass@ntfy.sh/topic"))
+        self.assertIsNone(validate_webhook_url("https://ntfy.sh:8443/topic"))
 
         with patch(
             "api.notifications.socket.getaddrinfo",
@@ -634,6 +849,65 @@ class TestWebhookSafety(unittest.TestCase):
             return_value=[(2, 1, 6, "", ("169.254.169.254", 443))],
         ):
             self.assertIsNone(validate_webhook_url("https://evil.example.com/hook"))
+
+        # Verify redirect handler refuses 302 redirects
+        handler = _NoRedirectHandler()
+        req = urllib.request.Request("https://ntfy.sh/topic", method="POST")
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            handler.redirect_request(req, None, 302, "Found", {}, "http://169.254.169.254/")
+        self.assertEqual(ctx.exception.code, 302)
+
+    def test_discord_payload_disables_mentions_and_never_sends_bearer_token(self):
+        captured: dict = {}
+
+        class _FakeResp:
+            status = 204
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def _fake_open(req, pinned_ip: str, timeout: float = 5.0):
+            captured["headers"] = dict(req.header_items())
+            captured["body"] = json.loads(req.data.decode("utf-8"))
+            captured["pinned_ip"] = pinned_ip
+            return _FakeResp()
+
+        with (
+            patch(
+                "api.notifications.socket.getaddrinfo",
+                return_value=[(2, 1, 6, "", ("162.159.135.232", 443))],
+            ),
+            patch("api.notifications._open_webhook_request", side_effect=_fake_open),
+        ):
+            ok = _send_webhook_sync(
+                "https://discord.com/api/webhooks/123/secret",
+                "tk_should_not_be_sent",
+                email="user@example.com",
+                name="@everyone",
+                note="hi",
+                app_url="https://connections.example.com",
+            )
+        self.assertTrue(ok)
+        self.assertEqual(captured["body"]["allowed_mentions"], {"parse": []})
+        self.assertNotIn("Authorization", captured["headers"])
+        self.assertEqual(captured["pinned_ip"], "162.159.135.232")
+
+    async def test_rate_limiter_and_concurrent_user_guard(self):
+        rl = SlidingWindowRateLimiter(max_requests=2, window_seconds=60.0)
+        self.assertEqual(rl.check("1.2.3.4")[0], True)
+        self.assertEqual(rl.check("1.2.3.4")[0], True)
+        allowed, retry_after = rl.check("1.2.3.4")
+        self.assertFalse(allowed)
+        self.assertGreaterEqual(retry_after, 1)
+
+        guard = ConcurrentUserGuard(max_concurrent=1)
+        self.assertTrue(await guard.try_acquire("alice"))
+        self.assertFalse(await guard.try_acquire("alice"))
+        await guard.release("alice")
+        self.assertTrue(await guard.try_acquire("alice"))
 
 
 if __name__ == "__main__":

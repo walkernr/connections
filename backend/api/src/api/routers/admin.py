@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -22,7 +24,11 @@ from api.dependencies import (
 )
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/admin", tags=["Admin"])
+router = APIRouter(
+    prefix="/admin",
+    tags=["Admin"],
+    dependencies=[Depends(verify_csrf)],
+)
 
 
 class AccessRequestItem(BaseModel):
@@ -89,10 +95,14 @@ async def approve_access(
 ):
     email = normalize_email(payload.email)
     if not is_valid_email(email):
-        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+        raise HTTPException(
+            status_code=400, detail="Please enter a valid email address."
+        )
 
     await allowlist_manager.add_allowed_email(email)
-    await access_request_manager.update_status(email, "approved", reviewed_by=admin_email)
+    await access_request_manager.update_status(
+        email, "approved", reviewed_by=admin_email
+    )
     logger.info(f"Admin {admin_email} approved access for {email}")
     return AdminActionResponse(status="approved", email=email)
 
@@ -106,7 +116,9 @@ async def deny_access(
 ):
     email = normalize_email(payload.email)
     if not is_valid_email(email):
-        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+        raise HTTPException(
+            status_code=400, detail="Please enter a valid email address."
+        )
 
     await access_request_manager.update_status(email, "denied", reviewed_by=admin_email)
     logger.info(f"Admin {admin_email} denied access request for {email}")
@@ -123,7 +135,9 @@ async def remove_access(
     settings = get_settings()
     email = normalize_email(payload.email)
     if not is_valid_email(email):
-        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+        raise HTTPException(
+            status_code=400, detail="Please enter a valid email address."
+        )
 
     protected = get_normalized_admin_emails(settings) | allowlist_manager.bootstrap_emails
     if email in protected or email == normalize_email(admin_email):

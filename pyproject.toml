@@ -2,6 +2,7 @@
 name = "connections"
 version = "1.0.0"
 description = "AI-powered Connections word-grouping puzzle game."
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.13, <3.14"
 dependencies = [
     "connections-api",
@@ -30,4 +31,4 @@ dev = [
 testpaths = ["backend/api/tests"]
 
 [tool.ruff]
-lint.ignore = ["F401", "F811", "B008", "BLE001", "I001"]
+lint.ignore = ["B008", "E501"]

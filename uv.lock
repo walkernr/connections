@@ -178,19 +178,33 @@ name = "connections-api"
 version = "1.0.0"
 source = { editable = "backend/api" }
 dependencies = [
+    { name = "aiolimiter" },
     { name = "connections-generator" },
+    { name = "connections-schemas" },
     { name = "connections-session" },
+    { name = "connections-settings" },
     { name = "fastapi" },
     { name = "google-auth" },
+    { name = "google-cloud-firestore" },
+    { name = "google-genai" },
+    { name = "pydantic" },
+    { name = "requests" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "aiolimiter", specifier = ">=1.3.0" },
     { name = "connections-generator", editable = "backend/generator" },
+    { name = "connections-schemas", editable = "backend/schemas" },
     { name = "connections-session", editable = "backend/session" },
+    { name = "connections-settings", editable = "backend/settings" },
     { name = "fastapi", specifier = ">=0.141.1" },
     { name = "google-auth", specifier = ">=2.38.0" },
+    { name = "google-cloud-firestore", specifier = ">=2.30.0" },
+    { name = "google-genai", specifier = ">=3.6.1" },
+    { name = "pydantic", specifier = ">=2.13.5" },
+    { name = "requests", specifier = ">=2.32.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.53.0" },
 ]
 
@@ -201,6 +215,8 @@ source = { editable = "backend/generator" }
 dependencies = [
     { name = "aiolimiter" },
     { name = "connections-schemas" },
+    { name = "connections-settings" },
+    { name = "google-cloud-firestore" },
     { name = "google-genai" },
 ]
 
@@ -208,6 +224,8 @@ dependencies = [
 requires-dist = [
     { name = "aiolimiter", specifier = ">=1.3.0" },
     { name = "connections-schemas", editable = "backend/schemas" },
+    { name = "connections-settings", editable = "backend/settings" },
+    { name = "google-cloud-firestore", specifier = ">=2.30.0" },
     { name = "google-genai", specifier = ">=3.6.1" },
 ]
 
@@ -219,6 +237,7 @@ dependencies = [
     { name = "aiolimiter" },
     { name = "connections-settings" },
     { name = "google-cloud-firestore" },
+    { name = "pydantic" },
 ]
 
 [package.metadata]
@@ -226,6 +245,7 @@ requires-dist = [
     { name = "aiolimiter", specifier = ">=1.3.0" },
     { name = "connections-settings", editable = "backend/settings" },
     { name = "google-cloud-firestore", specifier = ">=2.30.0" },
+    { name = "pydantic", specifier = ">=2.13.5" },
 ]
 
 [[package]]
@@ -233,14 +253,18 @@ name = "connections-session"
 version = "1.0.0"
 source = { editable = "backend/session" }
 dependencies = [
+    { name = "aiolimiter" },
     { name = "connections-schemas" },
     { name = "google-cloud-firestore" },
+    { name = "pydantic" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "aiolimiter", specifier = ">=1.3.0" },
     { name = "connections-schemas", editable = "backend/schemas" },
     { name = "google-cloud-firestore", specifier = ">=2.30.0" },
+    { name = "pydantic", specifier = ">=2.13.5" },
 ]
 
 [[package]]

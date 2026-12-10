@@ -3,11 +3,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        INCLUDE_LOCAL_EXAMPLES: ${INCLUDE_LOCAL_EXAMPLES:-false}
     image: connections-app:latest
     container_name: connections-app
-    user: "1000:1000"
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     ports:
-      - "5173:8000"
+      - "127.0.0.1:5173:8000"
     env_file:
       - .env
     environment:
