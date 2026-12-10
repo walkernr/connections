@@ -1,5 +1,8 @@
 services:
   app:
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: connections-app:latest
     container_name: connections-app
     user: "1000:1000"

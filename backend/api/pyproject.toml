@@ -1,37 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "connections-api"
-version = "1.0.0.dev"
+version = "1.0.0"
 description = "FastAPI backend for the Connections game."
-requires-python = ">=3.13.0, <3.14.0"
+requires-python = ">=3.13, <3.14"
 dependencies = [
     "fastapi>=0.141.1",
     "uvicorn[standard]>=0.53.0",
+    "google-auth>=2.38.0",
     "connections-generator",
     "connections-session",
 ]
-
-[tool.uv]
-package = true
 
 [tool.uv.sources]
-connections-generator = { path = "../generator", editable = true }
-connections-session = { path = "../session", editable = true }
+connections-generator = { workspace = true }
+connections-session = { workspace = true }
 
-[dependency-groups]
-connections_dependency_group = [
-    "connections-generator",
-    "connections-session",
-]
-dev = [
-    "pytest>=8.3.0",
-    "ruff>=0.16.7",
-]
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.setuptools.package-data]
 api = ["resources/*"]
-
-# Added by habushu-maven-plugin at 2026-05-20T23:37:02.990393022 to use https://pypi.org/simple/ as source repository for installing dependencies
-[[tool.uv.index]]
-name = "pypi"
-url = "https://pypi.org/simple/"
-publish-url = "https://pypi.org/simple/"
