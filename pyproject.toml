@@ -1,2 +1,33 @@
+[project]
+name = "connections"
+version = "1.0.0"
+description = "AI-powered Connections word-grouping puzzle game."
+requires-python = ">=3.13, <3.14"
+dependencies = [
+    "connections-api",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["backend/*"]
+
+[tool.uv.sources]
+connections-api = { workspace = true }
+connections-generator = { workspace = true }
+connections-schemas = { workspace = true }
+connections-session = { workspace = true }
+connections-settings = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "ruff>=0.16.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/api/tests"]
+
 [tool.ruff]
 lint.ignore = ["F401", "F811", "B008", "BLE001", "I001"]

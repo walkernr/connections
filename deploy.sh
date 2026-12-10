@@ -180,13 +180,8 @@ fi
 
 # --- Step 5: Build & Deploy Single Unified Cloud Run Service ---
 echo -e "\n${BLUE}STEP 5/6: Building and Deploying Unified Cloud Run Service...${NC}"
-MVN_BIN="${MVN_BIN:-$(command -v mvnd || command -v mvn || true)}"
-if [ -z "${MVN_BIN}" ]; then
-  echo -e "${YELLOW}ERROR: Neither 'mvnd' nor 'mvn' found in PATH. Install Apache Maven or Maven Daemon (mvnd).${NC}"
-  exit 1
-fi
 IMAGE_URI="${GCP_REGION}-docker.pkg.dev/${GCLOUD_PROJECT}/${ARTIFACT_REPO}/${SERVICE_NAME}:latest"
-"${MVN_BIN}" clean install -P gcp-build -Ddocker.image.uri="${IMAGE_URI}" -pl docker/app-docker -am
+docker buildx build --platform linux/amd64 --tag "${IMAGE_URI}" --load .
 docker push "${IMAGE_URI}"
 
 BOOTSTRAP_ALLOWED_USERS="[]"

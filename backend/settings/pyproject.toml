@@ -1,24 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "connections-settings"
-version = "1.0.0.dev"
+version = "1.0.0"
 description = "Shared settings for the Connections application."
-requires-python = ">=3.13.0, <3.14.0"
+requires-python = ">=3.13, <3.14"
 dependencies = [
     "pydantic>=2.13.5",
     "pydantic-settings>=2.15.0",
 ]
 
-[tool.uv]
-package = true
-
-[dependency-groups]
-dev = [
-    "ruff>=0.16.7",
-]
-
-
-# Added by habushu-maven-plugin at 2026-05-20T23:36:44.405391080 to use https://pypi.org/simple/ as source repository for installing dependencies
-[[tool.uv.index]]
-name = "pypi"
-url = "https://pypi.org/simple/"
-publish-url = "https://pypi.org/simple/"
+[tool.setuptools.packages.find]
+where = ["src"]

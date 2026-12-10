@@ -1,29 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "connections-session"
-version = "1.0.0.dev"
+version = "1.0.0"
 description = "Module for managing Connections game state."
+requires-python = ">=3.13, <3.14"
 dependencies = [
     "google-cloud-firestore>=2.30.0",
     "connections-schemas",
 ]
 
-[tool.uv]
-package = true
-
 [tool.uv.sources]
-connections-schemas = { path = "../schemas", editable = true }
+connections-schemas = { workspace = true }
 
-[dependency-groups]
-connections_dependency_group = [
-    "connections-schemas",
-]
-dev = [
-    "ruff>=0.16.7",
-]
-
-
-# Added by habushu-maven-plugin at 2026-05-20T23:36:50.818808777 to use https://pypi.org/simple/ as source repository for installing dependencies
-[[tool.uv.index]]
-name = "pypi"
-url = "https://pypi.org/simple/"
-publish-url = "https://pypi.org/simple/"
+[tool.setuptools.packages.find]
+where = ["src"]

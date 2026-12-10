@@ -1,6 +1,6 @@
 # Connections
 
-An AI-powered word-grouping puzzle game inspired by NYT Connections, built with a **Python 3.13 / FastAPI** backend, a **SvelteKit 3 + Tailwind CSS v4 + Material 3 (Material You)** frontend, **Firestore** persistence, and **Google Gemini 4** on Vertex AI. The entire project is built via a unified Maven + Habushu pipeline into a single Cloud Run container.
+An AI-powered word-grouping puzzle game inspired by NYT Connections, built with a **Python 3.13 / FastAPI** backend (`uv` workspace), a **SvelteKit 3 + Tailwind CSS v4 + Material 3 (Material You)** frontend (`pnpm`), **Firestore** persistence, and **Google Gemini 4** on Vertex AI — packaged into a single multi-stage Docker image for Cloud Run.
 
 > **Disclaimer:** This is an independent open-source project and is not affiliated with or endorsed by The New York Times.
 
@@ -13,24 +13,25 @@ An AI-powered word-grouping puzzle game inspired by NYT Connections, built with 
 
 ## Project Structure
 
-- `backend/`: Python workspace managed by Maven + Habushu (`uv`).
+- `backend/`: Python `uv` workspace (`pyproject.toml` + `uv.lock` at repo root).
   - `schemas/`: Pydantic models for puzzles, sessions, players, and archive pagination.
   - `generator/`: Gemini 4 puzzle generator, system prompt, and structured response schema.
   - `session/`: Stateful game engine, guess history, and player stats tracking.
   - `settings/`: Pydantic settings loaded from `.env` / environment variables.
   - `api/`: FastAPI app serving `/api/*` and the compiled SvelteKit static bundle.
-- `frontend/`: SvelteKit 3 + Svelte 5 + Tailwind CSS v4 + TypeScript frontend.
-- `docker/app-docker/`: Multi-stage `Dockerfile` bundling the frontend and backend into one container.
+- `frontend/`: SvelteKit 3 + Svelte 5 + Tailwind CSS v4 + TypeScript frontend (`pnpm`).
+- `Dockerfile`: Multi-stage build bundling the SvelteKit frontend and Python `uv` backend into a single minimal container.
+- `docker-compose.yaml`: Single-command local build & run.
+- `Makefile`: Convenience shortcuts (`make up`, `make test`, `make lint`, `make deploy`).
 - `scripts/convert_nyt_examples.py`: Utility to convert external NYT Connections JSON archives into the native examples schema.
-- `docker-compose.yaml`: Local container orchestration.
 - `deploy.sh`: Idempotent GCP deployment script.
 
 ## Prerequisites
 
-- **Java (JDK 17+)** and **Apache Maven** (`mvn` or faster [`mvnd`](https://maven.apache.org/tools/mvn4.html))
-- **Docker** and **Docker Compose**
+- **Docker** (with Docker Compose & BuildKit)
 - **Google Cloud CLI (`gcloud`)**
 - A **Google Cloud project** with billing enabled (required for Vertex AI, Cloud Run, and Artifact Registry)
+- *(Optional, for running tests/lint outside Docker)* **[`uv`](https://docs.astral.sh/uv/)** (Python 3.13) and **Node 22 + `pnpm`**
 
 ## Local Development
 
@@ -61,8 +62,7 @@ An AI-powered word-grouping puzzle game inspired by NYT Connections, built with 
 3. **Build and Run:**
 
    ```bash
-   mvnd clean install -pl docker/app-docker -am   # or `mvn ...`
-   docker-compose up
+   docker compose up --build
    ```
 
 4. **Open the App:**
@@ -73,14 +73,11 @@ An AI-powered word-grouping puzzle game inspired by NYT Connections, built with 
 
 ## Running Tests & Checks
 
-- **Full Maven build + backend tests (wired into Habushu's `test` phase):**
+- **Backend tests & lint (via `uv`):**
   ```bash
-  mvnd test
-  ```
-- **Backend tests & lint directly:**
-  ```bash
-  (cd backend/api && .venv/bin/pytest -v)
-  backend/api/.venv/bin/ruff check backend/ scripts/
+  uv sync
+  uv run pytest -v
+  uv run ruff check backend/ scripts/
   ```
 - **Frontend type-check & production build:**
   ```bash

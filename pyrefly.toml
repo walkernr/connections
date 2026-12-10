@@ -1,4 +1,4 @@
-python_interpreter = "./backend/api/.venv/bin/python"
+python_interpreter = "./.venv/bin/python"
 search_path = [
     "backend/api/src",
     "backend/generator/src",
