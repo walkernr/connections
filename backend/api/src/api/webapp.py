@@ -18,8 +18,9 @@ from google.cloud.firestore import Query
 from google.genai.types import HttpOptions, HttpRetryOptions
 from settings import get_settings
 
+from api.access_requests import AccessRequestManager
 from api.auth import AllowlistManager, is_auth_required
-from api.routers import auth, game, player, session
+from api.routers import admin, auth, game, player, session
 from api.utils import load_examples
 
 logging.basicConfig(
@@ -126,6 +127,10 @@ async def lifespan(app: FastAPI):
         bootstrap_emails=settings.ALLOWED_USERS,
         cache_ttl_seconds=settings.ALLOWLIST_CACHE_TTL_SECONDS,
     )
+    app.state.access_request_manager = AccessRequestManager(
+        async_db_client=app.state.async_firestore_client,
+        async_db_limiter=app.state.async_firestore_limiter,
+    )
     if is_auth_required(settings):
         allowed = await app.state.allowlist_manager.get_allowed_emails(
             force_refresh=True
@@ -223,6 +228,7 @@ def create_app() -> FastAPI:
             response.headers.setdefault("Cache-Control", "no-store")
         return response
 
+    app.include_router(admin.router, prefix="/api")
     app.include_router(auth.router, prefix="/api")
     app.include_router(game.router, prefix="/api")
     app.include_router(player.router, prefix="/api")

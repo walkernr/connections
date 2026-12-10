@@ -1,13 +1,28 @@
 import { ApiError, apiRequest } from '#lib/api/client.ts';
 import type { Player } from '#lib/types.ts';
 
+interface AuthMePayload {
+	email: string;
+	auth_required: boolean;
+	is_admin?: boolean;
+	pending_access_requests?: number;
+}
+
 class AuthState {
 	checked = $state(false);
 	required = $state(false);
 	authenticated = $state(false);
+	isAdmin = $state(false);
+	pendingAccessRequests = $state(0);
+	adminDialogOpen = $state(false);
 	googleClientId = $state('');
 	error = $state('');
 	player = $state<Player | null>(null);
+
+	private applyMe(me: AuthMePayload) {
+		this.isAdmin = Boolean(me.is_admin);
+		this.pendingAccessRequests = me.pending_access_requests ?? 0;
+	}
 
 	async init() {
 		this.checked = false;
@@ -21,16 +36,26 @@ class AuthState {
 
 			if (!cfg.auth_required) {
 				this.authenticated = true;
+				try {
+					const me = await apiRequest<AuthMePayload>('/auth/me');
+					this.applyMe(me);
+				} catch {
+					this.isAdmin = true;
+					this.pendingAccessRequests = 0;
+				}
 				await this.fetchPlayer();
 				return;
 			}
 
 			try {
-				await apiRequest<{ email: string; auth_required: boolean }>('/auth/me');
+				const me = await apiRequest<AuthMePayload>('/auth/me');
+				this.applyMe(me);
 				this.authenticated = true;
 				await this.fetchPlayer();
 			} catch (err) {
 				this.authenticated = false;
+				this.isAdmin = false;
+				this.pendingAccessRequests = 0;
 				if (err instanceof ApiError && err.status === 403) {
 					this.error = err.detail || 'Your account is not authorized.';
 				}
@@ -49,6 +74,8 @@ class AuthState {
 		} catch (err) {
 			if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
 				this.authenticated = false;
+				this.isAdmin = false;
+				this.pendingAccessRequests = 0;
 				if (err.status === 403) {
 					this.error = err.detail || 'Your account is not authorized.';
 				}
@@ -58,9 +85,19 @@ class AuthState {
 		}
 	}
 
-	async onAuthenticated() {
+	async onAuthenticated(me?: AuthMePayload) {
 		this.error = '';
 		this.authenticated = true;
+		if (me) {
+			this.applyMe(me);
+		} else {
+			try {
+				const fetched = await apiRequest<AuthMePayload>('/auth/me');
+				this.applyMe(fetched);
+			} catch {
+				// ignore; fetchPlayer will still validate session
+			}
+		}
 		await this.fetchPlayer();
 	}
 
@@ -72,6 +109,9 @@ class AuthState {
 		} finally {
 			this.player = null;
 			this.authenticated = false;
+			this.isAdmin = false;
+			this.pendingAccessRequests = 0;
+			this.adminDialogOpen = false;
 			if (typeof window !== 'undefined') {
 				window.location.href = '/';
 			}

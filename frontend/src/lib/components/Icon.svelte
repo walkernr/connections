@@ -21,7 +21,9 @@
 		| 'lock'
 		| 'sparkles'
 		| 'refresh'
-		| 'chevron-down';
+		| 'chevron-down'
+		| 'shield'
+		| 'trash';
 
 	let {
 		name,
@@ -82,5 +84,9 @@
 		<path d="M17.65 6.35A7.958 7.958 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
 	{:else if name === 'chevron-down'}
 		<path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+	{:else if name === 'shield'}
+		<path d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14-3.5-3.5 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6z" />
+	{:else if name === 'trash'}
+		<path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
 	{/if}
 </svg>

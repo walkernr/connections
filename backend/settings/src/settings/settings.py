@@ -59,6 +59,18 @@ class Settings(BaseSettings):
         default_factory=list,
         description="Bootstrap/fallback list of allowlisted user emails",
     )
+    ADMIN_EMAILS: list[str] = Field(
+        default_factory=list,
+        description="Authorized emails granted access to in-app access management",
+    )
+    ACCESS_REQUEST_WEBHOOK_URL: str = Field(
+        "",
+        description="Optional HTTPS webhook URL (ntfy.sh, Discord, or Slack) for access request alerts",
+    )
+    ACCESS_REQUEST_WEBHOOK_TOKEN: str = Field(
+        "",
+        description="Optional Bearer token for authenticated webhook endpoints (e.g. ntfy)",
+    )
     ALLOWLIST_CACHE_TTL_SECONDS: int = Field(
         60, description="Cache TTL in seconds for Firestore allowlist lookups"
     )

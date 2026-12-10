@@ -5,12 +5,14 @@ const CSRF_COOKIE_NAME = 'connections_csrf';
 export class ApiError extends Error {
 	status: number;
 	detail: string;
+	data?: Record<string, unknown>;
 
-	constructor(status: number, detail: string) {
+	constructor(status: number, detail: string, data?: Record<string, unknown>) {
 		super(detail);
 		this.name = 'ApiError';
 		this.status = status;
 		this.detail = detail;
+		this.data = data;
 	}
 }
 
@@ -75,15 +77,19 @@ export async function apiRequest<T>(
 
 	if (!res.ok) {
 		let detail = `Request failed (${res.status})`;
+		let parsed: Record<string, unknown> | undefined;
 		try {
 			const data = await res.json();
+			if (data && typeof data === 'object') {
+				parsed = data as Record<string, unknown>;
+			}
 			if (typeof data?.detail === 'string') {
 				detail = data.detail;
 			}
 		} catch {
 			// ignore non-JSON error body
 		}
-		throw new ApiError(res.status, detail);
+		throw new ApiError(res.status, detail, parsed);
 	}
 
 	return (await res.json()) as T;

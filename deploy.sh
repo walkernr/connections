@@ -39,9 +39,13 @@ SERVICE_NAME="${SERVICE_NAME:-connections-app}"
 MAX_INSTANCES="${MAX_INSTANCES:-2}"
 BACKEND_SA_NAME="${BACKEND_SA_NAME:-connections-backend-sa}"
 SESSION_SECRET_NAME="${SESSION_SECRET_NAME:-connections-session-secret}"
+WEBHOOK_TOKEN_SECRET_NAME="${WEBHOOK_TOKEN_SECRET_NAME:-connections-webhook-token}"
 SAT_FIREBASE_DB="${SAT_FIREBASE_DB:-connections-sat}"
 GOOGLE_OAUTH_CLIENT_ID="${GOOGLE_OAUTH_CLIENT_ID:-}"
 OWNER_EMAIL="${OWNER_EMAIL:-}"
+ADMIN_EMAILS="${ADMIN_EMAILS:-}"
+ACCESS_REQUEST_WEBHOOK_URL="${ACCESS_REQUEST_WEBHOOK_URL:-}"
+ACCESS_REQUEST_WEBHOOK_TOKEN="${ACCESS_REQUEST_WEBHOOK_TOKEN:-}"
 
 if [ -z "${GOOGLE_OAUTH_CLIENT_ID}" ]; then
   echo -e "${YELLOW}ERROR: GOOGLE_OAUTH_CLIENT_ID must be set in ${ENV_FILE}.${NC}"
@@ -114,6 +118,28 @@ else
   echo "Secret ${SESSION_SECRET_NAME} already exists (preserving active user sessions)."
 fi
 
+if [ -n "${ACCESS_REQUEST_WEBHOOK_TOKEN}" ]; then
+  if ! gcloud secrets describe "${WEBHOOK_TOKEN_SECRET_NAME}" --project="${GCLOUD_PROJECT}" > /dev/null 2>&1; then
+    echo "Creating secret ${WEBHOOK_TOKEN_SECRET_NAME}..."
+    gcloud secrets create "${WEBHOOK_TOKEN_SECRET_NAME}" \
+      --replication-policy="automatic" \
+      --project="${GCLOUD_PROJECT}"
+    printf '%s' "${ACCESS_REQUEST_WEBHOOK_TOKEN}" | gcloud secrets versions add "${WEBHOOK_TOKEN_SECRET_NAME}" \
+      --data-file=- \
+      --project="${GCLOUD_PROJECT}"
+  else
+    CURRENT_WEBHOOK_TOKEN="$(gcloud secrets versions access latest --secret="${WEBHOOK_TOKEN_SECRET_NAME}" --project="${GCLOUD_PROJECT}" 2>/dev/null || true)"
+    if [ "${CURRENT_WEBHOOK_TOKEN}" != "${ACCESS_REQUEST_WEBHOOK_TOKEN}" ]; then
+      echo "Updating secret ${WEBHOOK_TOKEN_SECRET_NAME}..."
+      printf '%s' "${ACCESS_REQUEST_WEBHOOK_TOKEN}" | gcloud secrets versions add "${WEBHOOK_TOKEN_SECRET_NAME}" \
+        --data-file=- \
+        --project="${GCLOUD_PROJECT}"
+    else
+      echo "Secret ${WEBHOOK_TOKEN_SECRET_NAME} is already up to date."
+    fi
+  fi
+fi
+
 # --- Step 4: Configure Service Account & Least-Privilege IAM ---
 echo -e "\n${BLUE}STEP 4/6: Ensuring Service Account and IAM roles...${NC}"
 BACKEND_SERVICE_ACCOUNT="${BACKEND_SA_NAME}@${GCLOUD_PROJECT}.iam.gserviceaccount.com"
@@ -137,6 +163,13 @@ gcloud secrets add-iam-policy-binding "${SESSION_SECRET_NAME}" \
   --member="serviceAccount:${BACKEND_SERVICE_ACCOUNT}" \
   --role='roles/secretmanager.secretAccessor' --quiet > /dev/null
 
+if [ -n "${ACCESS_REQUEST_WEBHOOK_TOKEN}" ]; then
+  gcloud secrets add-iam-policy-binding "${WEBHOOK_TOKEN_SECRET_NAME}" \
+    --project="${GCLOUD_PROJECT}" \
+    --member="serviceAccount:${BACKEND_SERVICE_ACCOUNT}" \
+    --role='roles/secretmanager.secretAccessor' --quiet > /dev/null
+fi
+
 DEPLOYER_ACCOUNT="$(gcloud config get-value account 2>/dev/null || true)"
 if [ -n "${DEPLOYER_ACCOUNT}" ]; then
   gcloud iam service-accounts add-iam-policy-binding "${BACKEND_SERVICE_ACCOUNT}" \
@@ -155,6 +188,14 @@ if [ -n "${OWNER_EMAIL}" ]; then
   BOOTSTRAP_ALLOWED_USERS="[\"${OWNER_EMAIL}\"]"
 fi
 
+if [ -n "${ADMIN_EMAILS}" ]; then
+  DEPLOY_ADMIN_EMAILS="${ADMIN_EMAILS}"
+elif [ -n "${OWNER_EMAIL}" ]; then
+  DEPLOY_ADMIN_EMAILS="[\"${OWNER_EMAIL}\"]"
+else
+  DEPLOY_ADMIN_EMAILS="[]"
+fi
+
 EXISTING_SERVICE_URL="$(gcloud run services describe "${SERVICE_NAME}" --region="${GCP_REGION}" --format='value(status.url)' 2>/dev/null || true)"
 if [ -n "${CUSTOM_DOMAIN}" ]; then
   DEPLOY_ALLOWED_HOSTS="[\"https://${CUSTOM_DOMAIN}\"]"
@@ -164,7 +205,15 @@ else
   DEPLOY_ALLOWED_HOSTS="[]"
 fi
 
-ENV_VARS="^|^DEPLOYMENT_ENV=gcp|GCLOUD_PROJECT=${GCLOUD_PROJECT}|GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}}|SAT_FIREBASE_DB=${SAT_FIREBASE_DB}|GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}|ALLOWED_HOSTS=${DEPLOY_ALLOWED_HOSTS}|ALLOWED_USERS=${BOOTSTRAP_ALLOWED_USERS}"
+ENV_VARS="^|^DEPLOYMENT_ENV=gcp|GCLOUD_PROJECT=${GCLOUD_PROJECT}|GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}}|SAT_FIREBASE_DB=${SAT_FIREBASE_DB}|GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}|ALLOWED_HOSTS=${DEPLOY_ALLOWED_HOSTS}|ALLOWED_USERS=${BOOTSTRAP_ALLOWED_USERS}|ADMIN_EMAILS=${DEPLOY_ADMIN_EMAILS}"
+if [ -n "${ACCESS_REQUEST_WEBHOOK_URL}" ]; then
+  ENV_VARS="${ENV_VARS}|ACCESS_REQUEST_WEBHOOK_URL=${ACCESS_REQUEST_WEBHOOK_URL}"
+fi
+
+SECRETS_ARG="SESSION_SECRET=${SESSION_SECRET_NAME}:latest"
+if [ -n "${ACCESS_REQUEST_WEBHOOK_TOKEN}" ]; then
+  SECRETS_ARG="${SECRETS_ARG},ACCESS_REQUEST_WEBHOOK_TOKEN=${WEBHOOK_TOKEN_SECRET_NAME}:latest"
+fi
 
 gcloud run deploy "${SERVICE_NAME}" \
   --image="${IMAGE_URI}" \
@@ -173,7 +222,7 @@ gcloud run deploy "${SERVICE_NAME}" \
   --ingress=all \
   --max-instances="${MAX_INSTANCES}" \
   --service-account="${BACKEND_SERVICE_ACCOUNT}" \
-  --set-secrets="SESSION_SECRET=${SESSION_SECRET_NAME}:latest" \
+  --set-secrets="${SECRETS_ARG}" \
   --set-env-vars="${ENV_VARS}"
 
 SERVICE_URL="$(gcloud run services describe "${SERVICE_NAME}" --region="${GCP_REGION}" --format='value(status.url)')"

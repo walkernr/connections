@@ -98,17 +98,24 @@ If you'd like to use a larger external archive (such as [Eyefyre/NYT-Connections
 - **Google Sign-In** (Google Identity Services) verified server-side with `google-auth`, gated by a **Firestore allowlist** (`config/auth.allowed_emails`), using signed `HttpOnly` cookies (`__Host-connections_session`) and double-submit CSRF protection.
 - **Optional Custom Domain Mapping** with a free **Google-managed SSL certificate** (leave `CUSTOM_DOMAIN` blank in `.env` to use Cloud Run's default `*.run.app` URL).
 
-### Managing Authorized Users
+### Managing Authorized Users & Access Requests
 
-Authorized emails are stored in Firestore (`$SAT_FIREBASE_DB` → collection `config` → document `auth` → field `allowed_emails`). Add or remove emails directly in the Firestore Console — changes take effect within 60 seconds with no redeploy.
+- **Request Access Flow:** Non-allowlisted visitors who sign in with Google see a verified **Request Access** card where they can submit an optional note. Requests are stored idempotently in Firestore (`access_requests/{email}`), preventing unauthenticated spam.
+- **In-App Admin Approval:** Admins (`ADMIN_EMAILS`, defaulting to `OWNER_EMAIL`) see a shield icon in the header with a pending-request badge to approve/deny requests or directly add/remove allowlisted emails without opening GCP Console.
+- **Instant Push Notifications (ntfy / Discord / Slack):** Set `ACCESS_REQUEST_WEBHOOK_URL` in `.env` (e.g., `https://ntfy.sh/<your-secret-topic>`, plus optional `ACCESS_REQUEST_WEBHOOK_TOKEN` for authenticated ntfy topics) to receive a push alert whenever a new request arrives.
+- **Firestore Console (optional):** Authorized emails live in `$SAT_FIREBASE_DB` → collection `config` → document `auth` → field `allowed_emails`.
 
 ### Deploying
 
-1. Fill in the **GCP Cloud Run Deployment** section of `.env` (`GCLOUD_PROJECT`, `GCP_REGION`, `ARTIFACT_REPO`, `SERVICE_NAME`, `GOOGLE_OAUTH_CLIENT_ID`, `OWNER_EMAIL`, and optionally `CUSTOM_DOMAIN`).
-2. Add your app origin (`https://your-domain.com` or your `*.run.app` URL) to **Authorized JavaScript origins** on your Google OAuth 2.0 Web Client in GCP Console.
+1. Fill in the **GCP Cloud Run Deployment** section of `.env` (`GCLOUD_PROJECT`, `GCP_REGION`, `ARTIFACT_REPO`, `SERVICE_NAME`, `GOOGLE_OAUTH_CLIENT_ID`, `OWNER_EMAIL`, and optionally `CUSTOM_DOMAIN`, `ADMIN_EMAILS`, and `ACCESS_REQUEST_WEBHOOK_URL`).
+2. Add your app origin (`https://your-domain.com` or your `*.run.app` URL) to **Authorized JavaScript origins** on your Google OAuth 2.0 Web Client in GCP Console, and set the OAuth Consent Screen publishing status to **In production** (basic `email`/`profile` scopes require no Google review, letting your app's allowlist be the sole gatekeeper).
 3. If using a custom domain, verify domain ownership in GCP (`gcloud domains verify your-domain.com`) and point your DNS `CNAME` record to `ghs.googlehosted.com`.
 4. Run the idempotent deployment script:
 
    ```bash
    bash deploy.sh
    ```
+
+## License
+
+Licensed under the **GNU Affero General Public License v3.0 (AGPLv3)** — see [LICENSE](LICENSE).
