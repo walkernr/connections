@@ -27,7 +27,7 @@
 
 	{#if open}
 		<div
-			class="absolute right-0 top-12 z-40 w-64 rounded-3xl border border-outline-variant bg-surface-container-high p-3.5 shadow-xl"
+			class="absolute -right-12 top-12 z-40 w-64 rounded-3xl border border-outline-variant bg-surface-container-high p-3.5 shadow-xl sm:right-0"
 		>
 			<div class="mb-3 flex items-center justify-between px-1">
 				<span class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">

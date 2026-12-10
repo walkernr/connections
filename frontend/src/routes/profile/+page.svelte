@@ -17,10 +17,10 @@
 	const mistakeBars = $derived.by(() => {
 		if (!player) return [];
 		const items = [
-			{ label: '0 Mistakes (Perfect)', value: player.zero_mistakes || 0, bar: 'bg-diff-green-bg' },
+			{ label: '0 Mistakes (Perfect)', value: player.zero_mistakes || 0, bar: 'bg-diff-green-bar' },
 			{ label: '1 Mistake', value: player.one_mistake || 0, bar: 'bg-primary' },
-			{ label: '2 Mistakes', value: player.two_mistakes || 0, bar: 'bg-diff-yellow-bg' },
-			{ label: '3 Mistakes', value: player.three_mistakes || 0, bar: 'bg-tertiary' },
+			{ label: '2 Mistakes', value: player.two_mistakes || 0, bar: 'bg-diff-yellow-bar' },
+			{ label: '3 Mistakes', value: player.three_mistakes || 0, bar: 'bg-diff-purple-bar' },
 			{ label: '4 Mistakes (Lost)', value: player.four_mistakes || 0, bar: 'bg-error' }
 		];
 		const maxVal = Math.max(...items.map((i) => i.value), 1);
@@ -34,25 +34,25 @@
 				label: 'Straightforward',
 				value: player.straightforward_first || 0,
 				pill: 'bg-diff-yellow-bg text-diff-yellow-fg',
-				bar: 'bg-diff-yellow-bg'
+				bar: 'bg-diff-yellow-bar'
 			},
 			{
 				label: 'Challenging',
 				value: player.challenging_first || 0,
 				pill: 'bg-diff-green-bg text-diff-green-fg',
-				bar: 'bg-diff-green-bg'
+				bar: 'bg-diff-green-bar'
 			},
 			{
 				label: 'Subtle',
 				value: player.subtle_first || 0,
 				pill: 'bg-diff-blue-bg text-diff-blue-fg',
-				bar: 'bg-diff-blue-bg'
+				bar: 'bg-diff-blue-bar'
 			},
 			{
 				label: 'Tricky',
 				value: player.tricky_first || 0,
 				pill: 'bg-diff-purple-bg text-diff-purple-fg',
-				bar: 'bg-diff-purple-bg'
+				bar: 'bg-diff-purple-bar'
 			}
 		];
 		const maxVal = Math.max(...items.map((i) => i.value), 1);
@@ -62,9 +62,9 @@
 	const submissionBars = $derived.by(() => {
 		if (!player) return [];
 		const items = [
-			{ label: 'Correct Guesses', value: player.correct_submissions || 0, bar: 'bg-diff-green-bg' },
-			{ label: 'One-Away Guesses', value: player.one_away_submissions || 0, bar: 'bg-diff-yellow-bg' },
-			{ label: 'Repeat Guesses', value: player.repeat_submissions || 0, bar: 'bg-diff-blue-bg' },
+			{ label: 'Correct Guesses', value: player.correct_submissions || 0, bar: 'bg-diff-green-bar' },
+			{ label: 'One-Away Guesses', value: player.one_away_submissions || 0, bar: 'bg-diff-yellow-bar' },
+			{ label: 'Repeat Guesses', value: player.repeat_submissions || 0, bar: 'bg-diff-blue-bar' },
 			{ label: 'Incorrect Guesses', value: player.incorrect_submissions || 0, bar: 'bg-error' }
 		];
 		const maxVal = Math.max(...items.map((i) => i.value), 1);
@@ -105,7 +105,7 @@
 				class="flex flex-col items-center rounded-3xl border border-outline-variant/60 bg-surface-container-low p-5 text-center"
 			>
 				<div
-					class="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-tertiary-container text-on-tertiary-container"
+					class="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-on-primary-container"
 				>
 					<Icon name="trophy" class="h-5 w-5" />
 				</div>
@@ -196,7 +196,7 @@
 			class="rounded-3xl border border-outline-variant/60 bg-surface-container-low p-5 sm:p-6"
 		>
 			<h2 class="mb-1 flex items-center gap-2 text-base font-bold text-on-surface">
-				<Icon name="star" class="h-5 w-5 text-tertiary" />
+				<Icon name="star" class="h-5 w-5 text-primary" />
 				First Discovered Categories
 			</h2>
 			<p class="mb-4 text-xs text-on-surface-variant">

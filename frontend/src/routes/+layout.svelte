@@ -50,50 +50,52 @@
 
 <div class="min-h-screen bg-surface pb-12 text-on-surface">
 	<div class="mx-auto max-w-xl px-4">
-		<!-- Centered Material 3 Header -->
-		<header class="relative pt-6 pb-4">
-			<!-- Top-Right Utility Controls -->
-			<div class="absolute top-5 right-0 flex items-center gap-0.5">
-				<ThemePicker />
-				{#if authState.checked && authState.authenticated}
-					<button
-						type="button"
-						onclick={() => (settingsState.open = true)}
-						aria-label="Game Settings"
-						title="Game Settings"
-						class="inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer"
+		<!-- Material 3 Header (inline bar on mobile, centered wordmark on sm+) -->
+		<header class="pt-5 pb-4 sm:relative sm:pt-6">
+			<div class="flex items-center justify-between gap-2 sm:block">
+				<!-- Wordmark -->
+				<div class="sm:text-center">
+					<a
+						href="/"
+						class="inline-block text-2xl font-extrabold tracking-tight text-on-surface no-underline sm:text-4xl"
 					>
-						<Icon name="settings" class="h-5 w-5" />
-					</button>
-					{#if authState.required}
+						Connections
+					</a>
+				</div>
+
+				<!-- Utility Controls -->
+				<div class="flex shrink-0 items-center gap-0.5 sm:absolute sm:top-5 sm:right-0">
+					<ThemePicker />
+					{#if authState.checked && authState.authenticated}
 						<button
 							type="button"
-							onclick={() => authState.logout()}
-							aria-label="Sign Out"
-							title="Sign Out"
+							onclick={() => (settingsState.open = true)}
+							aria-label="Game Settings"
+							title="Game Settings"
 							class="inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer"
 						>
-							<Icon name="logout" class="h-5 w-5" />
+							<Icon name="settings" class="h-5 w-5" />
 						</button>
+						{#if authState.required}
+							<button
+								type="button"
+								onclick={() => authState.logout()}
+								aria-label="Sign Out"
+								title="Sign Out"
+								class="inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer"
+							>
+								<Icon name="logout" class="h-5 w-5" />
+							</button>
+						{/if}
 					{/if}
-				{/if}
-			</div>
-
-			<!-- Centered Wordmark -->
-			<div class="text-center">
-				<a
-					href="/"
-					class="inline-block text-3xl font-extrabold tracking-tight text-on-surface no-underline sm:text-4xl"
-				>
-					Connections
-				</a>
+				</div>
 			</div>
 
 			<!-- Centered Material 3 Segmented Navigation Tabs -->
 			{#if authState.checked && authState.authenticated}
 				<nav
 					aria-label="Primary navigation"
-					class="mt-5 flex justify-center border-b border-outline-variant/60 pb-4"
+					class="mt-4 flex justify-center border-b border-outline-variant/60 pb-4 sm:mt-5"
 				>
 					<div
 						class="inline-flex items-center gap-1 rounded-full border border-outline-variant/50 bg-surface-container-low p-1"
