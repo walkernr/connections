@@ -10,11 +10,13 @@ from schemas.game import Game
 from session.session import Session
 from settings import get_settings
 
+from api.access_requests import AccessRequestManager
 from api.auth import (
     CSRF_COOKIE_NAME,
     CSRF_HEADER_NAME,
     AllowlistManager,
     get_session_cookie_name,
+    is_admin_email,
     is_auth_required,
     verify_session_token,
 )
@@ -22,6 +24,10 @@ from api.auth import (
 
 def get_allowlist_manager(request: Request) -> AllowlistManager:
     return request.app.state.allowlist_manager
+
+
+def get_access_request_manager(request: Request) -> AccessRequestManager:
+    return request.app.state.access_request_manager
 
 
 def verify_csrf(request: Request) -> None:
@@ -66,6 +72,15 @@ async def get_current_player_id(
         raise HTTPException(status_code=403, detail="Account is not authorized")
 
     return email
+
+
+async def require_admin(
+    player_id: str = Depends(get_current_player_id),
+) -> str:
+    settings = get_settings()
+    if not is_admin_email(player_id, settings):
+        raise HTTPException(status_code=403, detail="Admin privileges required")
+    return player_id
 
 
 def get_async_genai_client(request: Request) -> GenAIAsyncClient:

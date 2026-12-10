@@ -8,9 +8,11 @@ import json
 import logging
 import secrets
 import time
+from typing import NamedTuple
 
 from aiolimiter import AsyncLimiter
 from google.auth.transport import requests as google_requests
+from google.cloud.firestore import ArrayRemove, ArrayUnion
 from google.cloud.firestore import AsyncClient as FireStoreAsyncClient
 from google.oauth2 import id_token
 from settings.settings import Settings
@@ -23,6 +25,13 @@ CSRF_COOKIE_NAME = "connections_csrf"
 CSRF_HEADER_NAME = "x-csrf-token"
 
 _VALID_GOOGLE_ISSUERS = {"accounts.google.com", "https://accounts.google.com"}
+_ACCESS_REQUEST_TOKEN_PREFIX = "req."
+_ACCESS_REQUEST_PURPOSE = "access_request"
+
+
+class GoogleIdentity(NamedTuple):
+    email: str
+    name: str
 
 
 def is_auth_required(settings: Settings) -> bool:
@@ -41,6 +50,24 @@ def get_session_cookie_name(settings: Settings) -> str:
         if is_secure_cookie_env(settings)
         else LOCAL_SESSION_COOKIE_NAME
     )
+
+
+def get_normalized_admin_emails(settings: Settings) -> set[str]:
+    return {
+        e.strip().lower()
+        for e in (settings.ADMIN_EMAILS or [])
+        if isinstance(e, str) and e.strip()
+    }
+
+
+def is_admin_email(email: str, settings: Settings) -> bool:
+    if not is_auth_required(settings):
+        # Local dev without auth allows testing the Admin Access UI against the dev DB.
+        return True
+    normalized = email.strip().lower()
+    if not normalized:
+        return False
+    return normalized in get_normalized_admin_emails(settings)
 
 
 def _b64url_encode(data: bytes) -> str:
@@ -73,6 +100,8 @@ def create_session_token(email: str, secret: str, ttl_seconds: int) -> str:
 def verify_session_token(token: str, secret: str) -> str | None:
     if not token or not secret or "." not in token:
         return None
+    if token.startswith(_ACCESS_REQUEST_TOKEN_PREFIX):
+        return None
     parts = token.split(".")
     if len(parts) != 2:
         return None
@@ -88,6 +117,8 @@ def verify_session_token(token: str, secret: str) -> str | None:
         payload = json.loads(_b64url_decode(payload_b64).decode("utf-8"))
     except Exception:
         return None
+    if payload.get("purpose") is not None:
+        return None
     email = payload.get("email")
     exp = payload.get("exp")
     if not isinstance(email, str) or not isinstance(exp, (int, float)):
@@ -98,11 +129,71 @@ def verify_session_token(token: str, secret: str) -> str | None:
     return normalized or None
 
 
+def create_access_request_token(
+    email: str, name: str, secret: str, ttl_seconds: int = 600
+) -> str:
+    if not secret:
+        raise ValueError("SESSION_SECRET must not be empty")
+    now = int(time.time())
+    payload = {
+        "purpose": _ACCESS_REQUEST_PURPOSE,
+        "email": email.strip().lower(),
+        "name": (name or "").strip()[:120],
+        "iat": now,
+        "exp": now + ttl_seconds,
+    }
+    payload_b64 = _b64url_encode(
+        json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    )
+    signing_input = f"{_ACCESS_REQUEST_TOKEN_PREFIX}{payload_b64}".encode("ascii")
+    signature = hmac.new(
+        secret.encode("utf-8"), signing_input, hashlib.sha256
+    ).digest()
+    return f"{_ACCESS_REQUEST_TOKEN_PREFIX}{payload_b64}.{_b64url_encode(signature)}"
+
+
+def verify_access_request_token(token: str, secret: str) -> GoogleIdentity | None:
+    if not token or not secret or not token.startswith(_ACCESS_REQUEST_TOKEN_PREFIX):
+        return None
+    body = token[len(_ACCESS_REQUEST_TOKEN_PREFIX) :]
+    parts = body.split(".")
+    if len(parts) != 2:
+        return None
+    payload_b64, sig_b64 = parts
+    signing_input = f"{_ACCESS_REQUEST_TOKEN_PREFIX}{payload_b64}".encode("ascii")
+    expected_sig = _b64url_encode(
+        hmac.new(secret.encode("utf-8"), signing_input, hashlib.sha256).digest()
+    )
+    if not hmac.compare_digest(sig_b64, expected_sig):
+        return None
+    try:
+        payload = json.loads(_b64url_decode(payload_b64).decode("utf-8"))
+    except Exception:
+        return None
+    if payload.get("purpose") != _ACCESS_REQUEST_PURPOSE:
+        return None
+    email = payload.get("email")
+    name = payload.get("name", "")
+    exp = payload.get("exp")
+    if (
+        not isinstance(email, str)
+        or not isinstance(name, str)
+        or not isinstance(exp, (int, float))
+    ):
+        return None
+    if time.time() >= exp:
+        return None
+    normalized = email.strip().lower()
+    if not normalized:
+        return None
+    return GoogleIdentity(email=normalized, name=name.strip())
+
+
 def generate_csrf_token() -> str:
     return secrets.token_urlsafe(32)
 
 
-def _verify_google_id_token_sync(credential: str, client_id: str) -> str:
+def _verify_google_id_token_sync(credential: str, client_id: str) -> GoogleIdentity:
     idinfo = id_token.verify_oauth2_token(
         credential,
         google_requests.Request(),
@@ -116,10 +207,12 @@ def _verify_google_id_token_sync(credential: str, client_id: str) -> str:
     email = idinfo.get("email")
     if not isinstance(email, str) or not email.strip():
         raise ValueError("Google token missing email claim")
-    return email.strip().lower()
+    raw_name = idinfo.get("name")
+    name = raw_name.strip()[:120] if isinstance(raw_name, str) else ""
+    return GoogleIdentity(email=email.strip().lower(), name=name)
 
 
-async def verify_google_id_token(credential: str, client_id: str) -> str:
+async def verify_google_id_token(credential: str, client_id: str) -> GoogleIdentity:
     return await asyncio.to_thread(_verify_google_id_token_sync, credential, client_id)
 
 
@@ -139,6 +232,10 @@ class AllowlistManager:
         self.cache_ttl_seconds = cache_ttl_seconds
         self._cached_emails: set[str] | None = None
         self._last_loaded: float = 0.0
+
+    def invalidate(self) -> None:
+        self._cached_emails = None
+        self._last_loaded = 0.0
 
     async def get_allowed_emails(self, force_refresh: bool = False) -> set[str]:
         now = time.monotonic()
@@ -190,3 +287,33 @@ class AllowlistManager:
             allowed = await self.get_allowed_emails(force_refresh=True)
             return normalized in allowed
         return False
+
+    async def add_allowed_email(self, email: str) -> None:
+        normalized = email.strip().lower()
+        if not normalized or self.async_db_client is None:
+            return
+        doc_ref = self.async_db_client.collection("config").document("auth")
+        if self.async_db_limiter is not None:
+            async with self.async_db_limiter:
+                await doc_ref.set(
+                    {"allowed_emails": ArrayUnion([normalized])}, merge=True
+                )
+        else:
+            await doc_ref.set({"allowed_emails": ArrayUnion([normalized])}, merge=True)
+        self.invalidate()
+
+    async def remove_allowed_email(self, email: str) -> None:
+        normalized = email.strip().lower()
+        if not normalized or self.async_db_client is None:
+            return
+        doc_ref = self.async_db_client.collection("config").document("auth")
+        if self.async_db_limiter is not None:
+            async with self.async_db_limiter:
+                await doc_ref.set(
+                    {"allowed_emails": ArrayRemove([normalized])}, merge=True
+                )
+        else:
+            await doc_ref.set(
+                {"allowed_emails": ArrayRemove([normalized])}, merge=True
+            )
+        self.invalidate()

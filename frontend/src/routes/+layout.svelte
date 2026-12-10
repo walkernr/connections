@@ -2,6 +2,7 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import AdminAccessDialog from '#lib/components/AdminAccessDialog.svelte';
 	import Icon, { type IconName } from '#lib/components/Icon.svelte';
 	import LoginScreen from '#lib/components/LoginScreen.svelte';
 	import SettingsDialog from '#lib/components/SettingsDialog.svelte';
@@ -67,12 +68,30 @@
 				<div class="flex shrink-0 items-center gap-0.5 sm:absolute sm:top-5 sm:right-0">
 					<ThemePicker />
 					{#if authState.checked && authState.authenticated}
+						{#if authState.isAdmin}
+							<button
+								type="button"
+								onclick={() => (authState.adminDialogOpen = true)}
+								aria-label="Access Management"
+								title="Access Management"
+								class="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
+							>
+								<Icon name="shield" class="h-5 w-5" />
+								{#if authState.pendingAccessRequests > 0}
+									<span
+										class="absolute top-1 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-on-primary"
+									>
+										{authState.pendingAccessRequests}
+									</span>
+								{/if}
+							</button>
+						{/if}
 						<button
 							type="button"
 							onclick={() => (settingsState.open = true)}
 							aria-label="Game Settings"
 							title="Game Settings"
-							class="inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer"
+							class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
 						>
 							<Icon name="settings" class="h-5 w-5" />
 						</button>
@@ -82,7 +101,7 @@
 								onclick={() => authState.logout()}
 								aria-label="Sign Out"
 								title="Sign Out"
-								class="inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer"
+								class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
 							>
 								<Icon name="logout" class="h-5 w-5" />
 							</button>
@@ -130,7 +149,7 @@
 				<LoginScreen
 					googleClientId={authState.googleClientId}
 					initialError={authState.error}
-					onAuthenticated={() => authState.onAuthenticated()}
+					onAuthenticated={(me) => authState.onAuthenticated(me)}
 				/>
 			{:else}
 				{@render children()}
@@ -139,5 +158,6 @@
 	</div>
 
 	<SettingsDialog />
+	<AdminAccessDialog />
 	<Snackbar />
 </div>

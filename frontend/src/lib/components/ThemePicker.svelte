@@ -20,7 +20,7 @@
 		onclick={() => (open = !open)}
 		aria-label="Choose Material You theme"
 		title="Appearance & Palette"
-		class="inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer"
+		class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface sm:h-10 sm:w-10 cursor-pointer"
 	>
 		<Icon name="palette" class="h-5 w-5" />
 	</button>
