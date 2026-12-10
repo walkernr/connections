@@ -1,5 +1,5 @@
 # Stage 1: Build the SvelteKit frontend bundle
-FROM node:22.14-alpine AS frontend_builder
+FROM node:26.14-alpine AS frontend_builder
 
 WORKDIR /webapp
 
