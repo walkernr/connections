@@ -1,112 +1,114 @@
 # Connections
 
-This project is an implementation of the NYT Connections game, built with a Python FastAPI backend and a React/TypeScript frontend. The entire project is containerized with Docker and orchestrated with a unified Maven build, utilizing the Habushu plugin for Python integration. The puzzles are generated using the Gemini family of flagship Large Language Models from Google.
+An AI-powered word-grouping puzzle game inspired by NYT Connections, built with a **Python 3.13 / FastAPI** backend, a **SvelteKit 3 + Tailwind CSS v4 + Material 3 (Material You)** frontend, **Firestore** persistence, and **Google Gemini 4** on Vertex AI. The entire project is built via a unified Maven + Habushu pipeline into a single Cloud Run container.
+
+> **Disclaimer:** This is an independent open-source project and is not affiliated with or endorsed by The New York Times.
+
+## Features
+
+- **Gemini 4 Puzzle Generation:** Choose between Gemini 4 Hydrogen, Neon, and Carbon with configurable thinking levels (`LOW` / `MEDIUM` / `HIGH` / `XHIGH`), temperature, optional custom themes, and optional **Google Search grounding** for niche or current-event topics.
+- **Built-in Variety & Quality Controls:** Few-shot example sampling, soft creative seed-word sparks, a rolling Firestore taboo list of recent categories, and an `explanation`-before-`entries` structured output schema that doubles as tap-to-expand category explanations.
+- **Material 3 (Material You) UI:** Four tonal palettes (Garnet, Terracotta, Indigo, Sage) in Light and Dark modes, palette-harmonized difficulty colors, shareable spoiler-free emoji results with direct puzzle links, player stats, and a paginated puzzle archive.
+- **Low-Cost GCP Architecture (~$0/mo fixed):** Single scale-to-zero Cloud Run service serving both the static SvelteKit SPA and FastAPI API, authenticated via Google Sign-In (`google-auth`) and a Firestore email allowlist, with optional free Cloud Run custom domain mapping.
 
 ## Project Structure
 
-- `backend/`: FastAPI application serving the game API.
-  - `schemas/`: Pydantic models for the API requests and responses.
-  - `generator/`: Python module for generating new game puzzles using a Language Model.
-  - `session/`: Python module for managing the state of an active game.
-- `frontend/`: React + Vite + TypeScript frontend application for the user interface.
-- `docker/app-docker/`: Multi-stage `Dockerfile` bundling the React frontend and FastAPI backend into a single Cloud Run container.
-- `docker-compose.yaml`: Orchestrates the unified app container for local deployment.
-- `deploy.sh`: Idempotent GCP deployment script (single Cloud Run service + free domain mapping + Secret Manager session key).
-- `pom.xml`: Root Maven POM for building all modules.
+- `backend/`: Python workspace managed by Maven + Habushu (`uv`).
+  - `schemas/`: Pydantic models for puzzles, sessions, players, and archive pagination.
+  - `generator/`: Gemini 4 puzzle generator, system prompt, and structured response schema.
+  - `session/`: Stateful game engine, guess history, and player stats tracking.
+  - `settings/`: Pydantic settings loaded from `.env` / environment variables.
+  - `api/`: FastAPI app serving `/api/*` and the compiled SvelteKit static bundle.
+- `frontend/`: SvelteKit 3 + Svelte 5 + Tailwind CSS v4 + TypeScript frontend.
+- `docker/app-docker/`: Multi-stage `Dockerfile` bundling the frontend and backend into one container.
+- `scripts/convert_nyt_examples.py`: Utility to convert external NYT Connections JSON archives into the native examples schema.
+- `docker-compose.yaml`: Local container orchestration.
+- `deploy.sh`: Idempotent GCP deployment script.
 
-## How to Run
-
-## Local Deployment
-
-This workflow is ideal for day-to-day development and provides the fastest feedback loop with Hot Module Replacement (HMR).
+## Local Development
 
 ### Prerequisites
 
-- Java (JDK 17+)
-- Apache Maven (or `mvnd`)
+- Java (JDK 17+) and Apache Maven (or `mvnd`)
 - Docker and Docker Compose
+- Google Cloud CLI (`gcloud`) with Vertex AI and Firestore enabled in your GCP project
 
-### Running for Development
+### Setup & Run
 
 1. **Configure Environment:**
-    Create a `.env` file in the project root. At a minimum, you must add your Gemini API details.
 
-    ```env
-    # .env
-    DEPLOYMENT_ENV=local
-    GCLOUD_PROJECT=your-gcp-project-id
-    GCLOUD_LOCATION=global
-    ALLOWED_HOSTS='["http://localhost:5173", "http://127.0.0.1:5173"]'
-    DEV_FIREBASE_DB=connections-dev
-    SAT_FIREBASE_DB=connections-sat
-    DB_ASYNC_RATE=100
-    DB_ASYNC_PERIOD=60
-    MODEL_NAME=gemini-4-hydrogen
-    MODEL_THINKING_LEVEL=LOW
-    MODEL_GENERATION_TEMPERATURE=1
-    MODEL_ASYNC_RATE=100
-    MODEL_ASYNC_PERIOD=60
-    MODEL_RETRY_ATTEMPTS=5
-    MODEL_RETRY_INITIAL_DELAY=1.0
-    MODEL_RETRY_MAX_DELAY=10.0
-    MODEL_RETRY_EXP_BASE=2.0
-    MODEL_RETRY_JITTER=0.5
-    MODEL_RETRY_STATUS_CODES='[429, 500, 502, 503, 504]'
-    MAX_CREATION_RETRIES=5
-    N_CONNECTIONS=4
-    N_ENTRIES=4
-    MAX_MISTAKES=4
-    ```
+   Copy `.env.sample` to `.env` and set your `GCLOUD_PROJECT` (and Firestore database name if different from `connections-dev`):
 
-1. **Build Images with Maven:**
-    This command builds the Docker images required by `docker-compose`. Using `mvnd` is highly recommended for speed.
+   ```bash
+   cp .env.sample .env
+   ```
 
-    ```bash
-    # Use mvnd for a much faster build
-    mvnd clean install
-    ```
+2. **Authenticate with Google Cloud:**
 
-1. **Run with Docker Compose:**
-    Authenticate with Google Cloud Platform.
+   ```bash
+   gcloud auth application-default login
+   ```
 
-    ```bash
-    gcloud auth application-default login
-    ```
+   `docker-compose.yaml` mounts `${HOME}/.config/gcloud/application_default_credentials.json` automatically (override via `GOOGLE_ADC_PATH` in `.env` if needed).
 
-    This starts the `backend` and `frontend` services.
+3. **Build and Run:**
 
-    ```bash
-    docker-compose up
-    ```
+   ```bash
+   mvnd clean install -pl docker/app-docker -am
+   docker-compose up
+   ```
 
-1. **Access the Application:**
-   - **App & Frontend:** [http://localhost:5173](http://localhost:5173)
-   - **Backend API Docs:** [http://localhost:5173/docs](http://localhost:5173/docs)
+4. **Open the App:**
+   - **Web App:** [http://localhost:5173](http://localhost:5173)
+   - **API Docs:** [http://localhost:5173/docs](http://localhost:5173/docs)
 
----
----
+## Example Puzzles & Seed Vocabulary
+
+The repo bundles 100 original, AGPLv3-licensed synthetic puzzles in `backend/api/src/api/resources/examples.json` using the native schema:
+
+```json
+[
+  {
+    "true_connections": [
+      {
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "CATEGORY TITLE",
+        "entries": ["WORD1", "WORD2", "WORD3", "WORD4"]
+      }
+    ]
+  }
+]
+```
+
+If you'd like to use a larger external archive (such as [Eyefyre/NYT-Connections-Answers](https://github.com/Eyefyre/NYT-Connections-Answers)) for local builds and Cloud Run deployments without committing it to git:
+
+- **Drop-in gitignored override (recommended for Cloud Run & Docker):**
+  ```bash
+  python3 scripts/convert_nyt_examples.py connections.json backend/api/src/api/resources/examples.local.json
+  ```
+  If `backend/api/src/api/resources/examples.local.json` exists, it is automatically packaged into the container and loaded ahead of the bundled `examples.json` while remaining gitignored.
+- **Or point `EXAMPLES_PATH` directly at a file in `.env`** — the loader auto-detects both the native schema and Eyefyre's JSON format.
 
 ## GCP Deployment (Single Cloud Run Service + Google Sign-In)
 
-This architecture runs at **~$0/month fixed cost** (no External Load Balancer or VPC Access Connector):
+### Architecture
 
-### Overview of Architecture
-
-- A single **Cloud Run** service (`connections-app`) serving both the React SPA (`/`) and FastAPI API (`/api/*`), scaling to zero when idle.
+- A single **Cloud Run** service serving both the SvelteKit SPA (`/`) and FastAPI API (`/api/*`), scaling to zero when idle (`--max-instances` configurable in `.env`).
 - A dedicated **Backend Service Account** with least-privilege IAM roles for Vertex AI (`roles/aiplatform.user`), Firestore (`roles/datastore.user`), and the session signing secret (`roles/secretmanager.secretAccessor`).
-- **Google Sign-In** (Google Identity Services) verified server-side with `google-auth`, gated by a **Firestore allowlist** (`config/auth.allowed_emails`), using signed `HttpOnly` cookies (`__Host-connections_session`) and double-submit CSRF tokens.
-- **Cloud Run Custom Domain Mapping** with a free **Google-managed SSL certificate** (e.g., `https://www.your-domain.com`).
+- **Google Sign-In** (Google Identity Services) verified server-side with `google-auth`, gated by a **Firestore allowlist** (`config/auth.allowed_emails`), using signed `HttpOnly` cookies (`__Host-connections_session`) and double-submit CSRF protection.
+- **Optional Custom Domain Mapping** with a free **Google-managed SSL certificate** (leave `CUSTOM_DOMAIN` blank in `.env` to use Cloud Run's default `*.run.app` URL).
 
 ### Managing Authorized Users
 
-Authorized emails are stored in Firestore (`connections-sat` → collection `config` → document `auth` → field `allowed_emails`). Add or remove emails directly in the Firestore Console—changes take effect within 60 seconds with no redeploy.
+Authorized emails are stored in Firestore (`$SAT_FIREBASE_DB` → collection `config` → document `auth` → field `allowed_emails`). Add or remove emails directly in the Firestore Console — changes take effect within 60 seconds with no redeploy.
 
-### Deploying to GCP
+### Deploying
 
-1. Configure `gcp.env` with `GCLOUD_PROJECT`, `GCP_REGION`, `ARTIFACT_REPO`, `CUSTOM_DOMAIN`, `GOOGLE_OAUTH_CLIENT_ID` (or existing `IAP_OAUTH_CLIENT_ID`), and `IAP_USER_EMAIL` (bootstrap owner email).
-2. Ensure your custom domain is verified in GCP (`gcloud domains verify your-domain.com`) and point your `www` DNS `CNAME` record to `ghs.googlehosted.com`.
-3. Run the idempotent deployment script:
+1. Fill in the **GCP Cloud Run Deployment** section of `.env` (`GCLOUD_PROJECT`, `GCP_REGION`, `ARTIFACT_REPO`, `SERVICE_NAME`, `GOOGLE_OAUTH_CLIENT_ID`, `OWNER_EMAIL`, and optionally `CUSTOM_DOMAIN`).
+2. Add your app origin (`https://your-domain.com` or your `*.run.app` URL) to **Authorized JavaScript origins** on your Google OAuth 2.0 Web Client in GCP Console.
+3. If using a custom domain, verify domain ownership in GCP (`gcloud domains verify your-domain.com`) and point your DNS `CNAME` record to `ghs.googlehosted.com`.
+4. Run the idempotent deployment script:
 
-```bash
-bash deploy.sh
-```
+   ```bash
+   bash deploy.sh
+   ```

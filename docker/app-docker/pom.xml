@@ -44,8 +44,9 @@
         <profile>
             <id>gcp-build</id>
             <properties>
+                <docker.image.uri>${env.GCP_REGION}-docker.pkg.dev/${env.GCLOUD_PROJECT}/${env.ARTIFACT_REPO}/${env.SERVICE_NAME}:${docker.build.image.tag}</docker.image.uri>
                 <docker.build.command.args>
-                    --tag us-central1-docker.pkg.dev/${env.GCLOUD_PROJECT}/connections-repo/connections-app:${docker.build.image.tag}
+                    --tag ${docker.image.uri}
                     --load
                     .
                 </docker.build.command.args>
@@ -76,7 +77,7 @@
                 </executions>
             </plugin>
 
-            <!-- Copy React frontend source into target/webapp for the multi-stage Docker build -->
+            <!-- Copy SvelteKit frontend source into target/webapp for the multi-stage Docker build -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>

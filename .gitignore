@@ -2,6 +2,7 @@
 *log.txt
 cert.pem
 key.pem
+backend/api/src/api/resources/examples.local.json
 
 # IDE
 .idea/

@@ -1,3 +1,7 @@
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from collections import deque
 from pathlib import Path
@@ -142,7 +146,82 @@ class TestGameGenerator(unittest.TestCase):
         bad_diff.true_connections[1].difficulty = "STRAIGHTFORWARD"
         self.assertTrue(self.generator.check_difficulties(bad_diff))
 
-    def test_nyt_archive_difficulty_mapping(self):
+    def test_nyt_archive_difficulty_mapping_and_converter(self):
+        nyt_fixture = [
+            {
+                "id": 1,
+                "date": "2023-06-12",
+                "answers": [
+                    {
+                        "level": 0,
+                        "group": "WET WEATHER",
+                        "members": ["HAIL", "RAIN", "SLEET", "SNOW"],
+                    },
+                    {
+                        "level": 1,
+                        "group": "NBA TEAMS",
+                        "members": ["BUCKS", "HEAT", "JAZZ", "NETS"],
+                    },
+                    {
+                        "level": 2,
+                        "group": "KEYBOARD KEYS",
+                        "members": ["OPTION", "RETURN", "SHIFT", "TAB"],
+                    },
+                    {
+                        "level": 3,
+                        "group": "PALINDROMES",
+                        "members": ["KAYAK", "LEVEL", "MOM", "RACECAR"],
+                    },
+                ],
+            },
+            {
+                "id": 2,
+                "date": "2023-06-13",
+                "answers": [
+                    {"level": -1, "group": "INVALID", "members": ["A", "B", "C", "D"]},
+                ],
+            },
+        ]
+        script_path = (
+            Path(__file__).resolve().parents[3] / "scripts" / "convert_nyt_examples.py"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            nyt_path = Path(tmp) / "nyt.json"
+            native_path = Path(tmp) / "native.json"
+            nyt_path.write_text(json.dumps(nyt_fixture), encoding="utf-8")
+
+            # Auto-detect Eyefyre NYT format directly in load_examples
+            loaded_nyt = load_examples(nyt_path)
+            self.assertEqual(len(loaded_nyt), 1)
+            first = {
+                c.description: c.difficulty.value
+                for c in loaded_nyt[0].true_connections
+            }
+            self.assertEqual(first["WET WEATHER"], "STRAIGHTFORWARD")
+            self.assertEqual(first["NBA TEAMS"], "CHALLENGING")
+            self.assertEqual(first["KEYBOARD KEYS"], "SUBTLE")
+            self.assertEqual(first["PALINDROMES"], "TRICKY")
+
+            # Convert to native schema via CLI script and verify load_examples auto-detects it
+            subprocess.run(
+                [sys.executable, str(script_path), str(nyt_path), str(native_path)],
+                check=True,
+                capture_output=True,
+            )
+            raw_native = json.loads(native_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(raw_native), 1)
+            self.assertIn("true_connections", raw_native[0])
+            self.assertNotIn("explanation", raw_native[0]["true_connections"][0])
+
+            loaded_native = load_examples(native_path)
+            self.assertEqual(len(loaded_native), 1)
+            native_map = {
+                c.description: c.difficulty.value
+                for c in loaded_native[0].true_connections
+            }
+            self.assertEqual(native_map, first)
+
+    def test_bundled_examples_archive_validity(self):
         examples_path = (
             Path(__file__).resolve().parents[1]
             / "src"
@@ -151,12 +230,14 @@ class TestGameGenerator(unittest.TestCase):
             / "examples.json"
         )
         loaded = load_examples(examples_path)
-        self.assertGreater(len(loaded), 100)
-        first = {c.description: c.difficulty.value for c in loaded[0].true_connections}
-        self.assertEqual(first["WET WEATHER"], "STRAIGHTFORWARD")
-        self.assertEqual(first["NBA TEAMS"], "CHALLENGING")
-        self.assertEqual(first["KEYBOARD KEYS"], "SUBTLE")
-        self.assertEqual(first["PALINDROMES"], "TRICKY")
+        self.assertGreaterEqual(len(loaded), 50)
+        for game in loaded:
+            self.assertEqual(len(game.true_connections), 4)
+            self.assertFalse(self.generator.check_duplicates(game))
+            self.assertFalse(self.generator.check_difficulties(game))
+            for conn in game.true_connections:
+                self.assertEqual(len(conn.entries), 4)
+                self.assertIsNone(conn.explanation)
 
 
 if __name__ == "__main__":

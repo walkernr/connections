@@ -39,12 +39,16 @@
 
 	--color-diff-yellow-bg: var(--conn-diff-yellow-bg);
 	--color-diff-yellow-fg: var(--conn-diff-yellow-fg);
+	--color-diff-yellow-bar: var(--conn-diff-yellow-bar);
 	--color-diff-green-bg: var(--conn-diff-green-bg);
 	--color-diff-green-fg: var(--conn-diff-green-fg);
+	--color-diff-green-bar: var(--conn-diff-green-bar);
 	--color-diff-blue-bg: var(--conn-diff-blue-bg);
 	--color-diff-blue-fg: var(--conn-diff-blue-fg);
+	--color-diff-blue-bar: var(--conn-diff-blue-bar);
 	--color-diff-purple-bg: var(--conn-diff-purple-bg);
 	--color-diff-purple-fg: var(--conn-diff-purple-fg);
+	--color-diff-purple-bar: var(--conn-diff-purple-bar);
 
 	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
 	--font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -107,12 +111,16 @@
 	/* Harmonized Connections Difficulties (Warm Mulberry / Rose-Stone) */
 	--conn-diff-yellow-bg: #f3dfa8;
 	--conn-diff-yellow-fg: #342705;
+	--conn-diff-yellow-bar: #c4982b;
 	--conn-diff-green-bg: #cfe2c0;
 	--conn-diff-green-fg: #1c2d12;
+	--conn-diff-green-bar: #588a43;
 	--conn-diff-blue-bg: #cedbf0;
 	--conn-diff-blue-fg: #162640;
+	--conn-diff-blue-bar: #4f77b3;
 	--conn-diff-purple-bg: #e6c8e4;
 	--conn-diff-purple-fg: #371636;
+	--conn-diff-purple-bar: #964f92;
 }
 
 [data-palette='garnet'][data-mode='dark'] {
@@ -142,12 +150,16 @@
 	/* Harmonized Connections Difficulties (Deep Mulberry / Rose-Stone) */
 	--conn-diff-yellow-bg: #5c491d;
 	--conn-diff-yellow-fg: #fae8b6;
+	--conn-diff-yellow-bar: #e3c26b;
 	--conn-diff-green-bg: #2f4a28;
 	--conn-diff-green-fg: #d5ecc4;
+	--conn-diff-green-bar: #93c47d;
 	--conn-diff-blue-bg: #293f60;
 	--conn-diff-blue-fg: #d6e3fa;
+	--conn-diff-blue-bar: #8eb3e6;
 	--conn-diff-purple-bg: #5a2b58;
 	--conn-diff-purple-fg: #f3d4f0;
+	--conn-diff-purple-bar: #d696d1;
 }
 
 /* ============================================================================
@@ -180,12 +192,16 @@
 	/* Harmonized Connections Difficulties (Warm Clay, Ochre & Olive) */
 	--conn-diff-yellow-bg: #efe1a2;
 	--conn-diff-yellow-fg: #2e2503;
+	--conn-diff-yellow-bar: #b8952c;
 	--conn-diff-green-bg: #d0dfc0;
 	--conn-diff-green-fg: #1c2b10;
+	--conn-diff-green-bar: #618545;
 	--conn-diff-blue-bg: #cadbe6;
 	--conn-diff-blue-fg: #142733;
+	--conn-diff-blue-bar: #4c7c99;
 	--conn-diff-purple-bg: #e2cbe0;
 	--conn-diff-purple-fg: #321930;
+	--conn-diff-purple-bar: #8c5587;
 }
 
 [data-palette='terracotta'][data-mode='dark'] {
@@ -215,12 +231,16 @@
 	/* Harmonized Connections Difficulties (Deep Ochre, Olive & Fig) */
 	--conn-diff-yellow-bg: #57481a;
 	--conn-diff-yellow-fg: #f6ebb4;
+	--conn-diff-yellow-bar: #dec66a;
 	--conn-diff-green-bg: #344726;
 	--conn-diff-green-fg: #d9e9c7;
+	--conn-diff-green-bar: #99be7c;
 	--conn-diff-blue-bg: #284152;
 	--conn-diff-blue-fg: #d3e5f2;
+	--conn-diff-blue-bar: #8ab8d4;
 	--conn-diff-purple-bg: #51314d;
 	--conn-diff-purple-fg: #eed6eb;
+	--conn-diff-purple-bar: #cb99c5;
 }
 
 /* ============================================================================
@@ -253,12 +273,16 @@
 	/* Harmonized Connections Difficulties (Cool Mist, Cornflower & Iris) */
 	--conn-diff-yellow-bg: #efe3b0;
 	--conn-diff-yellow-fg: #2c2505;
+	--conn-diff-yellow-bar: #b39532;
 	--conn-diff-green-bg: #c9e4d2;
 	--conn-diff-green-fg: #102d1d;
+	--conn-diff-green-bar: #448c66;
 	--conn-diff-blue-bg: #c9dafc;
 	--conn-diff-blue-fg: #0b2252;
+	--conn-diff-blue-bar: #4a72bd;
 	--conn-diff-purple-bg: #e3cff5;
 	--conn-diff-purple-fg: #2c1440;
+	--conn-diff-purple-bar: #8459ab;
 }
 
 [data-palette='indigo'][data-mode='dark'] {
@@ -288,12 +312,16 @@
 	/* Harmonized Connections Difficulties (Deep Slate, Pine & Twilight) */
 	--conn-diff-yellow-bg: #52461d;
 	--conn-diff-yellow-fg: #f5eab8;
+	--conn-diff-yellow-bar: #dbc46e;
 	--conn-diff-green-bg: #1f4a37;
 	--conn-diff-green-fg: #c9eedb;
+	--conn-diff-green-bar: #7ec7a3;
 	--conn-diff-blue-bg: #244075;
 	--conn-diff-blue-fg: #d6e2ff;
+	--conn-diff-blue-bar: #8db0f0;
 	--conn-diff-purple-bg: #4c3266;
 	--conn-diff-purple-fg: #ecd8fc;
+	--conn-diff-purple-bar: #c49ee6;
 }
 
 /* ============================================================================
@@ -326,12 +354,16 @@
 	/* Harmonized Connections Difficulties (Botanical Wheat, Eucalyptus & Thistle) */
 	--conn-diff-yellow-bg: #ede2ab;
 	--conn-diff-yellow-fg: #2b2504;
+	--conn-diff-yellow-bar: #ad9434;
 	--conn-diff-green-bg: #c2e8ce;
 	--conn-diff-green-fg: #0a311e;
+	--conn-diff-green-bar: #3d875e;
 	--conn-diff-blue-bg: #c7e0ef;
 	--conn-diff-blue-fg: #0e2a3b;
+	--conn-diff-blue-bar: #447e9e;
 	--conn-diff-purple-bg: #dfd0ea;
 	--conn-diff-purple-fg: #2b1938;
+	--conn-diff-purple-bar: #7d5b99;
 }
 
 [data-palette='sage'][data-mode='dark'] {
@@ -361,12 +393,16 @@
 	/* Harmonized Connections Difficulties (Deep Lichen, Forest & Thistle) */
 	--conn-diff-yellow-bg: #4f461c;
 	--conn-diff-yellow-fg: #f3e9b5;
+	--conn-diff-yellow-bar: #d9c56f;
 	--conn-diff-green-bg: #1b4b34;
 	--conn-diff-green-fg: #c6eed6;
+	--conn-diff-green-bar: #7bc79b;
 	--conn-diff-blue-bg: #214559;
 	--conn-diff-blue-fg: #cfe6f5;
+	--conn-diff-blue-bar: #85bad9;
 	--conn-diff-purple-bg: #473257;
 	--conn-diff-purple-fg: #ead9f5;
+	--conn-diff-purple-bar: #bf9fd9;
 }
 
 /* ============================================================================

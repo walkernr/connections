@@ -65,6 +65,10 @@ class Settings(BaseSettings):
     STATIC_DIR: str = Field(
         "", description="Optional directory path containing built frontend assets"
     )
+    EXAMPLES_PATH: str = Field(
+        "",
+        description="Optional path to a custom examples JSON file (native or NYT archive format)",
+    )
     AUTH_REQUIRED: bool | None = Field(
         None,
         description="Override auth requirement; defaults to True when DEPLOYMENT_ENV is gcp",

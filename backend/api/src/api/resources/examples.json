@@ -1,12 +1,10 @@
 [
   {
-    "id": 1,
-    "date": "2025-01-01",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "MOVE EFFORTLESSLY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "MOVE EFFORTLESSLY",
+        "entries": [
           "COAST",
           "DRIFT",
           "FLOAT",
@@ -14,9 +12,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF A TABLE LAMP",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF A TABLE LAMP",
+        "entries": [
           "FINIAL",
           "HARP",
           "SHADE",
@@ -24,9 +22,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ NOTE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ NOTE",
+        "entries": [
           "BANK",
           "FOOT",
           "GRACE",
@@ -34,9 +32,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF MAMMALS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF MAMMALS",
+        "entries": [
           "BARE",
           "DEAR",
           "HAIR",
@@ -46,13 +44,11 @@
     ]
   },
   {
-    "id": 2,
-    "date": "2025-01-02",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SHADES OF RED",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SHADES OF RED",
+        "entries": [
           "BURGUNDY",
           "CRIMSON",
           "SCARLET",
@@ -60,9 +56,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PROGRAMMING LANGUAGES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PROGRAMMING LANGUAGES",
+        "entries": [
           "PYTHON",
           "RUBY",
           "RUST",
@@ -70,9 +66,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ ENGINE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ ENGINE",
+        "entries": [
           "FIRE",
           "GAME",
           "JET",
@@ -80,9 +76,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "CONTRONYMS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "CONTRONYMS",
+        "entries": [
           "DUST",
           "SANCTION",
           "SCREEN",
@@ -92,13 +88,11 @@
     ]
   },
   {
-    "id": 3,
-    "date": "2025-01-03",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "UNITS OF WEIGHT",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "UNITS OF WEIGHT",
+        "entries": [
           "CARAT",
           "OUNCE",
           "POUND",
@@ -106,9 +100,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CLERGY TITLES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CLERGY TITLES",
+        "entries": [
           "BISHOP",
           "CARDINAL",
           "DEACON",
@@ -116,9 +110,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "SOLAR ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "SOLAR ___",
+        "entries": [
           "ECLIPSE",
           "FLARE",
           "PANEL",
@@ -126,9 +120,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HETERONYMS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HETERONYMS",
+        "entries": [
           "BASS",
           "BOW",
           "LEAD",
@@ -138,13 +132,11 @@
     ]
   },
   {
-    "id": 4,
-    "date": "2025-01-04",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "CUTTING IMPLEMENTS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "CUTTING IMPLEMENTS",
+        "entries": [
           "CLEAVER",
           "MACHETE",
           "SCALPEL",
@@ -152,9 +144,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "UNITS OF MEASUREMENT",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "UNITS OF MEASUREMENT",
+        "entries": [
           "BAR",
           "FOOT",
           "KNOT",
@@ -162,9 +154,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "WIND ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "WIND ___",
+        "entries": [
           "CHIME",
           "MILL",
           "PIPE",
@@ -172,9 +164,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF GREEK LETTERS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF GREEK LETTERS",
+        "entries": [
           "NEW",
           "PIE",
           "ROW",
@@ -184,13 +176,11 @@
     ]
   },
   {
-    "id": 5,
-    "date": "2025-01-05",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "ANIMAL DWELLINGS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "ANIMAL DWELLINGS",
+        "entries": [
           "BURROW",
           "HIVE",
           "LAIR",
@@ -198,9 +188,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FENCING TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FENCING TERMS",
+        "entries": [
           "FOIL",
           "LUNGE",
           "PARRY",
@@ -208,9 +198,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BAND",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BAND",
+        "entries": [
           "BRASS",
           "GARAGE",
           "RUBBER",
@@ -218,9 +208,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "CONTRONYMS (WORDS THAT ARE THEIR OWN OPPOSITES)",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "CONTRONYMS (WORDS THAT ARE THEIR OWN OPPOSITES)",
+        "entries": [
           "CLEAVE",
           "DUST",
           "OVERSIGHT",
@@ -230,13 +220,11 @@
     ]
   },
   {
-    "id": 6,
-    "date": "2025-01-06",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "OFFICE SUPPLIES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "OFFICE SUPPLIES",
+        "entries": [
           "BINDER",
           "ERASER",
           "FOLDER",
@@ -244,9 +232,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PUT UP WITH",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PUT UP WITH",
+        "entries": [
           "ABIDE",
           "BEAR",
           "BROOK",
@@ -254,9 +242,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ JACKET",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ JACKET",
+        "entries": [
           "DUST",
           "LIFE",
           "STRAIT",
@@ -264,9 +252,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "ENDING WITH A SPELLED-OUT NUMBER",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "ENDING WITH A SPELLED-OUT NUMBER",
+        "entries": [
           "ATONE",
           "CANINE",
           "HEIGHT",
@@ -276,13 +264,11 @@
     ]
   },
   {
-    "id": 7,
-    "date": "2025-01-07",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "BREAK OR RUPTURE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "BREAK OR RUPTURE",
+        "entries": [
           "BREACH",
           "CRACK",
           "FRACTURE",
@@ -290,9 +276,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FAMOUS GUITAR BRANDS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FAMOUS GUITAR BRANDS",
+        "entries": [
           "FENDER",
           "GIBSON",
           "MARTIN",
@@ -300,9 +286,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ PERIOD",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ PERIOD",
+        "entries": [
           "GRACE",
           "PAY",
           "TRIAL",
@@ -310,9 +296,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "CAPITONYMS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "CAPITONYMS",
+        "entries": [
           "AUGUST",
           "MARCH",
           "POLISH",
@@ -322,13 +308,11 @@
     ]
   },
   {
-    "id": 8,
-    "date": "2025-01-08",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "COASTAL BODIES OF WATER",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "COASTAL BODIES OF WATER",
+        "entries": [
           "COVE",
           "FJORD",
           "GULF",
@@ -336,9 +320,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "TYPES OF WINDOWS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "TYPES OF WINDOWS",
+        "entries": [
           "BAY",
           "BOW",
           "CASEMENT",
@@ -346,9 +330,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BELT",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BELT",
+        "entries": [
           "ASTEROID",
           "BLACK",
           "CONVEYOR",
@@ -356,9 +340,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF PAST-TENSE VERBS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF PAST-TENSE VERBS",
+        "entries": [
           "BLUE",
           "FLU",
           "ROAD",
@@ -368,13 +352,11 @@
     ]
   },
   {
-    "id": 9,
-    "date": "2025-01-09",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "THINGS WORN AROUND THE NECK",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "THINGS WORN AROUND THE NECK",
+        "entries": [
           "ASCOT",
           "CHOKER",
           "COLLAR",
@@ -382,9 +364,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "TAKE INTO CUSTODY",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "TAKE INTO CUSTODY",
+        "entries": [
           "BOOK",
           "CUFF",
           "NAB",
@@ -392,9 +374,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "COLD ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "COLD ___",
+        "entries": [
           "CASE",
           "FEET",
           "SHOULDER",
@@ -402,9 +384,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "SOUNDING LIKE TWO LETTERS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "SOUNDING LIKE TWO LETTERS",
+        "entries": [
           "DECAY",
           "EMPTY",
           "ENVY",
@@ -414,13 +396,11 @@
     ]
   },
   {
-    "id": 10,
-    "date": "2025-01-10",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "NATURAL OUTER COVERINGS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "NATURAL OUTER COVERINGS",
+        "entries": [
           "COCOON",
           "HUSK",
           "POD",
@@ -428,9 +408,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "AREAS OF A COURTROOM",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "AREAS OF A COURTROOM",
+        "entries": [
           "BAR",
           "BENCH",
           "DOCK",
@@ -438,9 +418,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "TIME ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "TIME ___",
+        "entries": [
           "BOMB",
           "CAPSULE",
           "SHARE",
@@ -448,9 +428,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF BODY PARTS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF BODY PARTS",
+        "entries": [
           "MUSSEL",
           "SOUL",
           "VAIN",
@@ -460,13 +440,11 @@
     ]
   },
   {
-    "id": 11,
-    "date": "2025-01-11",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "CYLINDRICAL CONTAINERS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "CYLINDRICAL CONTAINERS",
+        "entries": [
           "BARREL",
           "CASK",
           "DRUM",
@@ -474,9 +452,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "GOLF TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "GOLF TERMS",
+        "entries": [
           "BUNKER",
           "EAGLE",
           "FAIRWAY",
@@ -484,9 +462,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ ROOM",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ ROOM",
+        "entries": [
           "ELBOW",
           "GREEN",
           "LOCKER",
@@ -494,9 +472,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "STARTING WITH A BIRD",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "STARTING WITH A BIRD",
+        "entries": [
           "CROWN",
           "GULLIBLE",
           "SWANKY",
@@ -506,13 +484,11 @@
     ]
   },
   {
-    "id": 12,
-    "date": "2025-01-12",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SMALL OR VACATION HOUSES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SMALL OR VACATION HOUSES",
+        "entries": [
           "CABIN",
           "CHALET",
           "COTTAGE",
@@ -520,9 +496,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "HANGING PARTY DECORATIONS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "HANGING PARTY DECORATIONS",
+        "entries": [
           "BUNTING",
           "FESTOON",
           "GARLAND",
@@ -530,9 +506,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CHEESE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CHEESE",
+        "entries": [
           "CREAM",
           "GOAT",
           "STRING",
@@ -540,9 +516,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "PORTMANTEAUS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "PORTMANTEAUS",
+        "entries": [
           "BRUNCH",
           "MOTEL",
           "SMOG",
@@ -552,13 +528,11 @@
     ]
   },
   {
-    "id": 13,
-    "date": "2025-01-13",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "DINER FIXTURES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "DINER FIXTURES",
+        "entries": [
           "BOOTH",
           "COUNTER",
           "JUKEBOX",
@@ -566,9 +540,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "ABANDON",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "ABANDON",
+        "entries": [
           "DESERT",
           "FORSAKE",
           "MAROON",
@@ -576,9 +550,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "SECOND ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "SECOND ___",
+        "entries": [
           "CHANCE",
           "FIDDLE",
           "NATURE",
@@ -586,9 +560,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "ONE-NAME MUSICIANS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "ONE-NAME MUSICIANS",
+        "entries": [
           "PRINCE",
           "SEAL",
           "STING",
@@ -598,13 +572,11 @@
     ]
   },
   {
-    "id": 14,
-    "date": "2025-01-14",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "CHURCH FEATURES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "CHURCH FEATURES",
+        "entries": [
           "ALTAR",
           "FONT",
           "NAVE",
@@ -612,9 +584,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CHEAT OR SWINDLE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CHEAT OR SWINDLE",
+        "entries": [
           "BILK",
           "CON",
           "FLEECE",
@@ -622,9 +594,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ POINT",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ POINT",
+        "entries": [
           "BULLET",
           "FOCAL",
           "MELTING",
@@ -632,9 +604,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF WEATHER WORDS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF WEATHER WORDS",
+        "entries": [
           "HALE",
           "MISSED",
           "REIGN",
@@ -644,13 +616,11 @@
     ]
   },
   {
-    "id": 15,
-    "date": "2025-01-15",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "WADING BIRDS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "WADING BIRDS",
+        "entries": [
           "EGRET",
           "FLAMINGO",
           "HERON",
@@ -658,9 +628,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "SKIING TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "SKIING TERMS",
+        "entries": [
           "GONDOLA",
           "MOGUL",
           "PISTE",
@@ -668,9 +638,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "PAPER ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "PAPER ___",
+        "entries": [
           "CLIP",
           "CRANE",
           "TIGER",
@@ -678,9 +648,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "WORDS DERIVED FROM ROMAN DEITIES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "WORDS DERIVED FROM ROMAN DEITIES",
+        "entries": [
           "CEREAL",
           "JOVIAL",
           "MARTIAL",
@@ -690,13 +660,11 @@
     ]
   },
   {
-    "id": 16,
-    "date": "2025-01-16",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "TYPES OF WALL ART",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "TYPES OF WALL ART",
+        "entries": [
           "FRESCO",
           "MOSAIC",
           "MURAL",
@@ -704,9 +672,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "STAGGER OR SWAY",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "STAGGER OR SWAY",
+        "entries": [
           "FALTER",
           "LURCH",
           "REEL",
@@ -714,9 +682,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BLOCK",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BLOCK",
+        "entries": [
           "AUCTION",
           "CINDER",
           "MENTAL",
@@ -724,9 +692,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS WITH A BRIDGE",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS WITH A BRIDGE",
+        "entries": [
           "GLASSES",
           "GUITAR",
           "NOSE",
@@ -736,13 +704,11 @@
     ]
   },
   {
-    "id": 17,
-    "date": "2025-01-17",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SMALL MECHANICAL DEVICES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SMALL MECHANICAL DEVICES",
+        "entries": [
           "CONTRAPTION",
           "GADGET",
           "GIZMO",
@@ -750,9 +716,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "ITALIAN MUSICAL TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "ITALIAN MUSICAL TERMS",
+        "entries": [
           "ADAGIO",
           "FORTE",
           "LARGO",
@@ -760,9 +726,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "GRAND ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "GRAND ___",
+        "entries": [
           "CANYON",
           "FINALE",
           "PIANO",
@@ -770,9 +736,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "CLASSIC COCKTAILS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "CLASSIC COCKTAILS",
+        "entries": [
           "COSMOPOLITAN",
           "MANHATTAN",
           "SCREWDRIVER",
@@ -782,13 +748,11 @@
     ]
   },
   {
-    "id": 18,
-    "date": "2025-01-18",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SHOUT LOUDLY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SHOUT LOUDLY",
+        "entries": [
           "BELLOW",
           "HOLLER",
           "ROAR",
@@ -796,9 +760,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "NAVAL WARSHIPS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "NAVAL WARSHIPS",
+        "entries": [
           "CORVETTE",
           "CRUISER",
           "DESTROYER",
@@ -806,9 +770,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ DRESSING",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ DRESSING",
+        "entries": [
           "CAESAR",
           "FRENCH",
           "RANCH",
@@ -816,9 +780,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN DRAW",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN DRAW",
+        "entries": [
           "BATH",
           "BLINDS",
           "CONCLUSION",
@@ -828,13 +792,11 @@
     ]
   },
   {
-    "id": 19,
-    "date": "2025-01-19",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "GRASSY OPENINGS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "GRASSY OPENINGS",
+        "entries": [
           "GLADE",
           "MEADOW",
           "PASTURE",
@@ -842,9 +804,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "BOXING MATCH ELEMENTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "BOXING MATCH ELEMENTS",
+        "entries": [
           "BELL",
           "CANVAS",
           "CORNER",
@@ -852,9 +814,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ STONE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ STONE",
+        "entries": [
           "BIRTH",
           "KIDNEY",
           "LIME",
@@ -862,9 +824,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "ACRONYMS USED AS WORDS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "ACRONYMS USED AS WORDS",
+        "entries": [
           "AWOL",
           "LASER",
           "SCUBA",
@@ -874,13 +836,11 @@
     ]
   },
   {
-    "id": 20,
-    "date": "2025-01-20",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "EXTERIOR CAR PARTS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "EXTERIOR CAR PARTS",
+        "entries": [
           "BUMPER",
           "FENDER",
           "HOOD",
@@ -888,9 +848,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PULL SUDDENLY",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PULL SUDDENLY",
+        "entries": [
           "JERK",
           "TUG",
           "WRENCH",
@@ -898,9 +858,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ DRIVER",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ DRIVER",
+        "entries": [
           "PILE",
           "SCREW",
           "SUNDAY",
@@ -908,9 +868,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF FABRICS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF FABRICS",
+        "entries": [
           "GENE",
           "SURGE",
           "SWAYED",
@@ -920,13 +880,11 @@
     ]
   },
   {
-    "id": 21,
-    "date": "2025-01-21",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "REFERENCE BOOKS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "REFERENCE BOOKS",
+        "entries": [
           "ALMANAC",
           "ATLAS",
           "DICTIONARY",
@@ -934,9 +892,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PRINTMAKING TECHNIQUES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PRINTMAKING TECHNIQUES",
+        "entries": [
           "ENGRAVING",
           "ETCHING",
           "LITHOGRAPH",
@@ -944,9 +902,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ TRAP",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ TRAP",
+        "entries": [
           "BOOBY",
           "SAND",
           "SPEED",
@@ -954,9 +912,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF FRUITS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF FRUITS",
+        "entries": [
           "BURY",
           "CURRENT",
           "PAIR",
@@ -966,13 +924,11 @@
     ]
   },
   {
-    "id": 22,
-    "date": "2025-01-22",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "OLD-FASHIONED SLANG FOR \"GREAT\"",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "OLD-FASHIONED SLANG FOR \"GREAT\"",
+        "entries": [
           "DANDY",
           "NEAT",
           "PEACHY",
@@ -980,9 +936,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "THINGS WITH A CROWN",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "THINGS WITH A CROWN",
+        "entries": [
           "HAT",
           "TOOTH",
           "TREE",
@@ -990,9 +946,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CALL",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CALL",
+        "entries": [
           "CLOSE",
           "CURTAIN",
           "JUDGMENT",
@@ -1000,9 +956,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF COOKING VERBS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF COOKING VERBS",
+        "entries": [
           "BASED",
           "GREAT",
           "NEED",
@@ -1012,13 +968,11 @@
     ]
   },
   {
-    "id": 23,
-    "date": "2025-01-23",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "WAYS TO WORRY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "WAYS TO WORRY",
+        "entries": [
           "AGONIZE",
           "BROOD",
           "FRET",
@@ -1026,9 +980,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "HORSE RACING TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "HORSE RACING TERMS",
+        "entries": [
           "DERBY",
           "FURLONG",
           "PADDOCK",
@@ -1036,9 +990,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CLOUD",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CLOUD",
+        "entries": [
           "FUNNEL",
           "MUSHROOM",
           "RAIN",
@@ -1046,9 +1000,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "GENERICIZED TRADEMARKS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "GENERICIZED TRADEMARKS",
+        "entries": [
           "ASPIRIN",
           "ESCALATOR",
           "THERMOS",
@@ -1058,13 +1012,11 @@
     ]
   },
   {
-    "id": 24,
-    "date": "2025-01-24",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "STARE WIDE-EYED",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "STARE WIDE-EYED",
+        "entries": [
           "GAWK",
           "GOGGLE",
           "OGLE",
@@ -1072,9 +1024,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "WOODWORKING JOINTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "WOODWORKING JOINTS",
+        "entries": [
           "DADO",
           "DOVETAIL",
           "MITER",
@@ -1082,9 +1034,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BALL",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BALL",
+        "entries": [
           "CRYSTAL",
           "DISCO",
           "FOUL",
@@ -1092,9 +1044,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "SPORTS SLANG FOR \"ZERO\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "SPORTS SLANG FOR \"ZERO\"",
+        "entries": [
           "BAGEL",
           "DUCK",
           "GOOSE EGG",
@@ -1104,13 +1056,11 @@
     ]
   },
   {
-    "id": 25,
-    "date": "2025-01-25",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "UNDERGROUND SPACES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "UNDERGROUND SPACES",
+        "entries": [
           "BASEMENT",
           "BUNKER",
           "CELLAR",
@@ -1118,9 +1068,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "MUSICAL NOTATION TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "MUSICAL NOTATION TERMS",
+        "entries": [
           "CLEF",
           "FLAT",
           "REST",
@@ -1128,9 +1078,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "FLASH ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "FLASH ___",
+        "entries": [
           "BACK",
           "DRIVE",
           "FLOOD",
@@ -1138,9 +1088,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "WAYS TO SAY \"ZERO\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "WAYS TO SAY \"ZERO\"",
+        "entries": [
           "LOVE",
           "NIL",
           "SCRATCH",
@@ -1150,13 +1100,11 @@
     ]
   },
   {
-    "id": 26,
-    "date": "2025-01-26",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "OUTDOOR SHADE STRUCTURES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "OUTDOOR SHADE STRUCTURES",
+        "entries": [
           "AWNING",
           "CANOPY",
           "GAZEBO",
@@ -1164,9 +1112,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "NEWSPAPER FEATURES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "NEWSPAPER FEATURES",
+        "entries": [
           "BYLINE",
           "COLUMN",
           "EDITORIAL",
@@ -1174,9 +1122,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ FLARE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ FLARE",
+        "entries": [
           "FENDER",
           "LENS",
           "NOSTRIL",
@@ -1184,9 +1132,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS WITH RINGS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS WITH RINGS",
+        "entries": [
           "CIRCUS",
           "ONION",
           "SATURN",
@@ -1196,13 +1144,11 @@
     ]
   },
   {
-    "id": 27,
-    "date": "2025-01-27",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "MINOR SKIN AILMENTS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "MINOR SKIN AILMENTS",
+        "entries": [
           "BLISTER",
           "BRUISE",
           "RASH",
@@ -1210,9 +1156,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "HISTORIC SAILING VESSELS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "HISTORIC SAILING VESSELS",
+        "entries": [
           "CLIPPER",
           "GALLEON",
           "JUNK",
@@ -1220,9 +1166,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BOMB",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BOMB",
+        "entries": [
           "BATH",
           "CARPET",
           "CHERRY",
@@ -1230,9 +1176,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN BLOW",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN BLOW",
+        "entries": [
           "BUBBLE",
           "FUSE",
           "KISS",
@@ -1242,13 +1188,11 @@
     ]
   },
   {
-    "id": 28,
-    "date": "2025-01-28",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "TYPES OF SOUP",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "TYPES OF SOUP",
+        "entries": [
           "BISQUE",
           "BROTH",
           "CHOWDER",
@@ -1256,9 +1200,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF A THEATER STAGE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF A THEATER STAGE",
+        "entries": [
           "APRON",
           "FLY",
           "PIT",
@@ -1266,9 +1210,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "IRON ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "IRON ___",
+        "entries": [
           "CURTAIN",
           "LUNG",
           "MAIDEN",
@@ -1276,9 +1220,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"FILE\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"FILE\"",
+        "entries": [
           "DOSSIER",
           "LINE",
           "RASP",
@@ -1288,13 +1232,11 @@
     ]
   },
   {
-    "id": 29,
-    "date": "2025-01-29",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "CONCEAL OR HIDE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "CONCEAL OR HIDE",
+        "entries": [
           "CLOAK",
           "MASK",
           "SHROUD",
@@ -1302,9 +1244,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "ELEMENTS OF POETRY",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "ELEMENTS OF POETRY",
+        "entries": [
           "COUPLET",
           "METER",
           "RHYME",
@@ -1312,9 +1254,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ SCREEN",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ SCREEN",
+        "entries": [
           "SILK",
           "SMOKE",
           "SUN",
@@ -1322,9 +1264,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS MEASURED IN DEGREES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS MEASURED IN DEGREES",
+        "entries": [
           "ANGLE",
           "BURN",
           "MURDER",
@@ -1334,13 +1276,11 @@
     ]
   },
   {
-    "id": 30,
-    "date": "2025-01-30",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "ROMANTICALLY PURSUE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "ROMANTICALLY PURSUE",
+        "entries": [
           "CHARM",
           "COURT",
           "PURSUE",
@@ -1348,9 +1288,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "TRICK-TAKING CARD GAMES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "TRICK-TAKING CARD GAMES",
+        "entries": [
           "BRIDGE",
           "HEARTS",
           "PINOCHLE",
@@ -1358,9 +1298,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ ZONE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ ZONE",
+        "entries": [
           "BUFFER",
           "COMFORT",
           "END",
@@ -1368,9 +1308,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "SLANG FOR \"PUNCH\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "SLANG FOR \"PUNCH\"",
+        "entries": [
           "BELT",
           "CLOCK",
           "DECK",
@@ -1380,13 +1320,11 @@
     ]
   },
   {
-    "id": 31,
-    "date": "2025-01-31",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "COLLECTIVE NOUNS FOR ANIMALS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "COLLECTIVE NOUNS FOR ANIMALS",
+        "entries": [
           "FLOCK",
           "HERD",
           "POD",
@@ -1394,9 +1332,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "POTTERY TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "POTTERY TERMS",
+        "entries": [
           "BISQUE",
           "GLAZE",
           "KILN",
@@ -1404,9 +1342,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ HOLE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ HOLE",
+        "entries": [
           "FOX",
           "GOPHER",
           "LOOP",
@@ -1414,9 +1352,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF MUSICAL INSTRUMENTS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF MUSICAL INSTRUMENTS",
+        "entries": [
           "BASE",
           "LIAR",
           "LOOT",
@@ -1426,13 +1364,11 @@
     ]
   },
   {
-    "id": 32,
-    "date": "2025-02-01",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "FIRST AID SUPPLIES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "FIRST AID SUPPLIES",
+        "entries": [
           "GAUZE",
           "OINTMENT",
           "SPLINT",
@@ -1440,9 +1376,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF A FIREARM",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF A FIREARM",
+        "entries": [
           "BARREL",
           "CHAMBER",
           "STOCK",
@@ -1450,9 +1386,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "FINAL ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "FINAL ___",
+        "entries": [
           "DRAFT",
           "EXAM",
           "FOUR",
@@ -1460,9 +1396,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "SAME SINGULAR AND PLURAL FORM",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "SAME SINGULAR AND PLURAL FORM",
+        "entries": [
           "BISON",
           "SERIES",
           "SHEEP",
@@ -1472,13 +1408,11 @@
     ]
   },
   {
-    "id": 33,
-    "date": "2025-02-02",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "EMIT LIGHT",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "EMIT LIGHT",
+        "entries": [
           "BEAM",
           "GLEAM",
           "GLOW",
@@ -1486,9 +1420,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FICTIONAL BUTLERS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FICTIONAL BUTLERS",
+        "entries": [
           "ALFRED",
           "BENSON",
           "JARVIS",
@@ -1496,9 +1430,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ PARTY",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ PARTY",
+        "entries": [
           "BACHELOR",
           "BLOCK",
           "GARDEN",
@@ -1506,9 +1440,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF SOLFEGE SYLLABLES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF SOLFEGE SYLLABLES",
+        "entries": [
           "DOE",
           "RAY",
           "SEW",
@@ -1518,13 +1452,11 @@
     ]
   },
   {
-    "id": 34,
-    "date": "2025-02-03",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "CHAI SPICES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "CHAI SPICES",
+        "entries": [
           "CARDAMOM",
           "CINNAMON",
           "CLOVE",
@@ -1532,9 +1464,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "THINGS WITH A NEEDLE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "THINGS WITH A NEEDLE",
+        "entries": [
           "COMPASS",
           "PINE",
           "SYRINGE",
@@ -1542,9 +1474,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ STREET",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ STREET",
+        "entries": [
           "EASY",
           "ELM",
           "SESAME",
@@ -1552,9 +1484,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "WORDS NAMED AFTER PEOPLE",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "WORDS NAMED AFTER PEOPLE",
+        "entries": [
           "BOYCOTT",
           "MESMERIZE",
           "SANDWICH",
@@ -1564,13 +1496,11 @@
     ]
   },
   {
-    "id": 35,
-    "date": "2025-02-04",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "MELTED CHEESE DISHES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "MELTED CHEESE DISHES",
+        "entries": [
           "FONDUE",
           "NACHOS",
           "QUESO",
@@ -1578,9 +1508,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CRITICIZE HARSHLY",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CRITICIZE HARSHLY",
+        "entries": [
           "BASH",
           "PAN",
           "ROAST",
@@ -1588,9 +1518,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "CABLE ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "CABLE ___",
+        "entries": [
           "CAR",
           "KNIT",
           "NEWS",
@@ -1598,9 +1528,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "WORDS NAMED AFTER PLACES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "WORDS NAMED AFTER PLACES",
+        "entries": [
           "BIKINI",
           "DENIM",
           "MARATHON",
@@ -1610,13 +1540,11 @@
     ]
   },
   {
-    "id": 36,
-    "date": "2025-02-05",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "POKER ACTIONS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "POKER ACTIONS",
+        "entries": [
           "BLUFF",
           "CHECK",
           "FOLD",
@@ -1624,9 +1552,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "LOUISIANA CUISINE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "LOUISIANA CUISINE",
+        "entries": [
           "BEIGNET",
           "ETOUFFEE",
           "GUMBO",
@@ -1634,9 +1562,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ OUT",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ OUT",
+        "entries": [
           "BLACK",
           "BURN",
           "KNOCK",
@@ -1644,9 +1572,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "GARMENTS NAMED AFTER PLACES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "GARMENTS NAMED AFTER PLACES",
+        "entries": [
           "BALACLAVA",
           "BIKINI",
           "JERSEY",
@@ -1656,13 +1584,11 @@
     ]
   },
   {
-    "id": 37,
-    "date": "2025-02-06",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "DOG COMMANDS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "DOG COMMANDS",
+        "entries": [
           "FETCH",
           "HEEL",
           "SIT",
@@ -1670,9 +1596,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FLATFISH",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FLATFISH",
+        "entries": [
           "FLOUNDER",
           "HALIBUT",
           "SOLE",
@@ -1680,9 +1606,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ JACK",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ JACK",
+        "entries": [
           "BLACK",
           "CRACKER",
           "FLAP",
@@ -1690,9 +1616,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"BOLT\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"BOLT\"",
+        "entries": [
           "DASH",
           "FASTENER",
           "FLASH",
@@ -1702,13 +1628,11 @@
     ]
   },
   {
-    "id": 38,
-    "date": "2025-02-07",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "STEAK CUTS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "STEAK CUTS",
+        "entries": [
           "FILET",
           "FLANK",
           "RIBEYE",
@@ -1716,9 +1640,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF A FIREPLACE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF A FIREPLACE",
+        "entries": [
           "CHIMNEY",
           "DAMPER",
           "FLUE",
@@ -1726,9 +1650,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CAP",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CAP",
+        "entries": [
           "BOTTLE",
           "ICE",
           "KNEE",
@@ -1736,9 +1660,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "CLASSIC COMPUTER FONTS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "CLASSIC COMPUTER FONTS",
+        "entries": [
           "CENTURY",
           "COURIER",
           "IMPACT",
@@ -1748,13 +1672,11 @@
     ]
   },
   {
-    "id": 39,
-    "date": "2025-02-08",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "GATHER IN A GROUP",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "GATHER IN A GROUP",
+        "entries": [
           "FLOCK",
           "HUDDLE",
           "SWARM",
@@ -1762,9 +1684,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "SPACECRAFT",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "SPACECRAFT",
+        "entries": [
           "CAPSULE",
           "LANDER",
           "ORBITER",
@@ -1772,9 +1694,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "SPRING ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "SPRING ___",
+        "entries": [
           "CHICKEN",
           "FEVER",
           "ROLL",
@@ -1782,9 +1704,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "CURRENCIES THAT ARE ALSO ENGLISH WORDS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "CURRENCIES THAT ARE ALSO ENGLISH WORDS",
+        "entries": [
           "POUND",
           "REAL",
           "WON",
@@ -1794,13 +1716,11 @@
     ]
   },
   {
-    "id": 40,
-    "date": "2025-02-09",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "BOOST OR ENCOURAGE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "BOOST OR ENCOURAGE",
+        "entries": [
           "BOLSTER",
           "BUOY",
           "CHEER",
@@ -1808,9 +1728,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "SEWING AND TAILORING TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "SEWING AND TAILORING TERMS",
+        "entries": [
           "BASTE",
           "DART",
           "HEM",
@@ -1818,9 +1738,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BREAKER",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BREAKER",
+        "entries": [
           "CIRCUIT",
           "ICE",
           "JAW",
@@ -1828,9 +1748,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS WITH KEYS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS WITH KEYS",
+        "entries": [
           "ANSWER",
           "FLORIDA",
           "MAP",
@@ -1840,13 +1760,11 @@
     ]
   },
   {
-    "id": 41,
-    "date": "2025-02-10",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SURPASS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SURPASS",
+        "entries": [
           "ECLIPSE",
           "OUTDO",
           "OVERSHADOW",
@@ -1854,9 +1772,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF A TOOTH",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF A TOOTH",
+        "entries": [
           "CROWN",
           "ENAMEL",
           "PULP",
@@ -1864,9 +1782,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CHECK",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CHECK",
+        "entries": [
           "BACKGROUND",
           "BLANK",
           "RAIN",
@@ -1874,9 +1792,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"MINT\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"MINT\"",
+        "entries": [
           "CANDY",
           "FORTUNE",
           "HERB",
@@ -1886,13 +1804,11 @@
     ]
   },
   {
-    "id": 42,
-    "date": "2025-02-11",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "FORTIFIED STRUCTURES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "FORTIFIED STRUCTURES",
+        "entries": [
           "BASTION",
           "CITADEL",
           "FORTRESS",
@@ -1900,9 +1816,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF A SHOE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF A SHOE",
+        "entries": [
           "EYELET",
           "HEEL",
           "SOLE",
@@ -1910,9 +1826,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BOARD",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BOARD",
+        "entries": [
           "CHALK",
           "DART",
           "KEY",
@@ -1920,9 +1836,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS WITH A MOUTH",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS WITH A MOUTH",
+        "entries": [
           "BOTTLE",
           "CAVE",
           "RIVER",
@@ -1932,13 +1848,11 @@
     ]
   },
   {
-    "id": 43,
-    "date": "2025-02-12",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "TRAVELING GROUP",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "TRAVELING GROUP",
+        "entries": [
           "CARAVAN",
           "CONVOY",
           "ENTOURAGE",
@@ -1946,9 +1860,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "TYPOGRAPHICAL SYMBOLS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "TYPOGRAPHICAL SYMBOLS",
+        "entries": [
           "AMPERSAND",
           "ASTERISK",
           "CARET",
@@ -1956,9 +1870,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "DEAD ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "DEAD ___",
+        "entries": [
           "END",
           "HEAT",
           "PAN",
@@ -1966,9 +1880,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN CRACK",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN CRACK",
+        "entries": [
           "CODE",
           "EGG",
           "JOKE",
@@ -1978,13 +1892,11 @@
     ]
   },
   {
-    "id": 44,
-    "date": "2025-02-13",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "THINGS THAT AREN'T REAL",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "THINGS THAT AREN'T REAL",
+        "entries": [
           "FANTASY",
           "FIGMENT",
           "ILLUSION",
@@ -1992,9 +1904,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CLASSIC BOARD GAMES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CLASSIC BOARD GAMES",
+        "entries": [
           "CLUE",
           "LIFE",
           "RISK",
@@ -2002,9 +1914,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ DISH",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ DISH",
+        "entries": [
           "DEEP",
           "PETRI",
           "SATELLITE",
@@ -2012,9 +1924,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "FOODS THAT ARE SLANG FOR MONEY",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "FOODS THAT ARE SLANG FOR MONEY",
+        "entries": [
           "BREAD",
           "CHEDDAR",
           "CLAMS",
@@ -2024,13 +1936,11 @@
     ]
   },
   {
-    "id": 45,
-    "date": "2025-02-14",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SEARCH THOROUGHLY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SEARCH THOROUGHLY",
+        "entries": [
           "COMB",
           "RANSACK",
           "RUMMAGE",
@@ -2038,9 +1948,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "COVERED WALKWAYS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "COVERED WALKWAYS",
+        "entries": [
           "ARCADE",
           "BREEZEWAY",
           "CLOISTER",
@@ -2048,9 +1958,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ PITCH",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ PITCH",
+        "entries": [
           "FEVER",
           "PERFECT",
           "SALES",
@@ -2058,9 +1968,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS WITH A TONGUE",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS WITH A TONGUE",
+        "entries": [
           "BELL",
           "FLAME",
           "SHOE",
@@ -2070,13 +1980,11 @@
     ]
   },
   {
-    "id": 46,
-    "date": "2025-02-15",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "PARTS OF A BICYCLE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "PARTS OF A BICYCLE",
+        "entries": [
           "CHAIN",
           "PEDAL",
           "SADDLE",
@@ -2084,9 +1992,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "ASTRONOMICAL PHENOMENA",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "ASTRONOMICAL PHENOMENA",
+        "entries": [
           "ECLIPSE",
           "EQUINOX",
           "SOLSTICE",
@@ -2094,9 +2002,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ FEVER",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ FEVER",
+        "entries": [
           "CABIN",
           "GOLD",
           "HAY",
@@ -2104,9 +2012,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "VERBS MEANING 'TO REMOVE THAT THING'",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "VERBS MEANING 'TO REMOVE THAT THING'",
+        "entries": [
           "CORE",
           "PEEL",
           "SCALE",
@@ -2116,13 +2024,11 @@
     ]
   },
   {
-    "id": 47,
-    "date": "2025-02-16",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "HEM IN",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "HEM IN",
+        "entries": [
           "BOX",
           "CORNER",
           "PEN",
@@ -2130,9 +2036,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "HISTORIC TRADESPEOPLE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "HISTORIC TRADESPEOPLE",
+        "entries": [
           "CHANDLER",
           "COOPER",
           "FARRIER",
@@ -2140,9 +2046,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ MARKET",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ MARKET",
+        "entries": [
           "BLACK",
           "FLEA",
           "STOCK",
@@ -2150,9 +2056,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF COMPUTING TERMS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF COMPUTING TERMS",
+        "entries": [
           "BITE",
           "CASH",
           "CITE",
@@ -2162,13 +2068,11 @@
     ]
   },
   {
-    "id": 48,
-    "date": "2025-02-17",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "WINE TASTING TERMS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "WINE TASTING TERMS",
+        "entries": [
           "BODY",
           "BOUQUET",
           "FINISH",
@@ -2176,9 +2080,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "TYPES OF BRIDGES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "TYPES OF BRIDGES",
+        "entries": [
           "ARCH",
           "CANTILEVER",
           "SUSPENSION",
@@ -2186,9 +2090,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "GLASS ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "GLASS ___",
+        "entries": [
           "BLOWER",
           "CEILING",
           "JAW",
@@ -2196,9 +2100,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "WORDS WITH A NEW MEANING WHEN PLURALIZED",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "WORDS WITH A NEW MEANING WHEN PLURALIZED",
+        "entries": [
           "ARM",
           "CUSTOM",
           "GROUND",
@@ -2208,13 +2112,11 @@
     ]
   },
   {
-    "id": 49,
-    "date": "2025-02-18",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "MOVE SWIFTLY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "MOVE SWIFTLY",
+        "entries": [
           "DART",
           "DASH",
           "SCURRY",
@@ -2222,9 +2124,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "\"LIVING FOSSIL\" SPECIES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "\"LIVING FOSSIL\" SPECIES",
+        "entries": [
           "COELACANTH",
           "GINKGO",
           "HORSESHOE CRAB",
@@ -2232,9 +2134,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ TANK",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ TANK",
+        "entries": [
           "FISH",
           "SEPTIC",
           "SHARK",
@@ -2242,9 +2144,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN STRIKE",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN STRIKE",
+        "entries": [
           "BARGAIN",
           "CHORD",
           "MATCH",
@@ -2254,13 +2156,11 @@
     ]
   },
   {
-    "id": 50,
-    "date": "2025-02-19",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "TYPES OF SQUASH",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "TYPES OF SQUASH",
+        "entries": [
           "ACORN",
           "BUTTERNUT",
           "SPAGHETTI",
@@ -2268,9 +2168,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PINBALL MACHINE PARTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PINBALL MACHINE PARTS",
+        "entries": [
           "BUMPER",
           "FLIPPER",
           "PLUNGER",
@@ -2278,9 +2178,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "HIGH ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "HIGH ___",
+        "entries": [
           "CALIBER",
           "NOON",
           "TIDE",
@@ -2288,9 +2188,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "SLANG FOR \"STEAL\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "SLANG FOR \"STEAL\"",
+        "entries": [
           "CRIB",
           "NICK",
           "PINCH",
@@ -2300,13 +2200,11 @@
     ]
   },
   {
-    "id": 51,
-    "date": "2025-02-20",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "PARTS OF A SINK",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "PARTS OF A SINK",
+        "entries": [
           "BASIN",
           "DRAIN",
           "FAUCET",
@@ -2314,9 +2212,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "YOUNG ANIMALS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "YOUNG ANIMALS",
+        "entries": [
           "CALF",
           "FAWN",
           "GOSLING",
@@ -2324,9 +2222,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ STREAM",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ STREAM",
+        "entries": [
           "AIR",
           "JET",
           "MAIN",
@@ -2334,9 +2232,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "VERBS MEANING \"TO REMOVE THAT NOUN\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "VERBS MEANING \"TO REMOVE THAT NOUN\"",
+        "entries": [
           "BONE",
           "CORE",
           "HUSK",
@@ -2346,13 +2244,11 @@
     ]
   },
   {
-    "id": 52,
-    "date": "2025-02-21",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "DRINKING VESSELS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "DRINKING VESSELS",
+        "entries": [
           "CHALICE",
           "FLUTE",
           "GOBLET",
@@ -2360,9 +2256,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "POISONOUS PLANTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "POISONOUS PLANTS",
+        "entries": [
           "FOXGLOVE",
           "HEMLOCK",
           "NIGHTSHADE",
@@ -2370,9 +2266,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ FLY",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ FLY",
+        "entries": [
           "BAR",
           "BUTTER",
           "DRAGON",
@@ -2380,9 +2276,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN CAST",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN CAST",
+        "entries": [
           "IRON",
           "SHADOW",
           "SPELL",
@@ -2392,13 +2288,11 @@
     ]
   },
   {
-    "id": 53,
-    "date": "2025-02-22",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "COMPLAIN",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "COMPLAIN",
+        "entries": [
           "GRIPE",
           "GROUSE",
           "GRUMBLE",
@@ -2406,9 +2300,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PIECES OF MEDIEVAL ARMOR",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PIECES OF MEDIEVAL ARMOR",
+        "entries": [
           "CUIRASS",
           "GAUNTLET",
           "GREAVE",
@@ -2416,9 +2310,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ SHOT",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ SHOT",
+        "entries": [
           "BIG",
           "CHEAP",
           "LONG",
@@ -2426,9 +2320,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF BEVERAGES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF BEVERAGES",
+        "entries": [
           "AIL",
           "TEE",
           "WHINE",
@@ -2438,13 +2332,11 @@
     ]
   },
   {
-    "id": 54,
-    "date": "2025-02-23",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "PREPARE THROUGH REPETITION",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "PREPARE THROUGH REPETITION",
+        "entries": [
           "DRILL",
           "PRACTICE",
           "REHEARSE",
@@ -2452,9 +2344,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "GYMNASTICS APPARATUS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "GYMNASTICS APPARATUS",
+        "entries": [
           "BEAM",
           "FLOOR",
           "RINGS",
@@ -2462,9 +2354,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ PRESS",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ PRESS",
+        "entries": [
           "BENCH",
           "FRENCH",
           "GARLIC",
@@ -2472,9 +2364,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF CONTRACTIONS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF CONTRACTIONS",
+        "entries": [
           "AISLE",
           "HEEL",
           "WHOSE",
@@ -2484,13 +2376,11 @@
     ]
   },
   {
-    "id": 55,
-    "date": "2025-02-24",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "CLOTHING FASTENERS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "CLOTHING FASTENERS",
+        "entries": [
           "BUCKLE",
           "BUTTON",
           "CLASP",
@@ -2498,9 +2388,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "BILLIARDS TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "BILLIARDS TERMS",
+        "entries": [
           "BREAK",
           "CUE",
           "POCKET",
@@ -2508,9 +2398,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ EAGLE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ EAGLE",
+        "entries": [
           "BALD",
           "GOLDEN",
           "LEGAL",
@@ -2518,9 +2408,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HONDA MODELS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HONDA MODELS",
+        "entries": [
           "ACCORD",
           "CIVIC",
           "ODYSSEY",
@@ -2530,13 +2420,11 @@
     ]
   },
   {
-    "id": 56,
-    "date": "2025-02-25",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "PARTS OF A ROAD",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "PARTS OF A ROAD",
+        "entries": [
           "CROSSWALK",
           "CURB",
           "MEDIAN",
@@ -2544,9 +2432,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "EVALUATE OR ESTIMATE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "EVALUATE OR ESTIMATE",
+        "entries": [
           "APPRAISE",
           "ASSESS",
           "ESTIMATE",
@@ -2554,9 +2442,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ TABLE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ TABLE",
+        "entries": [
           "COFFEE",
           "PERIODIC",
           "ROUND",
@@ -2564,9 +2452,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"PLOT\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"PLOT\"",
+        "entries": [
           "CONSPIRACY",
           "GRAPH",
           "PARCEL",
@@ -2576,13 +2464,11 @@
     ]
   },
   {
-    "id": 57,
-    "date": "2025-02-26",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "HAIRSTYLES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "HAIRSTYLES",
+        "entries": [
           "BOB",
           "BRAID",
           "BUN",
@@ -2590,9 +2476,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CULINARY KNIFE CUTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CULINARY KNIFE CUTS",
+        "entries": [
           "CHIFFONADE",
           "DICE",
           "JULIENNE",
@@ -2600,9 +2486,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ EFFECT",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ EFFECT",
+        "entries": [
           "BUTTERFLY",
           "DOMINO",
           "DOPPLER",
@@ -2610,9 +2496,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "NATO PHONETIC ALPHABET CODE WORDS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "NATO PHONETIC ALPHABET CODE WORDS",
+        "entries": [
           "BRAVO",
           "DELTA",
           "ECHO",
@@ -2622,13 +2508,11 @@
     ]
   },
   {
-    "id": 58,
-    "date": "2025-02-27",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "INCREASE RAPIDLY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "INCREASE RAPIDLY",
+        "entries": [
           "BOOM",
           "MUSHROOM",
           "SKYROCKET",
@@ -2636,9 +2520,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "HORSE COAT COLORS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "HORSE COAT COLORS",
+        "entries": [
           "BAY",
           "CHESTNUT",
           "PALOMINO",
@@ -2646,9 +2530,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CASE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CASE",
+        "entries": [
           "BASKET",
           "HEAD",
           "NUT",
@@ -2656,9 +2540,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"COACH\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"COACH\"",
+        "entries": [
           "BUS",
           "CARRIAGE",
           "ECONOMY",
@@ -2668,13 +2552,11 @@
     ]
   },
   {
-    "id": 59,
-    "date": "2025-02-28",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "HEAVY FLOW OF WATER",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "HEAVY FLOW OF WATER",
+        "entries": [
           "CASCADE",
           "DELUGE",
           "FLOOD",
@@ -2682,9 +2564,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "MAP FEATURES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "MAP FEATURES",
+        "entries": [
           "COMPASS",
           "CONTOUR",
           "LEGEND",
@@ -2692,9 +2574,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ FALL",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ FALL",
+        "entries": [
           "FREE",
           "NIGHT",
           "RAIN",
@@ -2702,9 +2584,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"CHARGE\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"CHARGE\"",
+        "entries": [
           "ACCUSE",
           "ATTACK",
           "BILL",
@@ -2714,13 +2596,11 @@
     ]
   },
   {
-    "id": 60,
-    "date": "2025-03-01",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "PRETENSE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "PRETENSE",
+        "entries": [
           "BLUFF",
           "FACADE",
           "FRONT",
@@ -2728,9 +2608,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "OLYMPIC THROWING EVENTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "OLYMPIC THROWING EVENTS",
+        "entries": [
           "DISCUS",
           "HAMMER",
           "JAVELIN",
@@ -2738,9 +2618,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ DUCK",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ DUCK",
+        "entries": [
           "DECOY",
           "LAME",
           "RUBBER",
@@ -2748,9 +2628,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF WORLD CITIES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF WORLD CITIES",
+        "entries": [
           "BURN",
           "NIECE",
           "ROAM",
@@ -2760,13 +2640,11 @@
     ]
   },
   {
-    "id": 61,
-    "date": "2025-03-02",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "WANDER AIMLESSLY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "WANDER AIMLESSLY",
+        "entries": [
           "DRIFT",
           "MEANDER",
           "ROAM",
@@ -2774,9 +2652,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CLASSIC ARCADE GAMES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CLASSIC ARCADE GAMES",
+        "entries": [
           "CENTIPEDE",
           "DEFENDER",
           "JOUST",
@@ -2784,9 +2662,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ TAIL",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ TAIL",
+        "entries": [
           "COAT",
           "DOVE",
           "PONY",
@@ -2794,9 +2672,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"BAR\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"BAR\"",
+        "entries": [
           "INGOT",
           "MEASURE",
           "PROHIBIT",
@@ -2806,13 +2684,11 @@
     ]
   },
   {
-    "id": 62,
-    "date": "2025-03-03",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "HOLD FIRMLY IN PLACE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "HOLD FIRMLY IN PLACE",
+        "entries": [
           "ANCHOR",
           "FASTEN",
           "FIX",
@@ -2820,9 +2696,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CAMERA AND PHOTOGRAPHY TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CAMERA AND PHOTOGRAPHY TERMS",
+        "entries": [
           "APERTURE",
           "EXPOSURE",
           "SHUTTER",
@@ -2830,9 +2706,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CHAIN",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CHAIN",
+        "entries": [
           "DAISY",
           "FOOD",
           "KEY",
@@ -2840,9 +2716,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "WORDS FOR BOTH A BLOW AND A DRINK",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "WORDS FOR BOTH A BLOW AND A DRINK",
+        "entries": [
           "BELT",
           "PUNCH",
           "SHOT",
@@ -2852,13 +2728,11 @@
     ]
   },
   {
-    "id": 63,
-    "date": "2025-03-04",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "MALE ANIMALS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "MALE ANIMALS",
+        "entries": [
           "BOAR",
           "BUCK",
           "DRAKE",
@@ -2866,9 +2740,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "MAJOR ARCANA TAROT CARDS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "MAJOR ARCANA TAROT CARDS",
+        "entries": [
           "CHARIOT",
           "FOOL",
           "HERMIT",
@@ -2876,9 +2750,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "BLIND ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "BLIND ___",
+        "entries": [
           "ALLEY",
           "DATE",
           "SPOT",
@@ -2886,9 +2760,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"BILL\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"BILL\"",
+        "entries": [
           "BANKNOTE",
           "BEAK",
           "INVOICE",
@@ -2898,13 +2772,11 @@
     ]
   },
   {
-    "id": 64,
-    "date": "2025-03-05",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SLIP-ON SHOES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SLIP-ON SHOES",
+        "entries": [
           "CLOG",
           "LOAFER",
           "MOCCASIN",
@@ -2912,9 +2784,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "VOLCANIC FEATURES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "VOLCANIC FEATURES",
+        "entries": [
           "CALDERA",
           "CRATER",
           "FUMAROLE",
@@ -2922,9 +2794,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ HOUSE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ HOUSE",
+        "entries": [
           "GREEN",
           "LIGHT",
           "POWER",
@@ -2932,9 +2804,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "WORDS FAMOUSLY WITHOUT RHYMES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "WORDS FAMOUSLY WITHOUT RHYMES",
+        "entries": [
           "MONTH",
           "ORANGE",
           "PURPLE",
@@ -2944,13 +2816,11 @@
     ]
   },
   {
-    "id": 65,
-    "date": "2025-03-06",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "MINOR OBSTACLE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "MINOR OBSTACLE",
+        "entries": [
           "HITCH",
           "KINK",
           "SNAG",
@@ -2958,9 +2828,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FICTIONAL DETECTIVES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FICTIONAL DETECTIVES",
+        "entries": [
           "HOLMES",
           "MARPLE",
           "POIROT",
@@ -2968,9 +2838,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ PROOF",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ PROOF",
+        "entries": [
           "FIRE",
           "SOUND",
           "WATER",
@@ -2978,9 +2848,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "BANDS MINUS THEIR NUMBERS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "BANDS MINUS THEIR NUMBERS",
+        "entries": [
           "BLINK",
           "MAROON",
           "MATCHBOX",
@@ -2990,13 +2860,11 @@
     ]
   },
   {
-    "id": 66,
-    "date": "2025-03-07",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "LOUD COMMOTION",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "LOUD COMMOTION",
+        "entries": [
           "CLAMOR",
           "DIN",
           "RUCKUS",
@@ -3004,9 +2872,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF A FLOWER",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF A FLOWER",
+        "entries": [
           "ANTHER",
           "PISTIL",
           "SEPAL",
@@ -3014,9 +2882,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "BLANK ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "BLANK ___",
+        "entries": [
           "CANVAS",
           "CHECK",
           "SLATE",
@@ -3024,9 +2892,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF COLORS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF COLORS",
+        "entries": [
           "FAUN",
           "MAZE",
           "PLUMB",
@@ -3036,13 +2904,11 @@
     ]
   },
   {
-    "id": 67,
-    "date": "2025-03-08",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "PLAYGROUND EQUIPMENT",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "PLAYGROUND EQUIPMENT",
+        "entries": [
           "MONKEY BARS",
           "SANDBOX",
           "SEESAW",
@@ -3050,9 +2916,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PROVIDE STRUCTURAL SUPPORT",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PROVIDE STRUCTURAL SUPPORT",
+        "entries": [
           "BRACE",
           "PROP",
           "SHORE",
@@ -3060,9 +2926,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ DOOR",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ DOOR",
+        "entries": [
           "CELLAR",
           "GARAGE",
           "STAGE",
@@ -3070,9 +2936,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "APPLE VARIETIES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "APPLE VARIETIES",
+        "entries": [
           "AMBROSIA",
           "EMPIRE",
           "GALA",
@@ -3082,13 +2948,11 @@
     ]
   },
   {
-    "id": 68,
-    "date": "2025-03-09",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "DECORATIVE TRIMMING",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "DECORATIVE TRIMMING",
+        "entries": [
           "FRINGE",
           "LACE",
           "PIPING",
@@ -3096,9 +2960,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "TYPES OF KNOTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "TYPES OF KNOTS",
+        "entries": [
           "BOWLINE",
           "GRANNY",
           "SLIP",
@@ -3106,9 +2970,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BELL",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BELL",
+        "entries": [
           "ALARM",
           "BAR",
           "COW",
@@ -3116,9 +2980,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "WORDS FROM GREEK MYTHOLOGY",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "WORDS FROM GREEK MYTHOLOGY",
+        "entries": [
           "ATLAS",
           "ECHO",
           "PANIC",
@@ -3128,13 +2992,11 @@
     ]
   },
   {
-    "id": 69,
-    "date": "2025-03-10",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "THWART OR PREVENT",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "THWART OR PREVENT",
+        "entries": [
           "CHECK",
           "FOIL",
           "HINDER",
@@ -3142,9 +3004,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "BOWLING TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "BOWLING TERMS",
+        "entries": [
           "FRAME",
           "GUTTER",
           "SPARE",
@@ -3152,9 +3014,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ SHEET",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ SHEET",
+        "entries": [
           "BALANCE",
           "CHEAT",
           "CONTACT",
@@ -3162,9 +3024,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "ANIMALS THAT ALSO MEAN \"TO PESTER\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "ANIMALS THAT ALSO MEAN \"TO PESTER\"",
+        "entries": [
           "BADGER",
           "BUG",
           "DOG",
@@ -3174,13 +3036,11 @@
     ]
   },
   {
-    "id": 70,
-    "date": "2025-03-11",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "FARM STRUCTURES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "FARM STRUCTURES",
+        "entries": [
           "BARN",
           "GRANARY",
           "SILO",
@@ -3188,9 +3048,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "REGIONS OF THE BRAIN",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "REGIONS OF THE BRAIN",
+        "entries": [
           "CORTEX",
           "MEDULLA",
           "PONS",
@@ -3198,9 +3058,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ TAPE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ TAPE",
+        "entries": [
           "DUCT",
           "MASKING",
           "MEASURING",
@@ -3208,9 +3068,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF PRONOUNS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF PRONOUNS",
+        "entries": [
           "EWE",
           "EYE",
           "HYMN",
@@ -3220,13 +3080,11 @@
     ]
   },
   {
-    "id": 71,
-    "date": "2025-03-12",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "REVEAL A SECRET",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "REVEAL A SECRET",
+        "entries": [
           "BLAB",
           "DIVULGE",
           "LEAK",
@@ -3234,9 +3092,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "ROOF DRAINAGE FEATURES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "ROOF DRAINAGE FEATURES",
+        "entries": [
           "DOWNSPOUT",
           "GARGOYLE",
           "GUTTER",
@@ -3244,9 +3102,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "SHORT ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "SHORT ___",
+        "entries": [
           "CIRCUIT",
           "CUT",
           "HAND",
@@ -3254,9 +3112,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS FAMOUSLY SPLIT",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS FAMOUSLY SPLIT",
+        "entries": [
           "ATOM",
           "HAIR",
           "INFINITIVE",
@@ -3266,13 +3124,11 @@
     ]
   },
   {
-    "id": 72,
-    "date": "2025-03-13",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SMALL AMOUNT",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SMALL AMOUNT",
+        "entries": [
           "DASH",
           "PINCH",
           "SMIDGEN",
@@ -3280,9 +3136,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "GREEK MYTHOLOGICAL MONSTERS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "GREEK MYTHOLOGICAL MONSTERS",
+        "entries": [
           "CHIMERA",
           "CYCLOPS",
           "HYDRA",
@@ -3290,9 +3146,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "ROYAL ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "ROYAL ___",
+        "entries": [
           "BLUE",
           "FLUSH",
           "JELLY",
@@ -3300,9 +3156,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "U.S. PRESIDENT SURNAMES THAT ARE COMMON WORDS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "U.S. PRESIDENT SURNAMES THAT ARE COMMON WORDS",
+        "entries": [
           "BUSH",
           "FORD",
           "GRANT",
@@ -3312,13 +3168,11 @@
     ]
   },
   {
-    "id": 73,
-    "date": "2025-03-14",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "TYPES OF CHURCHES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "TYPES OF CHURCHES",
+        "entries": [
           "ABBEY",
           "BASILICA",
           "CATHEDRAL",
@@ -3326,9 +3180,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF THE EYE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF THE EYE",
+        "entries": [
           "CORNEA",
           "IRIS",
           "LENS",
@@ -3336,9 +3190,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "POCKET ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "POCKET ___",
+        "entries": [
           "BOOK",
           "KNIFE",
           "SQUARE",
@@ -3346,9 +3200,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS WITH A BLADE",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS WITH A BLADE",
+        "entries": [
           "GRASS",
           "OAR",
           "PROPELLER",
@@ -3358,13 +3212,11 @@
     ]
   },
   {
-    "id": 74,
-    "date": "2025-03-15",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "LAWN ORNAMENTS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "LAWN ORNAMENTS",
+        "entries": [
           "FLAMINGO",
           "GNOME",
           "PINWHEEL",
@@ -3372,9 +3224,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "BREAD-MAKING ACTIONS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "BREAD-MAKING ACTIONS",
+        "entries": [
           "KNEAD",
           "PROOF",
           "RISE",
@@ -3382,9 +3234,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CANAL",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CANAL",
+        "entries": [
           "BIRTH",
           "EAR",
           "PANAMA",
@@ -3392,9 +3244,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"DRAFT\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"DRAFT\"",
+        "entries": [
           "BEER",
           "BREEZE",
           "CONSCRIPTION",
@@ -3404,13 +3256,11 @@
     ]
   },
   {
-    "id": 75,
-    "date": "2025-03-16",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "FLORAL ARRANGEMENTS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "FLORAL ARRANGEMENTS",
+        "entries": [
           "BOUQUET",
           "CORSAGE",
           "GARLAND",
@@ -3418,9 +3268,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "TENNIS TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "TENNIS TERMS",
+        "entries": [
           "ACE",
           "DEUCE",
           "FAULT",
@@ -3428,9 +3278,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ FIBER",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ FIBER",
+        "entries": [
           "CARBON",
           "DIETARY",
           "MUSCLE",
@@ -3438,9 +3288,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "BIRDS THAT ARE ALSO VERBS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "BIRDS THAT ARE ALSO VERBS",
+        "entries": [
           "DUCK",
           "GROUSE",
           "HAWK",
@@ -3450,13 +3300,11 @@
     ]
   },
   {
-    "id": 76,
-    "date": "2025-03-17",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "GOODS BEING TRANSPORTED",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "GOODS BEING TRANSPORTED",
+        "entries": [
           "CARGO",
           "FREIGHT",
           "HAUL",
@@ -3464,9 +3312,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "GALAXIES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "GALAXIES",
+        "entries": [
           "ANDROMEDA",
           "MILKY WAY",
           "SOMBRERO",
@@ -3474,9 +3322,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "TOP ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "TOP ___",
+        "entries": [
           "DOG",
           "HAT",
           "SECRET",
@@ -3484,9 +3332,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "FIRE FROM A JOB",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "FIRE FROM A JOB",
+        "entries": [
           "AXE",
           "BOOT",
           "CAN",
@@ -3496,13 +3344,11 @@
     ]
   },
   {
-    "id": 77,
-    "date": "2025-03-18",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SMALL STREAMS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SMALL STREAMS",
+        "entries": [
           "BROOK",
           "CREEK",
           "RILL",
@@ -3510,9 +3356,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CRICKET TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CRICKET TERMS",
+        "entries": [
           "BOWLER",
           "CREASE",
           "OVER",
@@ -3520,9 +3366,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ GAUGE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ GAUGE",
+        "entries": [
           "BROAD",
           "NARROW",
           "RAIN",
@@ -3530,9 +3376,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS THAT CAN BE SPLIT",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS THAT CAN BE SPLIT",
+        "entries": [
           "ATOM",
           "BILL",
           "DECISION",
@@ -3542,13 +3388,11 @@
     ]
   },
   {
-    "id": 78,
-    "date": "2025-03-19",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "LOW, CONTINUOUS SOUNDS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "LOW, CONTINUOUS SOUNDS",
+        "entries": [
           "BUZZ",
           "DRONE",
           "HUM",
@@ -3556,9 +3400,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF THE EAR",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF THE EAR",
+        "entries": [
           "ANVIL",
           "DRUM",
           "HAMMER",
@@ -3566,9 +3410,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BEE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BEE",
+        "entries": [
           "BUMBLE",
           "HONEY",
           "QUILTING",
@@ -3576,9 +3420,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF UNITS OF MEASUREMENT",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF UNITS OF MEASUREMENT",
+        "entries": [
           "CARROT",
           "CHORD",
           "HURTS",
@@ -3588,13 +3432,11 @@
     ]
   },
   {
-    "id": 79,
-    "date": "2025-03-20",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "BOTCH OR BUNGLE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "BOTCH OR BUNGLE",
+        "entries": [
           "BOTCH",
           "FLUB",
           "FUMBLE",
@@ -3602,9 +3444,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PREHISTORIC STONE MONUMENTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PREHISTORIC STONE MONUMENTS",
+        "entries": [
           "CAIRN",
           "DOLMEN",
           "HENGE",
@@ -3612,9 +3454,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "SNOW ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "SNOW ___",
+        "entries": [
           "ANGEL",
           "BUNNY",
           "CONE",
@@ -3622,9 +3464,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF MATH TERMS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF MATH TERMS",
+        "entries": [
           "ARK",
           "PIE",
           "SIGN",
@@ -3634,13 +3476,11 @@
     ]
   },
   {
-    "id": 80,
-    "date": "2025-03-21",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SLANG FOR ECCENTRIC OR CRAZY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SLANG FOR ECCENTRIC OR CRAZY",
+        "entries": [
           "BATTY",
           "BONKERS",
           "DAFT",
@@ -3648,9 +3488,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FAMOUSLY MIGRATORY ANIMALS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FAMOUSLY MIGRATORY ANIMALS",
+        "entries": [
           "CARIBOU",
           "MONARCH",
           "SALMON",
@@ -3658,9 +3498,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CLOCK",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CLOCK",
+        "entries": [
           "ALARM",
           "BIOLOGICAL",
           "CUCKOO",
@@ -3668,9 +3508,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "COUNTRIES THAT ARE ALSO FIRST NAMES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "COUNTRIES THAT ARE ALSO FIRST NAMES",
+        "entries": [
           "CHAD",
           "GEORGIA",
           "JORDAN",
@@ -3680,13 +3520,11 @@
     ]
   },
   {
-    "id": 81,
-    "date": "2025-03-22",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "FASTEN OR JOIN FIRMLY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "FASTEN OR JOIN FIRMLY",
+        "entries": [
           "BOND",
           "CEMENT",
           "FUSE",
@@ -3694,9 +3532,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "PARTS OF A SADDLE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "PARTS OF A SADDLE",
+        "entries": [
           "CANTLE",
           "HORN",
           "POMMEL",
@@ -3704,9 +3542,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ WAGON",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ WAGON",
+        "entries": [
           "BAND",
           "COVERED",
           "STATION",
@@ -3714,9 +3552,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN DROP",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN DROP",
+        "entries": [
           "ANCHOR",
           "BEAT",
           "HINT",
@@ -3726,13 +3564,11 @@
     ]
   },
   {
-    "id": 82,
-    "date": "2025-03-23",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "PIECES OF JEWELRY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "PIECES OF JEWELRY",
+        "entries": [
           "BANGLE",
           "BROOCH",
           "EARRING",
@@ -3740,9 +3576,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "NONSENSE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "NONSENSE",
+        "entries": [
           "BALONEY",
           "BUNK",
           "HOGWASH",
@@ -3750,9 +3586,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "SHOULDER ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "SHOULDER ___",
+        "entries": [
           "BLADE",
           "PAD",
           "SEASON",
@@ -3760,9 +3596,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"CLUB\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"CLUB\"",
+        "entries": [
           "ASSOCIATION",
           "CUDGEL",
           "NIGHTSPOT",
@@ -3772,13 +3608,11 @@
     ]
   },
   {
-    "id": 83,
-    "date": "2025-03-24",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "MAKE A MISTAKE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "MAKE A MISTAKE",
+        "entries": [
           "BLUNDER",
           "ERR",
           "FLUB",
@@ -3786,9 +3620,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "COMIC BOOK PAGE ELEMENTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "COMIC BOOK PAGE ELEMENTS",
+        "entries": [
           "BALLOON",
           "CAPTION",
           "GUTTER",
@@ -3796,9 +3630,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BUTTON",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BUTTON",
+        "entries": [
           "BELLY",
           "PANIC",
           "RESET",
@@ -3806,9 +3640,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF BOATING WORDS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF BOATING WORDS",
+        "entries": [
           "BOUGH",
           "ORE",
           "ROE",
@@ -3818,13 +3652,11 @@
     ]
   },
   {
-    "id": 84,
-    "date": "2025-03-25",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "GARDENING ACTIONS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "GARDENING ACTIONS",
+        "entries": [
           "PRUNE",
           "SOW",
           "WATER",
@@ -3832,9 +3664,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FIGURE SKATING JUMPS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FIGURE SKATING JUMPS",
+        "entries": [
           "AXEL",
           "FLIP",
           "LOOP",
@@ -3842,9 +3674,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "ROCK ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "ROCK ___",
+        "entries": [
           "BOTTOM",
           "CANDY",
           "GARDEN",
@@ -3852,9 +3684,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN DO TO A DECK",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN DO TO A DECK",
+        "entries": [
           "CUT",
           "SHUFFLE",
           "STACK",
@@ -3864,13 +3696,11 @@
     ]
   },
   {
-    "id": 85,
-    "date": "2025-03-26",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "STEEP ROCK FACES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "STEEP ROCK FACES",
+        "entries": [
           "BLUFF",
           "CLIFF",
           "CRAG",
@@ -3878,9 +3708,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "BEST PICTURE OSCAR WINNERS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "BEST PICTURE OSCAR WINNERS",
+        "entries": [
           "CASABLANCA",
           "GLADIATOR",
           "PARASITE",
@@ -3888,9 +3718,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ CODE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ CODE",
+        "entries": [
           "AREA",
           "DRESS",
           "MORSE",
@@ -3898,9 +3728,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF CLOTHING ITEMS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF CLOTHING ITEMS",
+        "entries": [
           "GENE",
           "HEAL",
           "SHOO",
@@ -3910,13 +3740,11 @@
     ]
   },
   {
-    "id": 86,
-    "date": "2025-03-27",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "EXPRESS DISAPPROVAL",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "EXPRESS DISAPPROVAL",
+        "entries": [
           "BOO",
           "HISS",
           "JEER",
@@ -3924,9 +3752,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "ARCHITECTURAL ROOF STYLES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "ARCHITECTURAL ROOF STYLES",
+        "entries": [
           "GABLE",
           "GAMBREL",
           "HIP",
@@ -3934,9 +3762,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ STAGE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ STAGE",
+        "entries": [
           "BACK",
           "CENTER",
           "SOUND",
@@ -3944,9 +3772,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS THAT \"RUN\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS THAT \"RUN\"",
+        "entries": [
           "ENGINE",
           "MASCARA",
           "NOSE",
@@ -3956,13 +3784,11 @@
     ]
   },
   {
-    "id": 87,
-    "date": "2025-03-28",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "HESITATE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "HESITATE",
+        "entries": [
           "FALTER",
           "PAUSE",
           "STALL",
@@ -3970,9 +3796,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "ARCHERY TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "ARCHERY TERMS",
+        "entries": [
           "FLETCHING",
           "NOCK",
           "QUIVER",
@@ -3980,9 +3806,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "CARDINAL ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "CARDINAL ___",
+        "entries": [
           "DIRECTION",
           "NUMBER",
           "RULE",
@@ -3990,9 +3816,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"SCALE\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"SCALE\"",
+        "entries": [
           "ASCEND",
           "BALANCE",
           "PLATE",
@@ -4002,13 +3828,11 @@
     ]
   },
   {
-    "id": 88,
-    "date": "2025-03-29",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "HAND-TO-HAND CLASH",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "HAND-TO-HAND CLASH",
+        "entries": [
           "BRAWL",
           "GRAPPLE",
           "SCUFFLE",
@@ -4016,9 +3840,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "DISTINCTIVE LANDFORMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "DISTINCTIVE LANDFORMS",
+        "entries": [
           "ATOLL",
           "BUTTE",
           "FJORD",
@@ -4026,9 +3850,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "RUN THE ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "RUN THE ___",
+        "entries": [
           "GAMUT",
           "GAUNTLET",
           "SHOW",
@@ -4036,9 +3860,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF DESSERTS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF DESSERTS",
+        "entries": [
           "MOOSE",
           "PI",
           "SUNDAY",
@@ -4048,13 +3872,11 @@
     ]
   },
   {
-    "id": 89,
-    "date": "2025-03-30",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "RESERVE OR ARRANGE TO USE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "RESERVE OR ARRANGE TO USE",
+        "entries": [
           "BOOK",
           "CHARTER",
           "HIRE",
@@ -4062,9 +3884,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "ELECTRICAL CIRCUIT COMPONENTS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "ELECTRICAL CIRCUIT COMPONENTS",
+        "entries": [
           "CAPACITOR",
           "FUSE",
           "RESISTOR",
@@ -4072,9 +3894,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ DERBY",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ DERBY",
+        "entries": [
           "DEMOLITION",
           "KENTUCKY",
           "ROLLER",
@@ -4082,9 +3904,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "ONE-WORD BROADWAY MUSICALS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "ONE-WORD BROADWAY MUSICALS",
+        "entries": [
           "CATS",
           "HAIR",
           "RENT",
@@ -4094,13 +3916,11 @@
     ]
   },
   {
-    "id": 90,
-    "date": "2025-03-31",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "INTENSE ANGER",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "INTENSE ANGER",
+        "entries": [
           "FURY",
           "IRE",
           "RAGE",
@@ -4108,9 +3928,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "MOUNTAINEERING GEAR",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "MOUNTAINEERING GEAR",
+        "entries": [
           "CARABINER",
           "CRAMPON",
           "HARNESS",
@@ -4118,9 +3938,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ SHIFT",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ SHIFT",
+        "entries": [
           "DAY",
           "GEAR",
           "MAKE",
@@ -4128,9 +3948,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"POUND\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"POUND\"",
+        "entries": [
           "HAMMER",
           "KENNEL",
           "STERLING",
@@ -4140,13 +3960,11 @@
     ]
   },
   {
-    "id": 91,
-    "date": "2025-04-01",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "OUTER EDGE",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "OUTER EDGE",
+        "entries": [
           "EDGE",
           "FRINGE",
           "MARGIN",
@@ -4154,9 +3972,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "MEDIEVAL FEUDALISM TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "MEDIEVAL FEUDALISM TERMS",
+        "entries": [
           "FIEF",
           "LIEGE",
           "SERF",
@@ -4164,9 +3982,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ SUGAR",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ SUGAR",
+        "entries": [
           "BROWN",
           "CASTER",
           "POWDERED",
@@ -4174,9 +3992,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF RELIGIOUS TERMS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF RELIGIOUS TERMS",
+        "entries": [
           "FRYER",
           "HIM",
           "NONE",
@@ -4186,13 +4004,11 @@
     ]
   },
   {
-    "id": 92,
-    "date": "2025-04-02",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "PHYSICAL INJURIES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "PHYSICAL INJURIES",
+        "entries": [
           "BRUISE",
           "FRACTURE",
           "SCRAPE",
@@ -4200,9 +4016,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "CHEMISTRY LAB GLASSWARE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "CHEMISTRY LAB GLASSWARE",
+        "entries": [
           "BEAKER",
           "BURETTE",
           "FLASK",
@@ -4210,9 +4026,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ TEST",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ TEST",
+        "entries": [
           "ACID",
           "LITMUS",
           "ROAD",
@@ -4220,9 +4036,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "PAST-TENSE VERBS THAT ARE ALSO NOUNS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "PAST-TENSE VERBS THAT ARE ALSO NOUNS",
+        "entries": [
           "FELT",
           "GROUND",
           "ROSE",
@@ -4232,13 +4048,11 @@
     ]
   },
   {
-    "id": 93,
-    "date": "2025-04-03",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SLY OR CUNNING",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SLY OR CUNNING",
+        "entries": [
           "ARTFUL",
           "CRAFTY",
           "SHREWD",
@@ -4246,9 +4060,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "BLACKSMITHING EQUIPMENT",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "BLACKSMITHING EQUIPMENT",
+        "entries": [
           "ANVIL",
           "BELLOWS",
           "CRUCIBLE",
@@ -4256,9 +4070,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "HARD ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "HARD ___",
+        "entries": [
           "CIDER",
           "COPY",
           "DRIVE",
@@ -4266,9 +4080,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"STOCK\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"STOCK\"",
+        "entries": [
           "BROTH",
           "INVENTORY",
           "LINEAGE",
@@ -4278,13 +4092,11 @@
     ]
   },
   {
-    "id": 94,
-    "date": "2025-04-04",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SLEEVELESS OUTER GARMENTS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SLEEVELESS OUTER GARMENTS",
+        "entries": [
           "CAPE",
           "CLOAK",
           "PONCHO",
@@ -4292,9 +4104,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FICTIONAL ISLANDS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FICTIONAL ISLANDS",
+        "entries": [
           "ATLANTIS",
           "AVALON",
           "LILLIPUT",
@@ -4302,9 +4114,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BANK",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BANK",
+        "entries": [
           "BLOOD",
           "FOOD",
           "RIVER",
@@ -4312,9 +4124,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "BODY PARTS THAT ARE ALSO VERBS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "BODY PARTS THAT ARE ALSO VERBS",
+        "entries": [
           "ELBOW",
           "FOOT",
           "SHOULDER",
@@ -4324,13 +4136,11 @@
     ]
   },
   {
-    "id": 95,
-    "date": "2025-04-05",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "STRUGGLE CLUMSILY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "STRUGGLE CLUMSILY",
+        "entries": [
           "BUMBLE",
           "FLAIL",
           "FLOUNDER",
@@ -4338,9 +4148,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "IGNEOUS ROCKS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "IGNEOUS ROCKS",
+        "entries": [
           "BASALT",
           "GRANITE",
           "OBSIDIAN",
@@ -4348,9 +4158,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "GINGER ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "GINGER ___",
+        "entries": [
           "ALE",
           "BEER",
           "BREAD",
@@ -4358,9 +4168,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN SPILL",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN SPILL",
+        "entries": [
           "BEANS",
           "GUTS",
           "INK",
@@ -4370,13 +4180,11 @@
     ]
   },
   {
-    "id": 96,
-    "date": "2025-04-06",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "ANCIENT REMNANTS",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "ANCIENT REMNANTS",
+        "entries": [
           "ARTIFACT",
           "FOSSIL",
           "RELIC",
@@ -4384,9 +4192,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "DRAFTING TOOLS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "DRAFTING TOOLS",
+        "entries": [
           "COMPASS",
           "PROTRACTOR",
           "RULER",
@@ -4394,9 +4202,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ PIECE",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ PIECE",
+        "entries": [
           "CENTER",
           "MASTER",
           "MOUTH",
@@ -4404,9 +4212,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "THINGS YOU CAN READ",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "THINGS YOU CAN READ",
+        "entries": [
           "BOOK",
           "MIND",
           "PALM",
@@ -4416,13 +4224,11 @@
     ]
   },
   {
-    "id": 97,
-    "date": "2025-04-07",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "FIT TOGETHER NEATLY",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "FIT TOGETHER NEATLY",
+        "entries": [
           "COINCIDE",
           "DOVETAIL",
           "MESH",
@@ -4430,9 +4236,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "DRAWING TECHNIQUES",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "DRAWING TECHNIQUES",
+        "entries": [
           "CONTOUR",
           "HATCHING",
           "SHADING",
@@ -4440,9 +4246,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "CROSS___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "CROSS___",
+        "entries": [
           "BOW",
           "CHECK",
           "ROAD",
@@ -4450,9 +4256,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "ONE-WORD PIXAR FILMS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "ONE-WORD PIXAR FILMS",
+        "entries": [
           "BRAVE",
           "ELEMENTAL",
           "ONWARD",
@@ -4462,13 +4268,11 @@
     ]
   },
   {
-    "id": 98,
-    "date": "2025-04-08",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "MAKE A LOUD, RINGING SOUND",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "MAKE A LOUD, RINGING SOUND",
+        "entries": [
           "CHIME",
           "CLANG",
           "PEAL",
@@ -4476,9 +4280,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "TOURNAMENT TERMS",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "TOURNAMENT TERMS",
+        "entries": [
           "BRACKET",
           "BYE",
           "SEED",
@@ -4486,9 +4290,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "SILENT ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "SILENT ___",
+        "entries": [
           "FILM",
           "MAJORITY",
           "PARTNER",
@@ -4496,9 +4300,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "HOMOPHONES OF BUGS",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "HOMOPHONES OF BUGS",
+        "entries": [
           "AUNT",
           "FLEE",
           "MIGHT",
@@ -4508,13 +4312,11 @@
     ]
   },
   {
-    "id": 99,
-    "date": "2025-04-09",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "SMALL, SHELTERED SPACES",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "SMALL, SHELTERED SPACES",
+        "entries": [
           "ALCOVE",
           "NICHE",
           "NOOK",
@@ -4522,9 +4324,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "FISHING GEAR",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "FISHING GEAR",
+        "entries": [
           "BOBBER",
           "LURE",
           "REEL",
@@ -4532,9 +4334,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "___ BOX",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "___ BOX",
+        "entries": [
           "JUKE",
           "LUNCH",
           "SOAP",
@@ -4542,9 +4344,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "NOVELTY DANCE MOVES",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "NOVELTY DANCE MOVES",
+        "entries": [
           "DAB",
           "FLOSS",
           "ROBOT",
@@ -4554,13 +4356,11 @@
     ]
   },
   {
-    "id": 100,
-    "date": "2025-04-10",
-    "answers": [
+    "true_connections": [
       {
-        "level": 0,
-        "group": "WAYS TO LAUGH",
-        "members": [
+        "difficulty": "STRAIGHTFORWARD",
+        "description": "WAYS TO LAUGH",
+        "entries": [
           "CACKLE",
           "CHORTLE",
           "GUFFAW",
@@ -4568,9 +4368,9 @@
         ]
       },
       {
-        "level": 1,
-        "group": "STOVETOP COOKWARE",
-        "members": [
+        "difficulty": "CHALLENGING",
+        "description": "STOVETOP COOKWARE",
+        "entries": [
           "GRIDDLE",
           "SAUCEPAN",
           "SKILLET",
@@ -4578,9 +4378,9 @@
         ]
       },
       {
-        "level": 2,
-        "group": "BRAIN ___",
-        "members": [
+        "difficulty": "SUBTLE",
+        "description": "BRAIN ___",
+        "entries": [
           "DRAIN",
           "FREEZE",
           "TEASER",
@@ -4588,9 +4388,9 @@
         ]
       },
       {
-        "level": 3,
-        "group": "MEANINGS OF \"ROUND\"",
-        "members": [
+        "difficulty": "TRICKY",
+        "description": "MEANINGS OF \"ROUND\"",
+        "entries": [
           "BOUT",
           "BULLET",
           "CANON",
