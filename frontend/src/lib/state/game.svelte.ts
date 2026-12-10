@@ -32,8 +32,8 @@ class GameStore {
 	loading = $state(false);
 	generating = $state(false);
 	submitting = $state(false);
-	loadingMessage = $state('Starting...');
-	loadingSubMessage = $state('');
+	loadingMessage = $state('');
+	loadingSubMessage = $state('Loading');
 	generationError = $state('');
 	loadError = $state('');
 	failedGameId = $state('');
@@ -62,8 +62,8 @@ class GameStore {
 		this.loading = false;
 		this.generating = false;
 		this.submitting = false;
-		this.loadingMessage = 'Starting...';
-		this.loadingSubMessage = '';
+		this.loadingMessage = '';
+		this.loadingSubMessage = 'Loading';
 		this.generationError = '';
 		this.loadError = '';
 		this.failedGameId = '';
@@ -150,8 +150,8 @@ class GameStore {
 		const seq = ++this.actionSeq;
 		this.generating = true;
 		this.loading = true;
-		this.loadingMessage = 'Initializing...';
-		this.loadingSubMessage = '';
+		this.loadingMessage = 'Consulting the Game Master';
+		this.loadingSubMessage = 'Thinking';
 		this.generationError = '';
 		this.loadError = '';
 		this.failedGameId = '';
@@ -205,17 +205,21 @@ class GameStore {
 
 					if (event.type === 'status') {
 						if (seq === this.actionSeq) {
-							if (event.message === 'Thinking...') {
-								this.loadingSubMessage = event.message;
+							const msg = (event.message || '').replace(/\.+$/, '').trim();
+							if (!msg || msg === 'Thinking') {
+								if (!this.loadingSubMessage || this.loadingSubMessage === 'Loading') {
+									this.loadingSubMessage = 'Thinking';
+								}
+							} else if (msg.startsWith('Consulting the Game Master')) {
+								this.loadingMessage = 'Consulting the Game Master';
+								this.loadingSubMessage = 'Thinking';
 							} else {
-								this.loadingMessage = event.message || 'Loading...';
-								this.loadingSubMessage = '';
+								this.loadingSubMessage = msg;
 							}
 						}
 					} else if (event.type === 'retry') {
 						if (seq === this.actionSeq) {
-							this.loadingMessage = event.message || 'Retrying...';
-							this.loadingSubMessage = '';
+							this.loadingSubMessage = (event.message || 'Retrying').replace(/\.+$/, '').trim();
 						}
 					} else if (event.type === 'result' && event.data) {
 						const game = event.data;
@@ -224,6 +228,7 @@ class GameStore {
 
 						// If the user opened another game while this was generating, don't clobber it.
 						if (seq === this.actionSeq) {
+							this.loadingSubMessage = 'Opening puzzle';
 							const started = await apiRequest<GameState>('/session/get', {
 								method: 'POST',
 								body: {
@@ -304,8 +309,8 @@ class GameStore {
 
 		const seq = ++this.actionSeq;
 		this.loading = true;
-		this.loadingMessage = 'Loading puzzle...';
-		this.loadingSubMessage = '';
+		this.loadingMessage = '';
+		this.loadingSubMessage = 'Loading puzzle';
 		this.loadError = '';
 		this.failedGameId = '';
 		this.gameState = null;

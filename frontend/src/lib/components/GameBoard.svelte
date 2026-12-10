@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
+	import BrailleSpinner from '#lib/components/BrailleSpinner.svelte';
 	import GameMetadataBar from '#lib/components/GameMetadataBar.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import SolvedConnectionBanner from '#lib/components/SolvedConnectionBanner.svelte';
@@ -130,9 +131,7 @@
 				class="inline-flex min-w-24 items-center justify-center gap-2 rounded-full bg-primary px-6 py-2 text-sm font-bold text-on-primary transition-all hover:brightness-105 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
 			>
 				{#if gameStore.submitting}
-					<span
-						class="h-4 w-4 animate-spin rounded-full border-2 border-on-primary border-t-transparent"
-					></span>
+					<BrailleSpinner class="text-base text-on-primary" />
 				{:else}
 					Submit
 				{/if}

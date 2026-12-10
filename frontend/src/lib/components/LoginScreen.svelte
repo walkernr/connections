@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ApiError, apiRequest } from '#lib/api/client.ts';
+	import BrailleSpinner from '#lib/components/BrailleSpinner.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { themeState } from '#lib/state/theme.svelte.ts';
 	import type { AuthMePayload } from '#lib/types.ts';
@@ -289,10 +290,8 @@
 						class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition-all hover:brightness-105 disabled:opacity-50 cursor-pointer"
 					>
 						{#if requestingAccess}
-							<span
-								class="h-4 w-4 animate-spin rounded-full border-2 border-on-primary border-t-transparent"
-							></span>
-							Sending Request...
+							<BrailleSpinner class="text-base text-on-primary" />
+							Sending Request
 						{:else}
 							Request Access
 						{/if}
@@ -336,9 +335,10 @@
 
 			<div class="mt-6 flex min-h-12 items-center justify-center">
 				{#if submitting}
-					<span
-						class="h-7 w-7 animate-spin rounded-full border-3 border-primary border-t-transparent"
-					></span>
+					<p class="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant">
+						<BrailleSpinner class="text-base text-primary" />
+						<span>Signing in</span>
+					</p>
 				{:else}
 					<div
 						class="gsi-button-shell inline-flex items-center justify-center"

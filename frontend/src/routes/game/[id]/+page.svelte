@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import GameBoard from '#lib/components/GameBoard.svelte';
 	import GameEndScreen from '#lib/components/GameEndScreen.svelte';
+	import PuzzleLoadingCard from '#lib/components/PuzzleLoadingCard.svelte';
 	import { gameStore } from '#lib/state/game.svelte.ts';
 
 	const gameId = $derived(page.params.id ?? '');
@@ -40,21 +41,10 @@
 </svelte:head>
 
 {#if gameStore.loading && !gameStore.gameState}
-	<div
-		class="flex flex-col items-center gap-4 rounded-[28px] border border-outline-variant/60 bg-surface-container-low px-6 py-14 text-center"
-	>
-		<span
-			class="h-10 w-10 animate-spin rounded-full border-3 border-primary border-t-transparent"
-		></span>
-		<div>
-			<p class="text-base font-semibold text-on-surface">{gameStore.loadingMessage}</p>
-			{#if gameStore.loadingSubMessage}
-				<p class="mt-1 text-sm text-on-surface-variant italic">
-					{gameStore.loadingSubMessage}
-				</p>
-			{/if}
-		</div>
-	</div>
+	<PuzzleLoadingCard
+		title={gameStore.loadingMessage}
+		status={gameStore.loadingSubMessage || 'Loading puzzle'}
+	/>
 {:else if showingError}
 	<div
 		class="flex flex-col items-center gap-4 rounded-[28px] bg-error-container p-6 text-center text-on-error-container"

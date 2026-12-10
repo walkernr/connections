@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
+	import BrailleSpinner from '#lib/components/BrailleSpinner.svelte';
 	import GameMetadataBar from '#lib/components/GameMetadataBar.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import SolvedConnectionBanner from '#lib/components/SolvedConnectionBanner.svelte';
@@ -121,10 +122,11 @@
 					</button>
 				</div>
 			{:else if !solution}
-				<div class="flex justify-center py-6">
-					<span
-						class="h-7 w-7 animate-spin rounded-full border-3 border-primary border-t-transparent"
-					></span>
+				<div role="status" aria-live="polite" class="flex justify-center py-6">
+					<p class="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant">
+						<BrailleSpinner class="text-base text-primary" />
+						<span>Loading solution</span>
+					</p>
 				</div>
 			{:else}
 				{#each revealed as conn, idx (`${conn.difficulty}:${conn.description}:${idx}`)}

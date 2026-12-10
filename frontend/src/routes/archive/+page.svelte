@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import BrailleSpinner from '#lib/components/BrailleSpinner.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import SelectMenu, { type SelectOption } from '#lib/components/SelectMenu.svelte';
 	import { archiveState } from '#lib/state/archive.svelte.ts';
@@ -53,10 +54,11 @@
 </svelte:head>
 
 {#if archiveState.loading && !archiveState.loadedOnce}
-	<div class="flex flex-col items-center gap-3 py-16">
-		<span class="h-8 w-8 animate-spin rounded-full border-3 border-primary border-t-transparent"
-		></span>
-		<p class="text-sm text-on-surface-variant">Loading puzzle archive...</p>
+	<div role="status" aria-live="polite" class="flex items-center justify-center py-16">
+		<p class="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant">
+			<BrailleSpinner class="text-base text-primary" />
+			<span>Loading puzzle archive</span>
+		</p>
 	</div>
 {:else if archiveState.error && !archiveState.loadedOnce}
 	<div class="rounded-3xl bg-error-container p-6 text-center text-on-error-container">
@@ -358,10 +360,8 @@
 						class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-6 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-50 cursor-pointer"
 					>
 						{#if archiveState.loadingMore}
-							<span
-								class="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent"
-							></span>
-							Loading more puzzles...
+							<BrailleSpinner class="text-base text-primary" />
+							Loading more puzzles
 						{:else}
 							Load More Puzzles
 						{/if}

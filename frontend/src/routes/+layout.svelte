@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import AdminAccessDialog from '#lib/components/AdminAccessDialog.svelte';
+	import BrailleSpinner from '#lib/components/BrailleSpinner.svelte';
 	import Icon, { type IconName } from '#lib/components/Icon.svelte';
 	import LoginScreen from '#lib/components/LoginScreen.svelte';
 	import SettingsDialog from '#lib/components/SettingsDialog.svelte';
@@ -150,11 +151,11 @@
 		<!-- Main Content -->
 		<main class="flex-1 pt-2 pb-10">
 			{#if !authState.checked}
-				<div class="flex flex-col items-center justify-center gap-3 py-20">
-					<span
-						class="h-8 w-8 animate-spin rounded-full border-3 border-primary border-t-transparent"
-					></span>
-					<p class="text-sm font-medium text-on-surface-variant">Loading...</p>
+				<div role="status" aria-live="polite" class="flex items-center justify-center py-20">
+					<p class="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant">
+						<BrailleSpinner class="text-base text-primary" />
+						<span>Loading</span>
+					</p>
 				</div>
 			{:else if authState.initError}
 				<div class="flex flex-col items-center py-10">

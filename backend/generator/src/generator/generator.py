@@ -369,7 +369,7 @@ class GameGenerator:
 
         yield CreateGameEvent(
             type="status",
-            message="Consulting the Game Master (this may take a moment)...",
+            message="Consulting the Game Master",
         )
 
         feedback: list[str] | None = None
@@ -396,7 +396,7 @@ class GameGenerator:
                         {task}, timeout=settings.GENERATION_HEARTBEAT_SECONDS
                     )
                     if not done:
-                        yield CreateGameEvent(type="status", message="Thinking...")
+                        yield CreateGameEvent(type="status", message="Thinking")
                 response = await task
 
                 if create_game_request.use_google_search:
@@ -465,7 +465,7 @@ class GameGenerator:
                         )
                         yield CreateGameEvent(
                             type="retry",
-                            message=f"Attempt {attempt_num} of {total_attempts} did not meet quality standards. Retrying...",
+                            message=f"Retrying · attempt {attempt_num + 1} of {total_attempts}",
                         )
                         continue
                     logger.error(
@@ -516,7 +516,7 @@ class GameGenerator:
                 ]
                 yield CreateGameEvent(
                     type="retry",
-                    message=f"Attempt {attempt_num} of {total_attempts} failed. Retrying...",
+                    message=f"Retrying · attempt {attempt_num + 1} of {total_attempts}",
                 )
             finally:
                 if task is not None and not task.done():
@@ -533,7 +533,7 @@ class GameGenerator:
 
         # Persist outside the LLM retry loop so DB errors never waste retries or double-count
         try:
-            yield CreateGameEvent(type="status", message="Saving puzzle...")
+            yield CreateGameEvent(type="status", message="Saving puzzle")
             await generated_game.to_db(self.async_db_client, self.async_db_limiter)
             await self._increment_player_games_created(create_game_request.player_id)
         except DatabaseError as e:
@@ -551,7 +551,7 @@ class GameGenerator:
                 if cleaned_cat:
                     self.recent_categories.append(cleaned_cat)
 
-        yield CreateGameEvent(type="status", message="Game generated!")
+        yield CreateGameEvent(type="status", message="Ready")
         summary = CreatedGameSummary.model_validate(
             generated_game.model_dump(exclude={"true_connections"})
         )

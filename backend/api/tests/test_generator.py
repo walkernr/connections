@@ -289,10 +289,12 @@ class TestGameGenerator(unittest.IsolatedAsyncioTestCase):
         ):
             events = [ev async for ev in gen.create_game(req)]
 
+        status_events = [e for e in events if e.type == "status"]
         retry_events = [e for e in events if e.type == "retry"]
         result_events = [e for e in events if e.type == "result"]
+        self.assertEqual(status_events[0].message, "Consulting the Game Master")
         self.assertEqual(len(retry_events), 1)
-        self.assertIn("Attempt 1 of 3", retry_events[0].message or "")
+        self.assertEqual(retry_events[0].message, "Retrying · attempt 2 of 3")
         self.assertEqual(len(result_events), 1)
         self.assertIsInstance(result_events[0].data, CreatedGameSummary)
         self.assertNotIn("true_connections", result_events[0].data.model_dump())

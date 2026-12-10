@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import BrailleSpinner from '#lib/components/BrailleSpinner.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { authState } from '#lib/state/auth.svelte.ts';
 
@@ -99,10 +100,11 @@
 		</button>
 	</div>
 {:else if !player}
-	<div class="flex flex-col items-center gap-3 py-16">
-		<span class="h-8 w-8 animate-spin rounded-full border-3 border-primary border-t-transparent"
-		></span>
-		<p class="text-sm text-on-surface-variant">Loading player profile...</p>
+	<div role="status" aria-live="polite" class="flex items-center justify-center py-16">
+		<p class="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant">
+			<BrailleSpinner class="text-base text-primary" />
+			<span>Loading player profile</span>
+		</p>
 	</div>
 {:else}
 	<div class="flex flex-col gap-4 pb-6">

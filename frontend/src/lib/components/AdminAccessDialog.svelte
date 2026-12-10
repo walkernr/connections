@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { fade, scale } from 'svelte/transition';
 	import { ApiError, apiRequest } from '#lib/api/client.ts';
+	import BrailleSpinner from '#lib/components/BrailleSpinner.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { authState } from '#lib/state/auth.svelte.ts';
 	import { gameStore } from '#lib/state/game.svelte.ts';
@@ -238,10 +239,11 @@
 			{/if}
 
 			{#if loading && !overview}
-				<div class="flex justify-center py-10">
-					<span
-						class="h-7 w-7 animate-spin rounded-full border-3 border-primary border-t-transparent"
-					></span>
+				<div role="status" aria-live="polite" class="flex justify-center py-10">
+					<p class="inline-flex items-center gap-2 text-sm font-medium text-on-surface-variant">
+						<BrailleSpinner class="text-base text-primary" />
+						<span>Loading access settings</span>
+					</p>
 				</div>
 			{:else if overview}
 				<div class="space-y-5">
