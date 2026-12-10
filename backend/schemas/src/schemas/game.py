@@ -68,11 +68,34 @@ class Game(TrueConnections, GameGeneration):
             return None
         return Game(
             player_id="nyt-archive",
-            game_id=example["date"],
+            game_id=str(example.get("date") or example.get("id") or "nyt-example"),
             true_connections=TrueConnections.from_nyt(
                 example["answers"]
             ).true_connections,
             creation_tries=1,
+        )
+
+    @staticmethod
+    def from_example(example: dict, index: int = 0) -> Game | None:
+        """Auto-detect and load an example from native schema or Eyefyre NYT format."""
+        if "true_connections" in example:
+            parsed = TrueConnections.model_validate(example)
+            if not parsed.true_connections:
+                return None
+            return Game(
+                player_id=example.get("player_id") or "example-archive",
+                game_id=str(
+                    example.get("game_id")
+                    or example.get("id")
+                    or f"example-{index + 1}"
+                ),
+                true_connections=parsed.true_connections,
+                creation_tries=1,
+            )
+        if "answers" in example:
+            return Game.from_nyt(example)
+        raise ValueError(
+            "Unsupported example format: expected 'true_connections' (native) or 'answers' (NYT archive)."
         )
 
     async def to_db(self, client: AsyncClient, limiter: AsyncLimiter) -> None:

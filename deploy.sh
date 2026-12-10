@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Idempotent deployment script for Connections (Single Cloud Run Service + Free Domain Mapping + Google Sign-In).
-# Eliminates the paid External HTTPS Load Balancer and VPC Connector while keeping a custom HTTPS domain.
+# Idempotent deployment script for Connections (Single Cloud Run Service + Google Sign-In + Optional Free Domain Mapping).
+# Eliminates the paid External HTTPS Load Balancer and VPC Connector while supporting a custom HTTPS domain.
 
 set -e
 set -u
@@ -14,35 +14,47 @@ BLUE='\033[0;34m'
 NC='\033[0m'
 
 # --- Load Configuration ---
-echo -e "${BLUE}INFO: Loading deployment configuration from gcp.env...${NC}"
-if [ -f gcp.env ]; then
+ENV_FILE="${ENV_FILE:-.env}"
+if [ -f "${ENV_FILE}" ]; then
+  echo -e "${BLUE}INFO: Loading deployment configuration from ${ENV_FILE}...${NC}"
   set -a
-  # shellcheck disable=SC1091
-  source gcp.env
+  # shellcheck disable=SC1090
+  source "${ENV_FILE}"
   set +a
 else
-  echo -e "${YELLOW}ERROR: gcp.env file not found. Please create it before running.${NC}"
+  echo -e "${YELLOW}ERROR: ${ENV_FILE} not found. Copy .env.sample to .env and fill in your values.${NC}"
+  exit 1
+fi
+
+if [ -z "${GCLOUD_PROJECT:-}" ]; then
+  echo -e "${YELLOW}ERROR: GCLOUD_PROJECT must be set in ${ENV_FILE}.${NC}"
   exit 1
 fi
 
 export CLOUDSDK_CORE_PROJECT="${GCLOUD_PROJECT}"
 GCP_REGION="${GCP_REGION:-us-central1}"
 ARTIFACT_REPO="${ARTIFACT_REPO:-connections-repo}"
-CUSTOM_DOMAIN="${CUSTOM_DOMAIN:-www.your-domain.com}"
+CUSTOM_DOMAIN="${CUSTOM_DOMAIN:-}"
 SERVICE_NAME="${SERVICE_NAME:-connections-app}"
 MAX_INSTANCES="${MAX_INSTANCES:-2}"
 BACKEND_SA_NAME="${BACKEND_SA_NAME:-connections-backend-sa}"
 SESSION_SECRET_NAME="${SESSION_SECRET_NAME:-connections-session-secret}"
-GOOGLE_OAUTH_CLIENT_ID="${GOOGLE_OAUTH_CLIENT_ID:-${IAP_OAUTH_CLIENT_ID:-}}"
+SAT_FIREBASE_DB="${SAT_FIREBASE_DB:-connections-sat}"
+GOOGLE_OAUTH_CLIENT_ID="${GOOGLE_OAUTH_CLIENT_ID:-}"
+OWNER_EMAIL="${OWNER_EMAIL:-}"
 
 if [ -z "${GOOGLE_OAUTH_CLIENT_ID}" ]; then
-  echo -e "${YELLOW}ERROR: GOOGLE_OAUTH_CLIENT_ID (or IAP_OAUTH_CLIENT_ID) must be set in gcp.env${NC}"
+  echo -e "${YELLOW}ERROR: GOOGLE_OAUTH_CLIENT_ID must be set in ${ENV_FILE}.${NC}"
   exit 1
 fi
 
 echo "--------------------------------------------------"
 echo -e "Starting GCP Deployment for Project: ${GREEN}${GCLOUD_PROJECT}${NC}"
-echo -e "Service: ${GREEN}${SERVICE_NAME}${NC} (${GCP_REGION}) -> https://${CUSTOM_DOMAIN}"
+if [ -n "${CUSTOM_DOMAIN}" ]; then
+  echo -e "Service: ${GREEN}${SERVICE_NAME}${NC} (${GCP_REGION}) -> https://${CUSTOM_DOMAIN}"
+else
+  echo -e "Service: ${GREEN}${SERVICE_NAME}${NC} (${GCP_REGION}) -> Cloud Run default URL"
+fi
 echo "--------------------------------------------------"
 
 # --- Step 1: Enable Required APIs ---
@@ -135,15 +147,24 @@ fi
 # --- Step 5: Build & Deploy Single Unified Cloud Run Service ---
 echo -e "\n${BLUE}STEP 5/6: Building and Deploying Unified Cloud Run Service...${NC}"
 IMAGE_URI="${GCP_REGION}-docker.pkg.dev/${GCLOUD_PROJECT}/${ARTIFACT_REPO}/${SERVICE_NAME}:latest"
-mvnd clean install -P gcp-build -pl docker/app-docker -am
+mvnd clean install -P gcp-build -Ddocker.image.uri="${IMAGE_URI}" -pl docker/app-docker -am
 docker push "${IMAGE_URI}"
 
 BOOTSTRAP_ALLOWED_USERS="[]"
-if [ -n "${IAP_USER_EMAIL:-}" ]; then
-  BOOTSTRAP_ALLOWED_USERS="[\"${IAP_USER_EMAIL}\"]"
+if [ -n "${OWNER_EMAIL}" ]; then
+  BOOTSTRAP_ALLOWED_USERS="[\"${OWNER_EMAIL}\"]"
 fi
 
-ENV_VARS="^|^DEPLOYMENT_ENV=gcp|GCLOUD_PROJECT=${GCLOUD_PROJECT}|GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}}|GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}|ALLOWED_HOSTS=[\"https://${CUSTOM_DOMAIN}\"]|ALLOWED_USERS=${BOOTSTRAP_ALLOWED_USERS}"
+EXISTING_SERVICE_URL="$(gcloud run services describe "${SERVICE_NAME}" --region="${GCP_REGION}" --format='value(status.url)' 2>/dev/null || true)"
+if [ -n "${CUSTOM_DOMAIN}" ]; then
+  DEPLOY_ALLOWED_HOSTS="[\"https://${CUSTOM_DOMAIN}\"]"
+elif [ -n "${EXISTING_SERVICE_URL}" ]; then
+  DEPLOY_ALLOWED_HOSTS="[\"${EXISTING_SERVICE_URL}\"]"
+else
+  DEPLOY_ALLOWED_HOSTS="[]"
+fi
+
+ENV_VARS="^|^DEPLOYMENT_ENV=gcp|GCLOUD_PROJECT=${GCLOUD_PROJECT}|GCLOUD_LOCATION=${VERTEX_LOCATION:-${GCLOUD_LOCATION:-global}}|SAT_FIREBASE_DB=${SAT_FIREBASE_DB}|GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}|ALLOWED_HOSTS=${DEPLOY_ALLOWED_HOSTS}|ALLOWED_USERS=${BOOTSTRAP_ALLOWED_USERS}"
 
 gcloud run deploy "${SERVICE_NAME}" \
   --image="${IMAGE_URI}" \
@@ -158,31 +179,45 @@ gcloud run deploy "${SERVICE_NAME}" \
 SERVICE_URL="$(gcloud run services describe "${SERVICE_NAME}" --region="${GCP_REGION}" --format='value(status.url)')"
 echo -e "Cloud Run URL: ${GREEN}${SERVICE_URL}${NC}"
 
-# --- Step 6: Map Custom Domain (Idempotent, Free Google-Managed SSL) ---
-echo -e "\n${BLUE}STEP 6/6: Checking Cloud Run custom domain mapping for ${CUSTOM_DOMAIN}...${NC}"
-if gcloud beta run domain-mappings describe --domain="${CUSTOM_DOMAIN}" --region="${GCP_REGION}" --project="${GCLOUD_PROJECT}" > /dev/null 2>&1; then
-  echo "Domain mapping for ${CUSTOM_DOMAIN} already exists."
-  gcloud beta run domain-mappings describe --domain="${CUSTOM_DOMAIN}" --region="${GCP_REGION}" --project="${GCLOUD_PROJECT}" \
-    --format='table(status.conditions[].type,status.conditions[].status,status.conditions[].message)'
-else
-  BASE_DOMAIN="${CUSTOM_DOMAIN#www.}"
-  echo "Creating Cloud Run domain mapping for ${CUSTOM_DOMAIN}..."
-  if gcloud beta run domain-mappings create \
-    --service="${SERVICE_NAME}" \
-    --domain="${CUSTOM_DOMAIN}" \
+# If deploying without a custom domain for the first time, update ALLOWED_HOSTS with the newly assigned Cloud Run URL.
+if [ -z "${CUSTOM_DOMAIN}" ] && [ "${DEPLOY_ALLOWED_HOSTS}" != "[\"${SERVICE_URL}\"]" ]; then
+  echo "Updating ALLOWED_HOSTS to ${SERVICE_URL}..."
+  gcloud run services update "${SERVICE_NAME}" \
     --region="${GCP_REGION}" \
-    --project="${GCLOUD_PROJECT}"; then
-    echo -e "${YELLOW}Action required (one-time): Update your DNS for ${CUSTOM_DOMAIN} to a CNAME pointing to ghs.googlehosted.com.${NC}"
+    --update-env-vars="^|^ALLOWED_HOSTS=[\"${SERVICE_URL}\"]" > /dev/null
+fi
+
+# --- Step 6: Map Custom Domain (Optional, Idempotent, Free Google-Managed SSL) ---
+if [ -n "${CUSTOM_DOMAIN}" ]; then
+  echo -e "\n${BLUE}STEP 6/6: Checking Cloud Run custom domain mapping for ${CUSTOM_DOMAIN}...${NC}"
+  if gcloud beta run domain-mappings describe --domain="${CUSTOM_DOMAIN}" --region="${GCP_REGION}" --project="${GCLOUD_PROJECT}" > /dev/null 2>&1; then
+    echo "Domain mapping for ${CUSTOM_DOMAIN} already exists."
+    gcloud beta run domain-mappings describe --domain="${CUSTOM_DOMAIN}" --region="${GCP_REGION}" --project="${GCLOUD_PROJECT}" \
+      --format='table(status.conditions[].type,status.conditions[].status,status.conditions[].message)'
   else
-    echo -e "${YELLOW}NOTICE: Could not create domain mapping yet (usually means ${BASE_DOMAIN} needs domain ownership verification).${NC}"
-    echo "Verify ownership in Google Search Console (https://search.google.com/search-console) or run:"
-    echo "  gcloud domains verify ${BASE_DOMAIN} --project=${GCLOUD_PROJECT}"
-    echo "Then re-run 'bash deploy.sh'."
+    BASE_DOMAIN="${CUSTOM_DOMAIN#www.}"
+    echo "Creating Cloud Run domain mapping for ${CUSTOM_DOMAIN}..."
+    if gcloud beta run domain-mappings create \
+      --service="${SERVICE_NAME}" \
+      --domain="${CUSTOM_DOMAIN}" \
+      --region="${GCP_REGION}" \
+      --project="${GCLOUD_PROJECT}"; then
+      echo -e "${YELLOW}Action required (one-time): Update your DNS for ${CUSTOM_DOMAIN} to a CNAME pointing to ghs.googlehosted.com.${NC}"
+    else
+      echo -e "${YELLOW}NOTICE: Could not create domain mapping yet (usually means ${BASE_DOMAIN} needs domain ownership verification).${NC}"
+      echo "Verify ownership in Google Search Console (https://search.google.com/search-console) or run:"
+      echo "  gcloud domains verify ${BASE_DOMAIN} --project=${GCLOUD_PROJECT}"
+      echo "Then re-run 'bash deploy.sh'."
+    fi
   fi
+else
+  echo -e "\n${BLUE}STEP 6/6: CUSTOM_DOMAIN not set — skipping custom domain mapping.${NC}"
 fi
 
 echo "--------------------------------------------------"
 echo -e "${GREEN}Deployment Complete!${NC}"
-echo "App URL (custom domain): https://${CUSTOM_DOMAIN}"
+if [ -n "${CUSTOM_DOMAIN}" ]; then
+  echo "App URL (custom domain): https://${CUSTOM_DOMAIN}"
+fi
 echo "App URL (Cloud Run):     ${SERVICE_URL}"
 echo "--------------------------------------------------"

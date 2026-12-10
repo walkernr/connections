@@ -132,9 +132,20 @@ async def lifespan(app: FastAPI):
         )
         logger.info(f"Loaded {len(allowed)} allowlisted user(s) for access control")
     logger.info("Initializing archive of example games")
-    examples_resource = files("api.resources").joinpath("examples.json")
-    with as_file(examples_resource) as examples_path:
+    if settings.EXAMPLES_PATH:
+        examples_path = Path(settings.EXAMPLES_PATH)
+        logger.info(f"Loading custom example games from {examples_path}")
         app.state.examples = load_examples(examples_path)
+    else:
+        local_override = files("api.resources").joinpath("examples.local.json")
+        examples_resource = (
+            local_override
+            if local_override.is_file()
+            else files("api.resources").joinpath("examples.json")
+        )
+        logger.info(f"Loading bundled example games from {examples_resource.name}")
+        with as_file(examples_resource) as examples_path:
+            app.state.examples = load_examples(examples_path)
     logger.info(f"Successfully loaded {len(app.state.examples)} example games")
     app.state.seed_vocabulary = sorted(
         {

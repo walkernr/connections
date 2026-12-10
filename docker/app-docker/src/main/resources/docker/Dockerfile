@@ -1,4 +1,4 @@
-# Stage 1: Build the React frontend bundle
+# Stage 1: Build the SvelteKit frontend bundle
 FROM node:22-alpine AS frontend_builder
 
 WORKDIR /webapp
@@ -41,7 +41,7 @@ ENV UV_CACHE_DIR="/.cache/uv"
 RUN --mount=type=cache,target=${UV_CACHE_DIR} \
     uv sync --no-editable --no-dev --group ${UV_DEPENDENCY_GROUP}
 
-# Stage 3: Minimal runtime image serving both FastAPI (/api/*) and React SPA (/*)
+# Stage 3: Minimal runtime image serving both FastAPI (/api/*) and SvelteKit SPA (/*)
 FROM base AS final_base
 
 ARG APP_USERNAME=appuser
