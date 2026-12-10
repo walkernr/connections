@@ -6,18 +6,28 @@ build-backend = "setuptools.build_meta"
 name = "connections-api"
 version = "1.0.0"
 description = "FastAPI backend for the Connections game."
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.13, <3.14"
 dependencies = [
+    "aiolimiter>=1.3.0",
     "fastapi>=0.141.1",
-    "uvicorn[standard]>=0.53.0",
     "google-auth>=2.38.0",
+    "google-cloud-firestore>=2.30.0",
+    "google-genai>=3.6.1",
+    "pydantic>=2.13.5",
+    "requests>=2.32.0",
+    "uvicorn[standard]>=0.53.0",
     "connections-generator",
+    "connections-schemas",
     "connections-session",
+    "connections-settings",
 ]
 
 [tool.uv.sources]
 connections-generator = { workspace = true }
+connections-schemas = { workspace = true }
 connections-session = { workspace = true }
+connections-settings = { workspace = true }
 
 [tool.setuptools.packages.find]
 where = ["src"]

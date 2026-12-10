@@ -6,16 +6,25 @@ from schemas.game import Game, GameGeneration
 from schemas.game_state import GameState
 
 
+def mask_creator_id(player_id: str) -> str:
+    """Return a non-PII display handle (strip email domain) for cross-user responses."""
+    cleaned = (player_id or "").strip()
+    if "@" in cleaned:
+        local = cleaned.split("@", 1)[0].strip()
+        return local or "player"
+    return cleaned or "player"
+
+
 class GameProgress(BaseModel):
     started: bool = Field(False, description="True if the game has started")
     completed: bool = Field(False, description="True if the game has completed")
     won: bool = Field(False, description="True if the game was won")
     lost: bool = Field(False, description="True if the game was lost")
-    mistakes: int = Field(0, description="Number of mistakes made in the game")
+    mistakes: int = Field(0, ge=0, description="Number of mistakes made in the game")
     connections_found: int = Field(
-        0, description="Number of connections found in the game"
+        0, ge=0, description="Number of connections found in the game"
     )
-    turns: int = Field(0, description="Number of turns taken in the game")
+    turns: int = Field(0, ge=0, description="Number of turns taken in the game")
 
     @staticmethod
     def from_game_state(game_state: GameState | None) -> GameProgress:
@@ -40,7 +49,7 @@ class BrowsableGame(GameGeneration):
     ) -> BrowsableGame:
         return BrowsableGame(
             timestamp=game.timestamp,
-            player_id=game.player_id,
+            player_id=mask_creator_id(game.player_id),
             game_id=game.game_id,
             model_name=game.model_name,
             model_thinking_level=game.model_thinking_level,

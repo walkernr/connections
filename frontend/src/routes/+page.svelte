@@ -15,7 +15,11 @@
 	}
 </script>
 
-{#if gameStore.loading && !gameStore.gameState && !gameStore.error}
+<svelte:head>
+	<title>Connections</title>
+</svelte:head>
+
+{#if gameStore.loading && !gameStore.gameState && !gameStore.generationError}
 	<div
 		class="flex flex-col items-center gap-4 rounded-[28px] border border-outline-variant/60 bg-surface-container-low px-6 py-14 text-center"
 	>
@@ -31,15 +35,15 @@
 			{/if}
 		</div>
 	</div>
-{:else if gameStore.error}
+{:else if gameStore.generationError}
 	<div
 		class="flex flex-col items-center gap-4 rounded-[28px] bg-error-container p-6 text-center text-on-error-container"
 	>
-		<p class="text-sm font-semibold">{gameStore.error}</p>
+		<p class="text-sm font-semibold">{gameStore.generationError}</p>
 		<div class="flex gap-2">
 			<button
 				type="button"
-				onclick={() => (gameStore.error = '')}
+				onclick={() => (gameStore.generationError = '')}
 				class="rounded-full border border-on-error-container/30 px-4 py-2 text-sm font-semibold cursor-pointer"
 			>
 				Dismiss
@@ -67,7 +71,7 @@
 			type="button"
 			onclick={() => (settingsState.open = true)}
 			title="Click to configure generator settings"
-			class="flex flex-wrap items-center justify-center gap-1.5 rounded-3xl border border-outline-variant/60 bg-surface-container-low px-4 py-3.5 text-xs font-semibold text-on-surface-variant transition-colors hover:border-outline hover:bg-surface-container cursor-pointer"
+			class="flex flex-wrap items-center justify-center gap-1.5 rounded-3xl border border-outline-variant/60 bg-surface-container-low px-4 py-3.5 text-xs font-semibold text-on-surface-variant transition-colors hover:border-outline hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
 		>
 			<span class="rounded-lg bg-primary-container px-2.5 py-1 text-on-primary-container">
 				{formatModelName(settingsState.modelName)}
@@ -115,12 +119,13 @@
 				<input
 					id="home-theme-input"
 					type="text"
+					maxlength={150}
 					bind:value={settingsState.puzzleTheme}
 					placeholder="e.g. Space Exploration, Cooking, Retro"
 					onkeydown={(e) => {
 						if (e.key === 'Enter') handleGenerate();
 					}}
-					class="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none"
+					class="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/80 focus:border-primary focus:ring-2 focus:ring-primary/25 focus:outline-none"
 				/>
 				<p class="mt-1.5 text-xs text-on-surface-variant">
 					Leave empty for an unthemed puzzle with fresh creative sparks.
@@ -130,7 +135,7 @@
 			<div class="mx-auto mt-6 flex max-w-sm flex-col gap-2.5 sm:flex-row">
 				<a
 					href="/archive"
-					class="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-5 py-3 text-sm font-semibold text-on-surface no-underline transition-colors hover:bg-surface-container-high"
+					class="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-5 py-3 text-sm font-semibold text-on-surface no-underline transition-colors hover:bg-surface-container-high focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
 				>
 					<Icon name="archive" class="h-4 w-4" />
 					Browse Archive
@@ -138,7 +143,7 @@
 				<button
 					type="button"
 					onclick={handleGenerate}
-					class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-on-primary transition-all hover:brightness-105 active:scale-95 cursor-pointer"
+					class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-on-primary transition-all hover:brightness-105 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 cursor-pointer"
 				>
 					<Icon name="sparkles" class="h-4 w-4" />
 					Generate Game

@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "connections-settings"
 version = "1.0.0"
 description = "Shared settings for the Connections application."
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.13, <3.14"
 dependencies = [
     "pydantic>=2.13.5",

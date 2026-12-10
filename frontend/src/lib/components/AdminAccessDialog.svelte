@@ -4,6 +4,8 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { authState } from '#lib/state/auth.svelte.ts';
 	import { gameStore } from '#lib/state/game.svelte.ts';
+	import { formatDate } from '#lib/utils/formatting.ts';
+	import { focusTrap } from '#lib/utils/modal.ts';
 
 	interface PendingRequest {
 		email: string;
@@ -28,6 +30,9 @@
 	let addingEmail = $state(false);
 	let error = $state('');
 	let overview = $state<AccessOverview | null>(null);
+	let overviewSeq = 0;
+
+	const isMutating = $derived(Boolean(busyEmail) || addingEmail);
 
 	const protectedEmails = $derived.by(() => {
 		const set = new Set<string>();
@@ -39,21 +44,22 @@
 	});
 
 	async function loadOverview() {
+		const seq = ++overviewSeq;
 		loading = true;
 		error = '';
 		confirmingRemove = '';
 		try {
 			const data = await apiRequest<AccessOverview>('/admin/access');
+			if (seq !== overviewSeq) return;
 			overview = data;
 			authState.pendingAccessRequests = data.pending_requests.length;
 		} catch (err: unknown) {
-			if (err instanceof ApiError) {
-				error = err.detail || 'Failed to load access list.';
-			} else {
-				error = 'Failed to load access list.';
-			}
+			if (seq !== overviewSeq) return;
+			error = err instanceof ApiError ? err.detail || 'Failed to load access list.' : 'Failed to load access list.';
 		} finally {
-			loading = false;
+			if (seq === overviewSeq) {
+				loading = false;
+			}
 		}
 	}
 
@@ -69,8 +75,14 @@
 		}
 	}
 
+	function handleBackdropClick(e: MouseEvent) {
+		if (e.target === e.currentTarget) {
+			authState.adminDialogOpen = false;
+		}
+	}
+
 	async function handleApprove(email: string) {
-		if (busyEmail) return;
+		if (isMutating) return;
 		busyEmail = email;
 		error = '';
 		try {
@@ -88,7 +100,7 @@
 	}
 
 	async function handleDeny(email: string) {
-		if (busyEmail) return;
+		if (isMutating) return;
 		busyEmail = email;
 		error = '';
 		try {
@@ -107,7 +119,7 @@
 
 	async function handleAddEmail() {
 		const trimmed = newEmail.trim().toLowerCase();
-		if (!trimmed || addingEmail) return;
+		if (!trimmed || isMutating) return;
 		addingEmail = true;
 		error = '';
 		try {
@@ -126,11 +138,11 @@
 	}
 
 	async function handleRemove(email: string) {
+		if (isMutating) return;
 		if (confirmingRemove !== email) {
 			confirmingRemove = email;
 			return;
 		}
-		if (busyEmail) return;
 		busyEmail = email;
 		error = '';
 		try {
@@ -148,18 +160,12 @@
 		}
 	}
 
-	function formatDate(ts: string): string {
-		if (!ts) return '';
-		try {
-			return new Date(ts).toLocaleDateString(undefined, {
-				month: 'short',
-				day: 'numeric',
-				hour: 'numeric',
-				minute: '2-digit'
-			});
-		} catch {
-			return '';
-		}
+	function formatRequestTime(ts: string): string {
+		return formatDate(
+			ts,
+			{ month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' },
+			''
+		);
 	}
 </script>
 
@@ -167,25 +173,21 @@
 
 {#if authState.adminDialogOpen && authState.isAdmin}
 	<div
+		role="presentation"
 		in:fade={{ duration: 150 }}
 		out:fade={{ duration: 120 }}
+		onclick={handleBackdropClick}
 		class="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
-		role="dialog"
-		aria-modal="true"
-		aria-labelledby="admin-access-title"
 	>
-		<!-- Backdrop click target -->
-		<button
-			type="button"
-			aria-label="Close access management"
-			onclick={() => (authState.adminDialogOpen = false)}
-			class="fixed inset-0 cursor-default"
-		></button>
-
 		<div
+			use:focusTrap
+			tabindex="-1"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="admin-access-title"
 			in:scale={{ start: 0.95, duration: 180 }}
 			out:scale={{ start: 0.96, duration: 130 }}
-			class="relative z-10 max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-[28px] border border-outline-variant bg-surface-container-high p-6 text-on-surface shadow-2xl"
+			class="relative z-10 max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-[28px] border border-outline-variant bg-surface-container-high p-6 text-on-surface shadow-2xl focus:outline-none"
 		>
 			<div class="mb-4 flex items-center justify-between gap-2">
 				<div class="flex items-center gap-2.5">
@@ -209,10 +211,10 @@
 					<button
 						type="button"
 						onclick={loadOverview}
-						disabled={loading}
+						disabled={loading || isMutating}
 						aria-label="Refresh access list"
 						title="Refresh"
-						class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface cursor-pointer"
+						class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none disabled:opacity-50 cursor-pointer"
 					>
 						<Icon name="refresh" class="h-4 w-4 {loading ? 'animate-spin' : ''}" />
 					</button>
@@ -220,7 +222,7 @@
 						type="button"
 						onclick={() => (authState.adminDialogOpen = false)}
 						aria-label="Close access management"
-						class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface cursor-pointer"
+						class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
 					>
 						<Icon name="close" class="h-5 w-5" />
 					</button>
@@ -281,7 +283,7 @@
 											</div>
 											{#if req.requested_at}
 												<span class="shrink-0 text-[11px] text-on-surface-variant">
-													{formatDate(req.requested_at)}
+													{formatRequestTime(req.requested_at)}
 												</span>
 											{/if}
 										</div>
@@ -298,7 +300,7 @@
 											<button
 												type="button"
 												onclick={() => handleDeny(req.email)}
-												disabled={busyEmail === req.email}
+												disabled={isMutating}
 												class="rounded-full border border-outline-variant bg-surface-container-lowest px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:bg-error-container hover:text-on-error-container disabled:opacity-50 cursor-pointer"
 											>
 												Deny
@@ -306,7 +308,7 @@
 											<button
 												type="button"
 												onclick={() => handleApprove(req.email)}
-												disabled={busyEmail === req.email}
+												disabled={isMutating}
 												class="rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-on-primary transition-all hover:brightness-105 disabled:opacity-50 cursor-pointer"
 											>
 												Approve
@@ -337,17 +339,18 @@
 						<div class="mb-3 flex gap-2">
 							<input
 								type="email"
+								aria-label="Pre-approve user email address"
 								bind:value={newEmail}
-								placeholder="Pre-approve email (e.g. friend@gmail.com)"
+								placeholder="Pre-approve email (e.g. friend@example.com)"
 								onkeydown={(e) => {
 									if (e.key === 'Enter') handleAddEmail();
 								}}
-								class="min-w-0 flex-1 rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2 text-xs text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none"
+								class="min-w-0 flex-1 rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2 text-xs text-on-surface placeholder:text-on-surface-variant/80 focus:border-primary focus:ring-2 focus:ring-primary/25 focus:outline-none"
 							/>
 							<button
 								type="button"
 								onclick={handleAddEmail}
-								disabled={!newEmail.trim() || addingEmail}
+								disabled={!newEmail.trim() || isMutating}
 								class="shrink-0 rounded-full bg-secondary-container px-4 py-2 text-xs font-bold text-on-secondary-container transition-all hover:brightness-105 disabled:opacity-40 cursor-pointer"
 							>
 								{addingEmail ? 'Adding...' : 'Add'}
@@ -380,8 +383,13 @@
 											<button
 												type="button"
 												onclick={() => handleRemove(email)}
-												disabled={busyEmail === email}
-												title="Remove access"
+												disabled={isMutating}
+												title={confirmingRemove === email
+													? `Confirm removing ${email}`
+													: `Remove access for ${email}`}
+												aria-label={confirmingRemove === email
+													? `Confirm removing access for ${email}`
+													: `Remove access for ${email}`}
 												class="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors disabled:opacity-50 cursor-pointer {confirmingRemove ===
 												email
 													? 'bg-error text-on-error'
@@ -406,7 +414,7 @@
 				<button
 					type="button"
 					onclick={() => (authState.adminDialogOpen = false)}
-					class="rounded-full bg-primary px-6 py-2 text-sm font-bold text-on-primary transition-all hover:brightness-105 cursor-pointer"
+					class="rounded-full bg-primary px-6 py-2 text-sm font-bold text-on-primary transition-all hover:brightness-105 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
 				>
 					Done
 				</button>

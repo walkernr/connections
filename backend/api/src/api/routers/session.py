@@ -1,10 +1,16 @@
+from __future__ import annotations
+
 from fastapi import APIRouter, Depends
 from schemas.game_state import ConnectionTurnSubmission, GameState, GameStateID
 from session.session import Session
 
 from api.dependencies import get_current_player_id, get_session, verify_csrf
 
-router = APIRouter(prefix="/session", tags=["Session"])
+router = APIRouter(
+    prefix="/session",
+    tags=["Session"],
+    dependencies=[Depends(verify_csrf)],
+)
 
 
 @router.post("/get", response_model=GameState)

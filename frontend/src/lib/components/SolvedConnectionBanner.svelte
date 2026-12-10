@@ -21,24 +21,29 @@
 		aria-expanded={expanded}
 		onclick={() => (expanded = !expanded)}
 		title={expanded ? 'Hide explanation' : 'Show explanation'}
-		class="relative mb-2 block w-full rounded-2xl px-4 py-3.5 text-center shadow-xs ring-1 ring-inset ring-current/12 transition-all hover:brightness-[1.03] cursor-pointer {toneClass}"
+		class="relative mb-2 block w-full rounded-2xl px-4 py-3.5 text-center shadow-xs ring-1 ring-inset ring-current/12 transition-all hover:brightness-[1.03] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer {toneClass}"
 	>
 		<span
+			aria-hidden="true"
 			class="pointer-events-none absolute top-3.5 right-3.5 inline-flex h-5 w-5 items-center justify-center opacity-65 transition-transform duration-200 {expanded
 				? 'rotate-180 opacity-95'
 				: ''}"
 		>
 			<Icon name="chevron-down" class="h-4 w-4" />
 		</span>
-		<p class="px-6 text-sm font-extrabold tracking-wider uppercase">{connection.description}</p>
-		<p class="mt-0.5 text-sm font-medium opacity-90">{connection.entries.join(', ')}</p>
+		<span class="block px-6 text-sm font-extrabold tracking-wider uppercase">
+			{connection.description}
+		</span>
+		<span class="mt-0.5 block text-sm font-medium opacity-90">
+			{connection.entries.join(', ')}
+		</span>
 		{#if expanded}
-			<div
+			<span
 				transition:slide={{ duration: 180 }}
-				class="mt-2.5 border-t border-current/15 pt-2.5 text-xs leading-relaxed font-medium opacity-90"
+				class="mt-2.5 block border-t border-current/15 pt-2.5 text-xs leading-relaxed font-medium opacity-90"
 			>
 				{explanation}
-			</div>
+			</span>
 		{/if}
 	</button>
 {:else}

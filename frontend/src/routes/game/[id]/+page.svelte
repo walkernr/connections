@@ -7,6 +7,14 @@
 	import { gameStore } from '#lib/state/game.svelte.ts';
 
 	const gameId = $derived(page.params.id ?? '');
+	const showingError = $derived(
+		Boolean(gameStore.loadError && (!gameStore.failedGameId || gameStore.failedGameId === gameId))
+	);
+	const pageTitle = $derived(
+		gameStore.gameState?.theme
+			? `${gameStore.gameState.theme} — Connections`
+			: 'Play — Connections'
+	);
 
 	$effect(() => {
 		const id = gameId;
@@ -27,6 +35,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>{pageTitle}</title>
+</svelte:head>
+
 {#if gameStore.loading && !gameStore.gameState}
 	<div
 		class="flex flex-col items-center gap-4 rounded-[28px] border border-outline-variant/60 bg-surface-container-low px-6 py-14 text-center"
@@ -43,14 +55,16 @@
 			{/if}
 		</div>
 	</div>
-{:else if gameStore.error}
+{:else if showingError}
 	<div
 		class="flex flex-col items-center gap-4 rounded-[28px] bg-error-container p-6 text-center text-on-error-container"
 	>
-		<p class="text-sm font-semibold">{gameStore.error}</p>
+		<h1 class="text-lg font-bold">Could not load puzzle</h1>
+		<p class="text-sm font-medium">{gameStore.loadError}</p>
 		<div class="flex gap-2">
 			<a
 				href="/archive"
+				onclick={() => gameStore.exitGame()}
 				class="rounded-full border border-on-error-container/30 px-4 py-2 text-sm font-semibold text-on-error-container no-underline"
 			>
 				Back to Archive

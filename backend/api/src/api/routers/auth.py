@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -7,19 +9,21 @@ from settings import get_settings
 
 from api.access_requests import AccessRequestManager, sanitize_note
 from api.auth import (
-    CSRF_COOKIE_NAME,
     AllowlistManager,
     create_access_request_token,
     create_session_token,
     generate_csrf_token,
+    get_csrf_cookie_name,
     get_session_cookie_name,
     is_admin_email,
     is_auth_required,
     is_secure_cookie_env,
     verify_access_request_token,
     verify_google_id_token,
+    verify_session_claims,
 )
 from api.dependencies import (
+    enforce_auth_rate_limit,
     get_access_request_manager,
     get_allowlist_manager,
     get_current_player_id,
@@ -32,12 +36,20 @@ router = APIRouter(prefix="/auth", tags=["Auth"])
 
 
 class GoogleLoginRequest(BaseModel):
-    credential: str = Field(..., min_length=1, description="Google Sign-In ID token")
+    credential: str = Field(
+        ...,
+        min_length=1,
+        max_length=8192,
+        description="Google Sign-In ID token",
+    )
 
 
 class AccessRequestPayload(BaseModel):
     request_token: str = Field(
-        ..., min_length=1, max_length=2048, description="Short-lived Google-verified request token"
+        ...,
+        min_length=1,
+        max_length=2048,
+        description="Short-lived Google-verified request token",
     )
     note: str = Field(
         "", max_length=300, description="Optional short message for the administrator"
@@ -87,10 +99,11 @@ async def get_me(
 ):
     settings = get_settings()
     auth_required = is_auth_required(settings)
-    if auth_required and not request.cookies.get(CSRF_COOKIE_NAME):
+    csrf_cookie_name = get_csrf_cookie_name(settings)
+    if auth_required and not request.cookies.get(csrf_cookie_name):
         ttl_seconds = settings.SESSION_TTL_DAYS * 86400
         response.set_cookie(
-            key=CSRF_COOKIE_NAME,
+            key=csrf_cookie_name,
             value=generate_csrf_token(),
             max_age=ttl_seconds,
             httponly=False,
@@ -114,11 +127,13 @@ async def get_me(
 async def login_with_google(
     payload: GoogleLoginRequest,
     response: Response,
+    _: None = Depends(enforce_auth_rate_limit),
     allowlist_manager: AllowlistManager = Depends(get_allowlist_manager),
     access_request_manager: AccessRequestManager = Depends(get_access_request_manager),
 ):
     settings = get_settings()
-    if not settings.GOOGLE_OAUTH_CLIENT_ID or not settings.SESSION_SECRET:
+    session_secret = settings.SESSION_SECRET.get_secret_value()
+    if not settings.GOOGLE_OAUTH_CLIENT_ID or not session_secret:
         logger.error("Google OAuth login attempted without OAuth/session configuration")
         raise HTTPException(
             status_code=503, detail="Authentication is not configured on this server."
@@ -128,7 +143,7 @@ async def login_with_google(
         identity = await verify_google_id_token(
             payload.credential, settings.GOOGLE_OAUTH_CLIENT_ID
         )
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 — reject any Google ID token verification or network error cleanly as 401
         logger.warning(f"Invalid Google ID token rejected: {e!r}")
         raise HTTPException(status_code=401, detail="Invalid Google credentials.")
 
@@ -142,7 +157,7 @@ async def login_with_google(
             else None
         )
         request_token = create_access_request_token(
-            email, identity.name, settings.SESSION_SECRET, ttl_seconds=600
+            email, identity.name, session_secret, ttl_seconds=600
         )
         return JSONResponse(
             status_code=403,
@@ -157,7 +172,7 @@ async def login_with_google(
         )
 
     ttl_seconds = settings.SESSION_TTL_DAYS * 86400
-    session_token = create_session_token(email, settings.SESSION_SECRET, ttl_seconds)
+    session_token = create_session_token(email, session_secret, ttl_seconds)
     csrf_token = generate_csrf_token()
     secure_cookie = is_secure_cookie_env(settings)
 
@@ -171,7 +186,7 @@ async def login_with_google(
         path="/",
     )
     response.set_cookie(
-        key=CSRF_COOKIE_NAME,
+        key=get_csrf_cookie_name(settings),
         value=csrf_token,
         max_age=ttl_seconds,
         httponly=False,
@@ -195,16 +210,18 @@ async def login_with_google(
 @router.post("/request-access", response_model=AccessRequestResponse)
 async def request_access(
     payload: AccessRequestPayload,
+    _: None = Depends(enforce_auth_rate_limit),
     allowlist_manager: AllowlistManager = Depends(get_allowlist_manager),
     access_request_manager: AccessRequestManager = Depends(get_access_request_manager),
 ):
     settings = get_settings()
-    if not settings.SESSION_SECRET:
+    session_secret = settings.SESSION_SECRET.get_secret_value()
+    if not session_secret:
         raise HTTPException(
             status_code=503, detail="Access requests are not configured on this server."
         )
 
-    identity = verify_access_request_token(payload.request_token, settings.SESSION_SECRET)
+    identity = verify_access_request_token(payload.request_token, session_secret)
     if not identity:
         raise HTTPException(
             status_code=401,
@@ -228,7 +245,7 @@ async def request_access(
         # Await best-effort delivery (5s timeout) so Cloud Run doesn't throttle CPU before delivery.
         await send_access_request_notification(
             settings.ACCESS_REQUEST_WEBHOOK_URL,
-            settings.ACCESS_REQUEST_WEBHOOK_TOKEN,
+            settings.ACCESS_REQUEST_WEBHOOK_TOKEN.get_secret_value(),
             email=identity.email,
             name=identity.name,
             note=cleaned_note,
@@ -247,20 +264,31 @@ async def request_access(
 
 @router.post("/logout")
 async def logout(
+    request: Request,
     response: Response,
     _: None = Depends(verify_csrf),
+    allowlist_manager: AllowlistManager = Depends(get_allowlist_manager),
 ):
     settings = get_settings()
     secure_cookie = is_secure_cookie_env(settings)
+    session_cookie_name = get_session_cookie_name(settings)
+    session_token = request.cookies.get(session_cookie_name)
+    session_secret = settings.SESSION_SECRET.get_secret_value()
+
+    if session_token and session_secret:
+        claims = verify_session_claims(session_token, session_secret)
+        if claims:
+            await allowlist_manager.revoke_user_sessions(claims.email)
+
     response.delete_cookie(
-        key=get_session_cookie_name(settings),
+        key=session_cookie_name,
         path="/",
         secure=secure_cookie,
         httponly=True,
         samesite="lax",
     )
     response.delete_cookie(
-        key=CSRF_COOKIE_NAME,
+        key=get_csrf_cookie_name(settings),
         path="/",
         secure=secure_cookie,
         httponly=False,

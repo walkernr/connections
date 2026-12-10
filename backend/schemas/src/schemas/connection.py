@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
+from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
-example_difficulty_map = {
+example_difficulty_map: dict[int, str] = {
     0: "STRAIGHTFORWARD",
     1: "CHALLENGING",
     2: "SUBTLE",
@@ -16,15 +17,19 @@ class BaseConnection(BaseModel):
     entries: list[str] = Field(..., description="The entries in a connection")
 
 
-class Dificulty(str, Enum):
+class Difficulty(StrEnum):
     STRAIGHTFORWARD = "STRAIGHTFORWARD"
-    TRICKY = "TRICKY"
-    SUBTLE = "SUBTLE"
     CHALLENGING = "CHALLENGING"
+    SUBTLE = "SUBTLE"
+    TRICKY = "TRICKY"
+
+
+# Backwards-compatible alias for legacy typo
+Dificulty = Difficulty
 
 
 class TrueConnection(BaseConnection):
-    difficulty: Dificulty = Field(
+    difficulty: Difficulty = Field(
         ..., description="The difficulty of the true connection"
     )
     description: str = Field(..., description="The description of the true connection")
@@ -33,12 +38,31 @@ class TrueConnection(BaseConnection):
         description="A concise explanation of how the entries fit the connection",
     )
 
+    @field_validator("difficulty", mode="before")
+    @classmethod
+    def _normalize_difficulty(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            return value.strip().upper()
+        return value
+
     @staticmethod
-    def from_nyt(example: dict) -> TrueConnection:
+    def from_nyt(example: dict[str, Any]) -> TrueConnection:
+        level = example.get("level")
+        if not isinstance(level, int) or level not in example_difficulty_map:
+            raise ValueError(f"Unsupported NYT difficulty level: {level!r}")
+        group = example.get("group")
+        members = example.get("members")
+        if not isinstance(group, str) or not group.strip():
+            raise ValueError("NYT connection missing valid group description")
+        if not isinstance(members, list) or not members:
+            raise ValueError("NYT connection missing valid members list")
+        cleaned_members = [m.strip() for m in members if isinstance(m, str) and m.strip()]
+        if len(cleaned_members) != len(members):
+            raise ValueError("NYT connection contains empty or non-string entries")
         return TrueConnection(
-            difficulty=example_difficulty_map[example["level"]],
-            description=example["group"],
-            entries=example["members"],
+            difficulty=Difficulty(example_difficulty_map[level]),
+            description=group.strip(),
+            entries=cleaned_members,
         )
 
 
@@ -51,11 +75,16 @@ class FalseConnection(BaseConnection):
 
 class TrueConnections(BaseModel):
     true_connections: list[TrueConnection] = Field(
-        [], description="The true connections in a game"
+        default_factory=list, description="The true connections in a game"
     )
 
+    @field_validator("true_connections", mode="before")
+    @classmethod
+    def _coerce_none_true_connections(cls, value: Any) -> Any:
+        return [] if value is None else value
+
     @staticmethod
-    def from_nyt(example: list[dict]) -> TrueConnections:
+    def from_nyt(example: list[dict[str, Any]]) -> TrueConnections:
         return TrueConnections(
             true_connections=[TrueConnection.from_nyt(e) for e in example]
         )
@@ -63,5 +92,10 @@ class TrueConnections(BaseModel):
 
 class FalseConnections(BaseModel):
     false_connections: list[FalseConnection] = Field(
-        [], description="The false connections in a game"
+        default_factory=list, description="The false connections in a game"
     )
+
+    @field_validator("false_connections", mode="before")
+    @classmethod
+    def _coerce_none_false_connections(cls, value: Any) -> Any:
+        return [] if value is None else value

@@ -5,10 +5,15 @@
 	import { archiveState } from '#lib/state/archive.svelte.ts';
 	import { gameStore } from '#lib/state/game.svelte.ts';
 	import type { StatusFilter } from '#lib/types.ts';
-	import { formatModelName, formatThinkingLevel } from '#lib/utils/formatting.ts';
+	import {
+		formatCreator,
+		formatDate,
+		formatModelName,
+		formatThinkingLevel
+	} from '#lib/utils/formatting.ts';
 
 	onMount(() => {
-		archiveState.fetchInitial();
+		void archiveState.fetchInitial();
 	});
 
 	const modelFilterOptions = $derived<SelectOption[]>([
@@ -24,34 +29,28 @@
 		{ value: 'lost', label: 'Lost' }
 	];
 
-	function formatCreator(email: string): string {
-		const raw = email || 'local-player';
-		return raw.includes('@') ? raw.split('@')[0] : raw;
-	}
-
-	function formatDate(ts: string): string {
-		if (!ts) return 'Recently';
-		try {
-			return new Date(ts).toLocaleDateString(undefined, {
-				month: 'short',
-				day: 'numeric',
-				year: 'numeric'
-			});
-		} catch {
-			return 'Recently';
-		}
+	function progressPercent(found: number, total: number): number {
+		if (!total || total <= 0) return 0;
+		return Math.min(100, Math.max(0, (found / total) * 100));
 	}
 
 	async function copyPuzzleLink(gameId: string) {
 		if (typeof window === 'undefined') return;
 		try {
-			await navigator.clipboard.writeText(`${window.location.origin}/game/${gameId}`);
+			await navigator.clipboard.writeText(
+				`${window.location.origin}/game/${encodeURIComponent(gameId)}`
+			);
 			gameStore.showToast('Puzzle link copied!');
 		} catch (err) {
 			console.error('Failed to copy link:', err);
+			gameStore.showToast("Couldn't copy link to clipboard.");
 		}
 	}
 </script>
+
+<svelte:head>
+	<title>Archive — Connections</title>
+</svelte:head>
 
 {#if archiveState.loading && !archiveState.loadedOnce}
 	<div class="flex flex-col items-center gap-3 py-16">
@@ -59,7 +58,7 @@
 		></span>
 		<p class="text-sm text-on-surface-variant">Loading puzzle archive...</p>
 	</div>
-{:else if archiveState.error}
+{:else if archiveState.error && !archiveState.loadedOnce}
 	<div class="rounded-3xl bg-error-container p-6 text-center text-on-error-container">
 		<p class="mb-4 text-sm font-semibold">{archiveState.error}</p>
 		<button
@@ -74,7 +73,7 @@
 	<div
 		class="rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-8 text-center"
 	>
-		<h2 class="text-lg font-bold text-on-surface">No games created yet</h2>
+		<h1 class="text-lg font-bold text-on-surface">No games created yet</h1>
 		<p class="mt-1 text-sm text-on-surface-variant">
 			Be the first to generate a Connections puzzle!
 		</p>
@@ -98,14 +97,29 @@
 			<button
 				type="button"
 				onclick={() => archiveState.fetchInitial(true)}
-				disabled={archiveState.loading}
+				disabled={archiveState.loading || archiveState.loadingMore}
 				title="Refresh Archive"
 				aria-label="Refresh Archive"
-				class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer"
+				class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none disabled:opacity-50 cursor-pointer"
 			>
 				<Icon name="refresh" class="h-5 w-5 {archiveState.loading ? 'animate-spin' : ''}" />
 			</button>
 		</div>
+
+		{#if archiveState.refreshError}
+			<div
+				class="flex items-center justify-between gap-3 rounded-2xl bg-error-container px-4 py-3 text-xs font-semibold text-on-error-container"
+			>
+				<span>{archiveState.refreshError}</span>
+				<button
+					type="button"
+					onclick={() => archiveState.fetchInitial(true)}
+					class="shrink-0 rounded-full bg-error px-3 py-1 text-xs font-bold text-on-error cursor-pointer"
+				>
+					Retry
+				</button>
+			</div>
+		{/if}
 
 		<!-- Filter Panel -->
 		<div
@@ -114,15 +128,17 @@
 			<div class="flex flex-col gap-2 sm:flex-row">
 				<div class="relative flex-1">
 					<span
+						aria-hidden="true"
 						class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant"
 					>
 						<Icon name="search" class="h-4 w-4" />
 					</span>
 					<input
 						type="text"
+						aria-label="Search puzzles by theme, creator, or model"
 						bind:value={archiveState.searchQuery}
 						placeholder="Search theme, creator, or model..."
-						class="w-full rounded-full border border-outline-variant bg-surface-container-lowest py-2 pr-9 pl-10 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none"
+						class="w-full rounded-full border border-outline-variant bg-surface-container-lowest py-2 pr-9 pl-10 text-sm text-on-surface placeholder:text-on-surface-variant/80 focus:border-primary focus:ring-2 focus:ring-primary/25 focus:outline-none"
 					/>
 					{#if archiveState.searchQuery}
 						<button
@@ -147,13 +163,14 @@
 			</div>
 
 			<div class="flex flex-wrap items-center justify-between gap-2">
-				<div class="flex flex-wrap gap-1.5">
+				<div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by status">
 					{#each statusOptions as opt (opt.value)}
 						{@const active = archiveState.statusFilter === opt.value}
 						<button
 							type="button"
+							aria-pressed={active}
 							onclick={() => (archiveState.statusFilter = opt.value)}
-							class="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer {active
+							class="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer {active
 								? 'border-secondary-container bg-secondary-container text-on-secondary-container'
 								: 'border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'}"
 						>
@@ -171,6 +188,12 @@
 				</span>
 			</div>
 		</div>
+
+		{#if archiveState.loadMoreError}
+			<div class="rounded-2xl bg-error-container px-4 py-3 text-sm text-on-error-container">
+				{archiveState.loadMoreError}
+			</div>
+		{/if}
 
 		{#if archiveState.filteredGames.length === 0}
 			<div
@@ -193,8 +216,8 @@
 						<button
 							type="button"
 							onclick={() => archiveState.loadMore()}
-							disabled={archiveState.loadingMore}
-							class="rounded-full bg-primary px-4 py-2 text-xs font-bold text-on-primary cursor-pointer"
+							disabled={archiveState.loadingMore || archiveState.loading}
+							class="rounded-full bg-primary px-4 py-2 text-xs font-bold text-on-primary disabled:opacity-50 cursor-pointer"
 						>
 							{archiveState.loadingMore ? 'Loading...' : 'Load More Puzzles'}
 						</button>
@@ -292,7 +315,7 @@
 								<div class="h-1.5 w-full overflow-hidden rounded-full bg-surface-container-highest">
 									<div
 										class="h-full rounded-full bg-primary transition-all"
-										style="width: {(g.progress.connections_found / g.n_connections) * 100}%"
+										style="width: {progressPercent(g.progress.connections_found, g.n_connections)}%"
 									></div>
 								</div>
 							</div>
@@ -304,13 +327,13 @@
 								onclick={() => copyPuzzleLink(g.game_id)}
 								title="Copy Puzzle Link"
 								aria-label="Copy Puzzle Link"
-								class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer"
+								class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
 							>
 								<Icon name="link" class="h-4 w-4" />
 							</button>
 							<a
-								href={`/game/${g.game_id}`}
-								class="inline-flex items-center rounded-full px-5 py-2 text-xs font-bold no-underline transition-all {g
+								href={`/game/${encodeURIComponent(g.game_id)}`}
+								class="inline-flex items-center rounded-full px-5 py-2 text-xs font-bold no-underline transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none {g
 									.progress.completed
 									? 'border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-high'
 									: 'bg-primary text-on-primary hover:brightness-105'}"
@@ -326,18 +349,12 @@
 				{/each}
 			</div>
 
-			{#if archiveState.loadMoreError}
-				<div class="rounded-2xl bg-error-container px-4 py-3 text-sm text-on-error-container">
-					{archiveState.loadMoreError}
-				</div>
-			{/if}
-
 			{#if archiveState.hasMore}
 				<div class="flex justify-center pt-2">
 					<button
 						type="button"
 						onclick={() => archiveState.loadMore()}
-						disabled={archiveState.loadingMore}
+						disabled={archiveState.loadingMore || archiveState.loading}
 						class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-6 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-high disabled:opacity-50 cursor-pointer"
 					>
 						{#if archiveState.loadingMore}

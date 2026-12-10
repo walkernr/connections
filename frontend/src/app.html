@@ -4,6 +4,30 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Connections</title>
+		<meta
+			name="description"
+			content="AI-powered Connections word-grouping puzzle game with custom themes, stats, and community archive."
+		/>
+		<meta name="theme-color" content="#161013" />
+		<meta property="og:title" content="Connections" />
+		<meta
+			property="og:description"
+			content="Group 16 words into 4 clever categories before running out of mistakes."
+		/>
+		<meta property="og:type" content="website" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<script>
+			try {
+				var p = localStorage.getItem('connections.m3.palette');
+				var m = localStorage.getItem('connections.m3.mode');
+				if (p === 'garnet' || p === 'terracotta' || p === 'indigo' || p === 'sage') {
+					document.documentElement.dataset.palette = p;
+				}
+				if (m === 'dark' || m === 'light') {
+					document.documentElement.dataset.mode = m;
+				}
+			} catch (e) {}
+		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link

@@ -1,6 +1,6 @@
 import type { ColorMode, PaletteId } from '#lib/types.ts';
 
-export interface PaletteOption {
+interface PaletteOption {
 	id: PaletteId;
 	label: string;
 	subtitle: string;
@@ -48,14 +48,30 @@ const PALETTE_KEY = 'connections.m3.palette';
 const MODE_KEY = 'connections.m3.mode';
 const VALID_PALETTES = new Set<PaletteId>(['garnet', 'terracotta', 'indigo', 'sage']);
 
+function safeStorageGet(key: string): string | null {
+	try {
+		return window.localStorage.getItem(key);
+	} catch {
+		return null;
+	}
+}
+
+function safeStorageSet(key: string, value: string): void {
+	try {
+		window.localStorage.setItem(key, value);
+	} catch {
+		// Ignore storage quota or privacy-mode SecurityError
+	}
+}
+
 class ThemeState {
 	palette = $state<PaletteId>('garnet');
 	mode = $state<ColorMode>('dark');
 
 	init() {
 		if (typeof window === 'undefined') return;
-		const savedPalette = window.localStorage.getItem(PALETTE_KEY) as PaletteId | null;
-		const savedMode = window.localStorage.getItem(MODE_KEY) as ColorMode | null;
+		const savedPalette = safeStorageGet(PALETTE_KEY) as PaletteId | null;
+		const savedMode = safeStorageGet(MODE_KEY) as ColorMode | null;
 		if (savedPalette && VALID_PALETTES.has(savedPalette)) {
 			this.palette = savedPalette;
 		}
@@ -68,7 +84,7 @@ class ThemeState {
 	setPalette(next: PaletteId) {
 		this.palette = next;
 		if (typeof window !== 'undefined') {
-			window.localStorage.setItem(PALETTE_KEY, next);
+			safeStorageSet(PALETTE_KEY, next);
 		}
 		this.apply();
 	}
@@ -76,7 +92,7 @@ class ThemeState {
 	setMode(next: ColorMode) {
 		this.mode = next;
 		if (typeof window !== 'undefined') {
-			window.localStorage.setItem(MODE_KEY, next);
+			safeStorageSet(MODE_KEY, next);
 		}
 		this.apply();
 	}

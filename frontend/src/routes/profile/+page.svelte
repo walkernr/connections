@@ -1,6 +1,13 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { authState } from '#lib/state/auth.svelte.ts';
+
+	onMount(() => {
+		if (!authState.player && !authState.playerLoading) {
+			void authState.fetchPlayer();
+		}
+	});
 
 	const player = $derived(authState.player);
 	const winRate = $derived(
@@ -63,7 +70,11 @@
 		if (!player) return [];
 		const items = [
 			{ label: 'Correct Guesses', value: player.correct_submissions || 0, bar: 'bg-diff-green-bar' },
-			{ label: 'One-Away Guesses', value: player.one_away_submissions || 0, bar: 'bg-diff-yellow-bar' },
+			{
+				label: 'One-Away Guesses',
+				value: player.one_away_submissions || 0,
+				bar: 'bg-diff-yellow-bar'
+			},
 			{ label: 'Repeat Guesses', value: player.repeat_submissions || 0, bar: 'bg-diff-blue-bar' },
 			{ label: 'Incorrect Guesses', value: player.incorrect_submissions || 0, bar: 'bg-error' }
 		];
@@ -72,7 +83,22 @@
 	});
 </script>
 
-{#if !player}
+<svelte:head>
+	<title>Profile — Connections</title>
+</svelte:head>
+
+{#if !player && authState.playerError}
+	<div class="rounded-3xl bg-error-container p-6 text-center text-on-error-container">
+		<p class="mb-4 text-sm font-semibold">{authState.playerError}</p>
+		<button
+			type="button"
+			onclick={() => authState.fetchPlayer()}
+			class="rounded-full bg-error px-5 py-2 text-sm font-bold text-on-error cursor-pointer"
+		>
+			Retry
+		</button>
+	</div>
+{:else if !player}
 	<div class="flex flex-col items-center gap-3 py-16">
 		<span class="h-8 w-8 animate-spin rounded-full border-3 border-primary border-t-transparent"
 		></span>
