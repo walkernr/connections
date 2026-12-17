@@ -14,7 +14,7 @@ COPY frontend ./
 RUN pnpm run build
 
 # Stage 2: Build Python backend virtualenv with uv
-FROM python:3.13-slim-trixie AS backend_builder
+FROM python:3.15-slim-trixie AS backend_builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /uvx /bin/
 
@@ -47,7 +47,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-editable
 
 # Stage 3: Minimal runtime image serving both FastAPI (/api/*) and SvelteKit SPA (/*)
-FROM python:3.13-slim-trixie AS final
+FROM python:3.15-slim-trixie AS final
 
 ARG APP_USERNAME=appuser
 ARG APP_DIR=/app
