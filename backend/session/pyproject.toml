@@ -10,7 +10,7 @@ license = "AGPL-3.0-or-later"
 requires-python = ">=3.13, <3.14"
 dependencies = [
     "aiolimiter>=1.3.0",
-    "google-cloud-firestore>=2.30.0",
+    "google-cloud-firestore>=2.34.3",
     "pydantic>=2.13.5",
     "connections-schemas",
 ]
