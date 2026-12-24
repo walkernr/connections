@@ -26,6 +26,12 @@ venv/
 .ruff_cache/
 .pytest_cache/
 
+# Go
+backend-go/bin/
+backend-go/connections
+*.test
+*.out
+
 # Node / Frontend
 /frontend/node_modules/
 /frontend/dist/

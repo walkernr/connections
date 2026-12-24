@@ -13,14 +13,15 @@ An AI-powered word-grouping puzzle game inspired by NYT Connections, built with 
 
 ## Project Structure
 
-- `backend/`: Python `uv` workspace (`pyproject.toml` + `uv.lock` at repo root).
+- `backend/`: Python `uv` workspace (`pyproject.toml` + `uv.lock` at repo root; default build target).
   - `schemas/`: Pydantic models, domain exceptions, and Firestore persistence helpers.
   - `generator/`: Gemini 4 puzzle generator, system prompt, and structured response schema.
   - `session/`: Transactional game engine, guess history, and player stats tracking.
   - `settings/`: Frozen Pydantic settings loaded from `.env` / environment variables.
   - `api/`: FastAPI app serving `/api/*`, `/healthz`, and the compiled SvelteKit static bundle.
+- `backend-go/`: Alternative Go backend (`go.mod` + `go.sum`) mirroring the same `settings`, `schemas`, `generator`, `session`, and `api`/`routers` layout with full API/Firestore/session-cookie parity (packaged into a minimal `distroless` static image).
 - `frontend/`: SvelteKit 3 + Svelte 5 + Tailwind CSS v4 + TypeScript frontend (`pnpm`).
-- `Dockerfile`: Multi-stage build bundling the SvelteKit frontend and Python `uv` backend into a single minimal container.
+- `Dockerfile`: Multi-stage build bundling the SvelteKit frontend with either the Python (`BACKEND=python`, default) or Go (`BACKEND=go`) backend.
 - `docker-compose.yaml`: Single-command local build & run (bound to `127.0.0.1:5173`).
 - `Makefile`: Convenience shortcuts (`make help`, `make up`, `make dev-backend`, `make dev-frontend`, `make test`, `make lint`, `make deploy`).
 - `scripts/convert_nyt_examples.py`: Utility to convert external NYT Connections JSON archives into the native examples schema (filtering out image-tile / blank-entry puzzles).
@@ -65,7 +66,11 @@ An AI-powered word-grouping puzzle game inspired by NYT Connections, built with 
 
    ```bash
    docker compose up --build
+   # Or build with the alternative Go backend:
+   BACKEND=go docker compose up --build
    ```
+
+   *(You can also set `BACKEND=go` persistently in `.env` — it controls `Dockerfile`, `docker-compose.yaml`, `Makefile`, and `deploy.sh`, with CLI `BACKEND=...` taking precedence over `.env`.)*
 
 4. **Open the App:**
    - **Web App:** [http://127.0.0.1:5173](http://127.0.0.1:5173)
@@ -94,6 +99,11 @@ make dev-frontend
   uv sync
   uv run pytest -v
   uv run ruff check backend/ scripts/
+  ```
+- **Backend tests & lint (Go):**
+  ```bash
+  make lint-go
+  make test-go
   ```
 - **Frontend type-check & production build:**
   ```bash

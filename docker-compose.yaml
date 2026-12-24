@@ -4,6 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
+        BACKEND: ${BACKEND:-python}
         INCLUDE_LOCAL_EXAMPLES: ${INCLUDE_LOCAL_EXAMPLES:-false}
     image: connections-app:latest
     container_name: connections-app

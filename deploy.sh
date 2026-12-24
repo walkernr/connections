@@ -21,6 +21,9 @@ for cmd in gcloud docker openssl; do
   fi
 done
 
+# Capture explicit CLI BACKEND override before sourcing .env (precedence: CLI > .env > python)
+CLI_BACKEND="${BACKEND:-}"
+
 # --- Load Configuration ---
 ENV_FILE="${ENV_FILE:-.env}"
 if [ -f "${ENV_FILE}" ]; then
@@ -48,8 +51,17 @@ GCP_REGION="${GCP_REGION:-us-central1}"
 ARTIFACT_REPO="${ARTIFACT_REPO:-connections-repo}"
 CUSTOM_DOMAIN="${CUSTOM_DOMAIN:-}"
 SERVICE_NAME="${SERVICE_NAME:-connections-app}"
+BACKEND="$(echo "${CLI_BACKEND:-${BACKEND:-python}}" | tr '[:upper:]' '[:lower:]' | xargs)"
+if [ "${BACKEND}" != "python" ] && [ "${BACKEND}" != "go" ]; then
+  echo -e "${YELLOW}ERROR: BACKEND must be 'python' or 'go' (got '${BACKEND}').${NC}"
+  exit 1
+fi
+DEFAULT_CLOUD_RUN_MEMORY="1Gi"
+if [ "${BACKEND}" = "go" ]; then
+  DEFAULT_CLOUD_RUN_MEMORY="512Mi"
+fi
 MAX_INSTANCES="${MAX_INSTANCES:-2}"
-CLOUD_RUN_MEMORY="${CLOUD_RUN_MEMORY:-1Gi}"
+CLOUD_RUN_MEMORY="${CLOUD_RUN_MEMORY:-${DEFAULT_CLOUD_RUN_MEMORY}}"
 CLOUD_RUN_CPU="${CLOUD_RUN_CPU:-1}"
 CLOUD_RUN_CONCURRENCY="${CLOUD_RUN_CONCURRENCY:-40}"
 CLOUD_RUN_TIMEOUT="${CLOUD_RUN_TIMEOUT:-600}"
@@ -121,7 +133,7 @@ ensure_secret_value() {
 }
 
 echo "--------------------------------------------------"
-echo -e "Starting GCP Deployment for Project: ${GREEN}${GCLOUD_PROJECT}${NC}"
+echo -e "Starting GCP Deployment for Project: ${GREEN}${GCLOUD_PROJECT}${NC} (backend: ${GREEN}${BACKEND}${NC})"
 if [ -n "${CUSTOM_DOMAIN}" ]; then
   echo -e "Service: ${GREEN}${SERVICE_NAME}${NC} (${GCP_REGION}) -> https://${CUSTOM_DOMAIN}"
 else
@@ -277,11 +289,11 @@ fi
 # --- Step 5: Build & Deploy Single Unified Cloud Run Service ---
 echo -e "\n${BLUE}STEP 5/6: Building and Deploying Unified Cloud Run Service...${NC}"
 GIT_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo local)"
-IMAGE_TAG="${GIT_SHA}-$(date -u +%Y%m%d%H%M%S)"
+IMAGE_TAG="${GIT_SHA}-${BACKEND}-$(date -u +%Y%m%d%H%M%S)"
 IMAGE_REPO="${GCP_REGION}-docker.pkg.dev/${GCLOUD_PROJECT}/${ARTIFACT_REPO}/${SERVICE_NAME}"
 IMAGE_URI="${IMAGE_REPO}:${IMAGE_TAG}"
 
-BUILD_ARGS=()
+BUILD_ARGS=(--build-arg "BACKEND=${BACKEND}")
 if [ -f "backend/api/src/api/resources/examples.local.json" ]; then
   echo -e "${BLUE}INFO: Local examples.local.json detected — opting in via INCLUDE_LOCAL_EXAMPLES=true.${NC}"
   BUILD_ARGS+=(--build-arg "INCLUDE_LOCAL_EXAMPLES=true")

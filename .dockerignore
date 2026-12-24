@@ -37,3 +37,7 @@ scripts
 frontend/node_modules
 frontend/.vite
 frontend/.svelte-kit
+backend-go/bin
+backend-go/connections
+backend-go/**/*.test
+backend-go/**/*.out

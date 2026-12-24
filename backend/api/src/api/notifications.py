@@ -22,6 +22,11 @@ _BLOCKED_HOSTNAMES = {
     "metadata",
 }
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x1f\x7f]+")
+_EXTRA_DISALLOWED_NETWORKS = (
+    ipaddress.ip_network("192.88.99.0/24"),  # RFC 7526 deprecated 6to4 relay anycast
+    ipaddress.ip_network("::/8"),  # RFC 4291 reserved (covers ::/96, ::ffff:0:0:0/96, 64:ff9b::/96, etc.)
+    ipaddress.ip_network("fec0::/10"),  # RFC 3879 deprecated site-local
+)
 
 
 def _strip_header_controls(value: str) -> str:
@@ -29,13 +34,19 @@ def _strip_header_controls(value: str) -> str:
 
 
 def _is_disallowed_ip(ip_str: str) -> bool:
+    if "%" in ip_str:
+        return True
     try:
         ip = ipaddress.ip_address(ip_str)
     except ValueError:
         return True
     if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
         ip = ip.ipv4_mapped
-    return not ip.is_global
+    if not ip.is_global:
+        return True
+    return any(
+        ip.version == net.version and ip in net for net in _EXTRA_DISALLOWED_NETWORKS
+    )
 
 
 def _resolve_and_validate_url(url: str) -> tuple[str, str, str] | None:
@@ -51,8 +62,11 @@ def _resolve_and_validate_url(url: str) -> tuple[str, str, str] | None:
     if parsed.port not in (None, 443):
         return None
 
-    host = parsed.hostname.lower()
-    if host in _BLOCKED_HOSTNAMES or host.endswith((".local", ".internal")):
+    raw_host = parsed.hostname.lower()
+    if "%" in raw_host:
+        return None
+    host = raw_host.rstrip(".")
+    if not host or host in _BLOCKED_HOSTNAMES or host.endswith((".local", ".internal")):
         return None
 
     try:
